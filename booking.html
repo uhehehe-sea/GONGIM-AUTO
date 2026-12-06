@@ -38,6 +38,31 @@
       <button class="icon-btn" id="helpBtn" title="사용법">?</button>
     </div>
   </header>
+    <nav class="quickbar" aria-label="빠른 메뉴">
+      <a class="navbtn" href="index.html" id="navPlatform">
+        <span class="ic">🏠</span><span>홈<small>메인 페이지</small></span>
+      </a>
+      <a class="navbtn on" href="booking.html" id="navBooking">
+        <span class="ic">📅</span><span>예약<small>예약하기</small></span>
+      </a>
+      <a class="navbtn" href="my.html" id="navStatus">
+        <span class="ic">📊</span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
+      </a>
+      <div class="twin-nav" id="twinNav">
+        <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
+          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+        </button>
+        <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
+          <button data-dock="mini">미니</button>
+          <button data-dock="half">반화면</button>
+          <button data-dock="full">전체화면</button>
+        </div>
+      </div>
+      <div class="bar-right">
+        <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
+        <button class="bar-icon" id="barHelp" title="사용법">?</button>
+      </div>
+    </nav>
 <main>
 <div class="page-head"><h1>예약하기</h1><p>차종 · 항목 · 날짜 · 차량번호만 있으면 30초 예약 · 일요일은 휴무입니다</p></div>
 <div class="steps"><div class="step"><b>1 · 매장 확인</b>둘루스 본점</div><div class="step"><b>2 · 날짜</b>오늘부터 7일</div><div class="step"><b>3 · 시간</b>08:30부터, 시간당 2대</div><div class="step"><b>4 · 차량 정보</b>차량번호·연락처·차종</div><div class="step"><b>5 · 부품 방식</b>지참·원스톱·직배송</div><div class="step"><b>6 · 정비 항목</b>표준공임표에서 선택</div><div class="step"><b>7 · 확인·접수</b>예약 완료 후 내 예약에서 확인</div></div>
@@ -200,28 +225,6 @@
     </div>
 
     <!-- 하단 고정 메뉴 -->
-    <nav class="bottombar" aria-label="하부 메뉴">
-      <a class="navbtn" href="index.html" id="navPlatform">
-        <span class="ic">🏠</span><span>홈<small>메인 페이지</small></span>
-      </a>
-      <a class="navbtn" href="my.html" id="navStatus">
-        <span class="ic">📊</span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
-      </a>
-      <div class="twin-nav" id="twinNav">
-        <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
-          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
-        </button>
-        <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
-          <button data-dock="mini">미니</button>
-          <button data-dock="half">반화면</button>
-          <button data-dock="full">전체화면</button>
-        </div>
-      </div>
-      <div class="bar-right">
-        <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
-        <button class="bar-icon" id="barHelp" title="사용법">?</button>
-      </div>
-    </nav>
   </div><div class="dock-backdrop" id="dockBackdrop"></div>
 <div class="toast" id="toast"></div>
 

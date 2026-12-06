@@ -36,6 +36,24 @@
       <button class="icon-btn" id="helpBtn" title="사용법">?</button>
     </div>
   </header>
+    <nav class="quickbar" aria-label="빠른 메뉴">
+      <a class="navbtn" href="index.html" id="navAdmin"><span class="ic">🏠</span><span>고객 홈페이지<small>메인 사이트로 이동</small></span></a>
+      <div class="twin-nav" id="twinNav">
+        <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
+          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+        </button>
+        <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
+          <button data-dock="mini">미니</button>
+          <button data-dock="half">반화면</button>
+          <button data-dock="full">전체화면</button>
+        </div>
+      </div>
+      <div class="bar-right">
+        <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
+        <button class="bar-icon admin-only" id="barSettings" title="GLB · Supabase 설정">⚙</button>
+        <button class="bar-icon" id="barHelp" title="사용법">?</button>
+      </div>
+    </nav>
 <section class="screen hidden" id="screen-admin">
       <div class="status-head">
         <div>
@@ -196,24 +214,6 @@
     </div>
 
     <!-- 하단 고정 메뉴 -->
-    <nav class="bottombar" aria-label="하부 메뉴">
-      <a class="navbtn" href="index.html" id="navAdmin"><span class="ic">🏠</span><span>고객 홈페이지<small>메인 사이트로 이동</small></span></a>
-      <div class="twin-nav" id="twinNav">
-        <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
-          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
-        </button>
-        <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
-          <button data-dock="mini">미니</button>
-          <button data-dock="half">반화면</button>
-          <button data-dock="full">전체화면</button>
-        </div>
-      </div>
-      <div class="bar-right">
-        <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
-        <button class="bar-icon admin-only" id="barSettings" title="GLB · Supabase 설정">⚙</button>
-        <button class="bar-icon" id="barHelp" title="사용법">?</button>
-      </div>
-    </nav>
   </div><div class="dock-backdrop" id="dockBackdrop"></div>
 <div class="toast" id="toast"></div>
 
