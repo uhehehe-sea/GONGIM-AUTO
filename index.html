@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GONGIM AUTO 공임오토 — Duluth, GA | 공임만 받는 정비소</title>
+<meta name="description" content="GONGIM AUTO (공임오토) — Duluth, GA 자동차 정비소. 부품은 직접 준비하고 공임만 지불합니다. 엔진오일 교환 공임 $9.99. Google 평점 4.9 (리뷰 78개).">
+<style>
+  :root{
+    --ink:#14161a; --ink2:#3d434c; --muted:#6b7280; --line:#e5e7eb;
+    --bg:#f7f7f5; --card:#ffffff; --accent:#e8590c; --accent-dark:#c2410c;
+    --dark:#16181d; --dark2:#23262d; --gold:#f5b301;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-text-size-adjust:100%;}
+  a{color:inherit;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- header ---------- */
+  header{position:sticky; top:0; z-index:50; background:rgba(22,24,29,.97); color:#fff; border-bottom:1px solid #000;}
+  .head-in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; max-width:960px; margin:0 auto;}
+  .wordmark{font-weight:800; letter-spacing:.06em; font-size:20px; line-height:1.1; white-space:nowrap;}
+  .wordmark small{display:block; font-size:12px; font-weight:600; letter-spacing:.28em; color:#ffb27a;}
+  .head-actions{display:flex; gap:8px; align-items:center;}
+  .btn{display:inline-block; padding:10px 18px; border-radius:999px; font-weight:700; font-size:15px; text-decoration:none; border:0; cursor:pointer; text-align:center;}
+  .btn-accent{background:var(--accent); color:#fff;}
+  .btn-accent:hover{background:var(--accent-dark);}
+  .btn-ghost{background:transparent; color:#fff; border:1.5px solid #6b7280;}
+  .btn-ghost:hover{border-color:#fff;}
+  .btn-dark{background:var(--dark); color:#fff;}
+  .btn-dark:hover{background:#000;}
+  .lang-btn{padding:8px 14px; border-radius:999px; font-weight:700; font-size:14px; background:#2a2d34; color:#fff; border:1px solid #4b5563; cursor:pointer;}
+  .lang-btn:hover{border-color:#fff;}
+  .call-btn-mobile{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--dark); color:#fff; padding:56px 0 48px;}
+  .hero h1{font-size:clamp(38px,7vw,64px); line-height:1.05; letter-spacing:.02em; font-weight:900;}
+  .hero h1 .ko-name{display:block; font-size:clamp(20px,3.4vw,28px); font-weight:700; color:#ffb27a; letter-spacing:.14em; margin-top:6px;}
+  .hero .tagline{font-size:clamp(18px,3vw,24px); font-weight:700; margin-top:18px; color:#f3f4f6;}
+  .hero .sub{color:#9ca3af; margin-top:8px; font-size:16px;}
+  .rating{display:inline-flex; align-items:center; gap:8px; margin-top:20px; background:#23262d; border:1px solid #374151; border-radius:999px; padding:8px 16px; font-size:15px; font-weight:700;}
+  .rating .stars{color:var(--gold); letter-spacing:.08em;}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;}
+  .hero-meta{margin-top:22px; color:#d1d5db; font-size:15px; display:flex; flex-wrap:wrap; gap:6px 22px;}
+  .hero-meta b{color:#fff;}
+
+  /* ---------- sections ---------- */
+  section{padding:48px 0;}
+  section h2{font-size:clamp(24px,4vw,32px); font-weight:800; margin-bottom:6px;}
+  section .sec-sub{color:var(--muted); margin-bottom:24px; font-size:16px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px;}
+  .step .num{display:inline-flex; width:36px; height:36px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; align-items:center; justify-content:center; font-size:17px; margin-bottom:12px;}
+  .step h3{font-size:18px; margin-bottom:6px;}
+  .step p{color:var(--ink2); font-size:15px;}
+
+  /* price table */
+  table{width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden; font-size:15px;}
+  thead th{background:var(--dark); color:#fff; text-align:left; padding:13px 16px; font-size:14px; letter-spacing:.02em;}
+  thead th:last-child{text-align:right; white-space:nowrap;}
+  tbody td{padding:13px 16px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody td.price{text-align:right; font-weight:800; white-space:nowrap; color:var(--accent-dark);}
+  tbody tr.cat td{background:#f3f4f6; font-weight:800; border-top:1px solid var(--line); padding:10px 16px;}
+  tbody td .note{display:block; color:var(--muted); font-size:13.5px; font-weight:400; margin-top:2px;}
+  .table-note{color:var(--muted); font-size:14px; margin-top:12px;}
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:16px;}
+  .table-wrap table{border:0; border-radius:0;}
+
+  /* store prices */
+  .store-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .store-item{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; text-align:center;}
+  .store-item h3{font-size:16px; color:var(--ink2); font-weight:700;}
+  .store-item .p{font-size:30px; font-weight:900; color:var(--accent-dark); margin:8px 0 4px;}
+  .store-item .u{color:var(--muted); font-size:14px;}
+
+  /* hours + location */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .hours-list{list-style:none;}
+  .hours-list li{display:flex; justify-content:space-between; gap:12px; padding:12px 2px; border-bottom:1px solid var(--line); font-size:16px;}
+  .hours-list li:last-child{border-bottom:0;}
+  .hours-list li .closed{color:var(--accent-dark); font-weight:700;}
+  .loc p{font-size:16px; margin-bottom:8px;}
+  .loc .addr{font-weight:700; font-size:17px;}
+  .loc .phone-big{font-size:24px; font-weight:900; color:var(--accent-dark); text-decoration:none;}
+  .loc .phone-big:hover{text-decoration:underline;}
+  .loc-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;}
+  .fine{color:var(--muted); font-size:14px; margin-top:14px;}
+
+  footer{background:var(--dark); color:#9ca3af; padding:28px 0; font-size:14px;}
+  footer .wrap p{margin-bottom:6px;}
+  footer b{color:#e5e7eb;}
+
+  @media (max-width:680px){
+    .steps, .store-grid, .two-col{grid-template-columns:1fr;}
+    section{padding:36px 0;}
+    .head-actions .btn-ghost{display:none;}
+    .call-btn-mobile{display:inline-block;}
+    .wordmark{font-size:17px;}
+    .hero{padding:44px 0 36px;}
+    .table-wrap table{min-width:560px; font-size:14px;}
+    tbody td, thead th{padding:11px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="wordmark">GONGIM AUTO<small>공임오토</small></div>
+    <div class="head-actions">
+      <a class="btn btn-ghost" href="tel:+14049553915" data-ko="전화하기" data-en="Call now">전화하기</a>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap">
+    <h1>GONGIM AUTO<span class="ko-name">공임오토</span></h1>
+    <p class="tagline" data-ko="부품은 직접 준비하고, 공임만 지불하는 정비소" data-en="Bring your own parts. Pay labor only.">부품은 직접 준비하고, 공임만 지불하는 정비소</p>
+    <p class="sub" data-ko="엔진오일 교환 공임 $9.99부터 — 작업 전 공임을 먼저 안내해 드립니다." data-en="Engine oil change labor from $9.99 — labor cost confirmed before any work.">엔진오일 교환 공임 $9.99부터 — 작업 전 공임을 먼저 안내해 드립니다.</p>
+    <div class="rating"><span class="stars">★★★★★</span><span>4.9</span><span data-ko="· Google 리뷰 78개" data-en="· 78 Google reviews">· Google 리뷰 78개</span></div>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href="tel:+14049553915" data-ko="전화하기 · (404) 955-3915" data-en="Call · (404) 955-3915">전화하기 · (404) 955-3915</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Gongim+Auto+Duluth+GA" target="_blank" rel="noopener" data-ko="길찾기" data-en="Get directions">길찾기</a>
+    </div>
+    <div class="hero-meta">
+      <span><b data-ko="주소" data-en="Address">주소</b> · 3580 Buford Hwy NE Ste A, Duluth, GA 30096</span>
+      <span><b data-ko="영업시간" data-en="Hours">영업시간</b> · <span data-ko="월–금 8:30–19:00 · 토 8:30–15:00" data-en="Mon–Fri 8:30 AM–7:00 PM · Sat 8:30 AM–3:00 PM">월–금 8:30–19:00 · 토 8:30–15:00</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <h2 data-ko="이용 방법" data-en="How it works">이용 방법</h2>
+    <p class="sec-sub" data-ko="공임오토는 공임만 받는 정비소입니다." data-en="Gongim Auto is a labor-only repair shop.">공임오토는 공임만 받는 정비소입니다.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3 data-ko="부품·오일 직접 준비" data-en="Bring your own parts &amp; oil">부품·오일 직접 준비</h3>
+        <p data-ko="근처 AutoZone·NAPA·Advance Auto에서 구입할 수 있고, Amazon이 가장 저렴합니다. 엔진오일은 Walmart·Costco가, 타이어는 Walmart 온라인이 편리하고 저렴합니다. 매장에서도 합리적인 가격에 부품을 판매합니다." data-en="Buy parts at nearby AutoZone, NAPA, or Advance Auto — Amazon is the cheapest. Engine oil is cheaper at Walmart and Costco; tires are convenient and cheap at Walmart online. The shop also sells parts at reasonable prices.">근처 AutoZone·NAPA·Advance Auto에서 구입할 수 있고, Amazon이 가장 저렴합니다. 엔진오일은 Walmart·Costco가, 타이어는 Walmart 온라인이 편리하고 저렴합니다. 매장에서도 합리적인 가격에 부품을 판매합니다.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3 data-ko="작업 전 공임 확인" data-en="Confirm labor cost first">작업 전 공임 확인</h3>
+        <p data-ko="전화로 차량과 작업 내용을 알려주면 작업 전에 공임을 안내해 드립니다. 다른 세부 공임도 전화로 확인하세요." data-en="Call with your vehicle and job details — the labor cost is confirmed before any work begins. Other labor costs are available by phone.">전화로 차량과 작업 내용을 알려주면 작업 전에 공임을 안내해 드립니다. 다른 세부 공임도 전화로 확인하세요.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3 data-ko="공임만 지불" data-en="Pay labor only">공임만 지불</h3>
+        <p data-ko="부품값 없이 공임만 받습니다. 온라인으로 주문한 타이어도 매장에서 장착해 드립니다. 타이어 구매가 어려우면 구매를 도와드립니다 (보통 당일 배송, 늦어도 다음 날)." data-en="No parts markup — labor only. Tires ordered online can be installed at the shop. If buying tires online is difficult, the shop can help you purchase them (usually delivered the same day, at the latest the next day).">부품값 없이 공임만 받습니다. 온라인으로 주문한 타이어도 매장에서 장착해 드립니다. 타이어 구매가 어려우면 구매를 도와드립니다 (보통 당일 배송, 늦어도 다음 날).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES & LABOR PRICES ============ -->
+<section id="prices" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <h2 data-ko="작업 · 공임표" data-en="Services &amp; labor prices">작업 · 공임표</h2>
+    <p class="sec-sub" data-ko="공임오토 광고(2026-11-02) 기준. 작업 전 전화로 공임을 확인해 주세요." data-en="Based on the shop's ad (Nov 2, 2026). Please confirm the labor cost by phone before work.">공임오토 광고(2026-11-02) 기준. 작업 전 전화로 공임을 확인해 주세요.</p>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-ko="작업" data-en="Service">작업</th>
+          <th data-ko="내용" data-en="Details">내용</th>
+          <th data-ko="공임" data-en="Labor">공임</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat"><td colspan="3" data-ko="엔진오일 교환" data-en="Engine oil change">엔진오일 교환</td></tr>
+        <tr>
+          <td data-ko="엔진오일 교환" data-en="Engine oil change">엔진오일 교환</td>
+          <td><span data-ko="오일·오일필터 지참 시" data-en="With customer-supplied oil &amp; filter">오일·오일필터 지참 시</span><span class="note" data-ko="대형 SUV·밴 +$10~20 추가 / 일부 차종은 교환 불가" data-en="Large SUVs/Vans +$10–20 / some models cannot be serviced">대형 SUV·밴 +$10~20 추가 / 일부 차종은 교환 불가</span></td>
+          <td class="price">$9.99</td>
+        </tr>
+
+        <tr class="cat"><td colspan="3" data-ko="에어컨" data-en="Air conditioning">에어컨</td></tr>
+        <tr>
+          <td data-ko="에어컨 가스 충전" data-en="A/C gas refill">에어컨 가스 충전</td>
+          <td><span data-ko="R-134a 가스 포함 · 1,000g 미만" data-en="Includes R-134a gas · under 1,000g">R-134a 가스 포함 · 1,000g 미만</span></td>
+          <td class="price">$100</td>
+        </tr>
+        <tr>
+          <td data-ko="에어컨 가스 충전" data-en="A/C gas refill">에어컨 가스 충전</td>
+          <td><span data-ko="R-134a 가스 포함 · 1,000g 이상" data-en="Includes R-134a gas · over 1,000g">R-134a 가스 포함 · 1,000g 이상</span></td>
+          <td class="price">$130</td>
+        </tr>
+
+        <tr class="cat"><td colspan="3" data-ko="자동변속기 오일 교환" data-en="Automatic transmission fluid change">자동변속기 오일 교환</td></tr>
+        <tr>
+          <td data-ko="드레인식" data-en="Drain method">드레인식</td>
+          <td><span data-ko="레벨 게이지 있음" data-en="With level gauge">레벨 게이지 있음</span><span class="note" data-ko="추가 작업 $30/회" data-en="Additional work $30 per time">추가 작업 $30/회</span></td>
+          <td class="price">$60<span data-ko="/회" data-en="/time">/회</span></td>
+        </tr>
+        <tr>
+          <td data-ko="드레인식" data-en="Drain method">드레인식</td>
+          <td><span data-ko="레벨 게이지 없음" data-en="Without level gauge">레벨 게이지 없음</span><span class="note" data-ko="추가 작업 $40/회" data-en="Additional work $40 per time">추가 작업 $40/회</span></td>
+          <td class="price">$80<span data-ko="/회" data-en="/time">/회</span></td>
+        </tr>
+        <tr>
+          <td data-ko="순환식" data-en="Circulation method">순환식</td>
+          <td><span data-ko="레벨 게이지 있음 차량" data-en="Vehicles with level gauge">레벨 게이지 있음 차량</span></td>
+          <td class="price">$100</td>
+        </tr>
+        <tr>
+          <td data-ko="순환식" data-en="Circulation method">순환식</td>
+          <td><span data-ko="레벨 게이지 없음 차량" data-en="Vehicles without level gauge">레벨 게이지 없음 차량</span></td>
+          <td class="price">$120</td>
+        </tr>
+        <tr>
+          <td data-ko="후륜구동" data-en="Rear-wheel drive">후륜구동</td>
+          <td><span data-ko="드레인식" data-en="Drain type">드레인식</span></td>
+          <td class="price">$130</td>
+        </tr>
+        <tr>
+          <td data-ko="후륜구동" data-en="Rear-wheel drive">후륜구동</td>
+          <td><span data-ko="순환식" data-en="Circulation type">순환식</span></td>
+          <td class="price">$150</td>
+        </tr>
+
+        <tr class="cat"><td colspan="3" data-ko="브레이크" data-en="Brakes">브레이크</td></tr>
+        <tr>
+          <td data-ko="브레이크 패드 교환" data-en="Brake pad replacement">브레이크 패드 교환</td>
+          <td><span data-ko="코롤라 기준 · 좌우 세트" data-en="Based on Corolla · left &amp; right set">코롤라 기준 · 좌우 세트</span><span class="note" data-ko="대형차·패드 센서·스캐너 리셋·EPB·4피스톤 브레이크 등 추가 요금 — 사전 전화 문의" data-en="Additional fees for large vehicles, pad sensors, scanner reset, EPB, 4-piston brakes, etc. — call in advance">대형차·패드 센서·스캐너 리셋·EPB·4피스톤 브레이크 등 추가 요금 — 사전 전화 문의</span></td>
+          <td class="price">$50~</td>
+        </tr>
+        <tr>
+          <td data-ko="브레이크액 교환" data-en="Brake fluid change">브레이크액 교환</td>
+          <td><span data-ko="승용차 · 1리터 기준 (추가 1리터당 $30)" data-en="Passenger cars · based on 1 liter ($30 per additional liter)">승용차 · 1리터 기준 (추가 1리터당 $30)</span></td>
+          <td class="price">$60</td>
+        </tr>
+        <tr>
+          <td data-ko="브레이크액 교환" data-en="Brake fluid change">브레이크액 교환</td>
+          <td><span data-ko="4피스톤 브레이크 차량 · 1리터 기준" data-en="4-piston brake vehicles · based on 1 liter">4피스톤 브레이크 차량 · 1리터 기준</span></td>
+          <td class="price">$80</td>
+        </tr>
+        <tr>
+          <td data-ko="리저버 탱크 청소" data-en="Reservoir tank cleaning">리저버 탱크 청소</td>
+          <td><span data-ko="브레이크 클리너 포함" data-en="Includes brake cleaner">브레이크 클리너 포함</span><span class="note" data-ko="유럽차·대형차 추가 요금 문의" data-en="Additional fees for European cars and large vehicles — please inquire">유럽차·대형차 추가 요금 문의</span></td>
+          <td class="price">$20</td>
+        </tr>
+
+        <tr class="cat"><td colspan="3" data-ko="파워스티어링 · 냉각수 · 타이어" data-en="Power steering · Coolant · Tires">파워스티어링 · 냉각수 · 타이어</td></tr>
+        <tr>
+          <td data-ko="파워스티어링 오일 교환" data-en="Power steering fluid change">파워스티어링 오일 교환</td>
+          <td><span data-ko="단순 흡입식 (오일 1QT 필요)" data-en="Simple suction method (needs 1QT oil)">단순 흡입식 (오일 1QT 필요)</span></td>
+          <td class="price">$40</td>
+        </tr>
+        <tr>
+          <td data-ko="파워스티어링 오일 교환" data-en="Power steering fluid change">파워스티어링 오일 교환</td>
+          <td><span data-ko="진공 순환식 (오일 2QT 필요)" data-en="Vacuum circulation method (needs 2QT oil)">진공 순환식 (오일 2QT 필요)</span></td>
+          <td class="price">$60</td>
+        </tr>
+        <tr>
+          <td data-ko="타이어 로테이션" data-en="Tire rotation">타이어 로테이션</td>
+          <td><span data-ko="승용차" data-en="Passenger cars">승용차</span></td>
+          <td class="price">$18</td>
+        </tr>
+        <tr>
+          <td data-ko="타이어 로테이션" data-en="Tire rotation">타이어 로테이션</td>
+          <td><span data-ko="중형 SUV·픽업·전기차" data-en="Mid-size SUV / pickup trucks / electric cars">중형 SUV·픽업·전기차</span></td>
+          <td class="price">$20</td>
+        </tr>
+        <tr>
+          <td data-ko="타이어 로테이션" data-en="Tire rotation">타이어 로테이션</td>
+          <td><span data-ko="대형 풀사이즈 차량" data-en="Full-size large vehicles">대형 풀사이즈 차량</span></td>
+          <td class="price">$25</td>
+        </tr>
+        <tr>
+          <td data-ko="냉각수 교환" data-en="Coolant change">냉각수 교환</td>
+          <td><span data-ko="라디에이터 캡 드레인식" data-en="Radiator cap drain method">라디에이터 캡 드레인식</span></td>
+          <td class="price">$50</td>
+        </tr>
+        <tr>
+          <td data-ko="냉각수 교환" data-en="Coolant change">냉각수 교환</td>
+          <td><span data-ko="순환식 교환" data-en="Circulation change">순환식 교환</span></td>
+          <td class="price">$70</td>
+        </tr>
+        <tr>
+          <td data-ko="냉각수 교환" data-en="Coolant change">냉각수 교환</td>
+          <td><span data-ko="독일차·특수 차량" data-en="German cars and some special vehicles">독일차·특수 차량</span></td>
+          <td class="price">$90</td>
+        </tr>
+
+        <tr class="cat"><td colspan="3" data-ko="기타 작업 · 공임만 받는 교체" data-en="Other work · Labor-only replacement">기타 작업 · 공임만 받는 교체</td></tr>
+        <tr>
+          <td data-ko="단순 펑크 수리" data-en="Simple flat tire repair">단순 펑크 수리</td>
+          <td></td>
+          <td class="price">$10</td>
+        </tr>
+        <tr>
+          <td data-ko="단순 육안 점검" data-en="Simple visual inspection">단순 육안 점검</td>
+          <td></td>
+          <td class="price" data-ko="무료" data-en="Free">무료</td>
+        </tr>
+        <tr>
+          <td data-ko="고장코드 스캔·리셋" data-en="Fault code scan &amp; reset">고장코드 스캔·리셋</td>
+          <td></td>
+          <td class="price">$30</td>
+        </tr>
+        <tr>
+          <td data-ko="종합 진단" data-en="Comprehensive diagnostic">종합 진단</td>
+          <td><span data-ko="하부 점검·누수 점검 등" data-en="Undercarriage inspection, leak inspection, etc.">하부 점검·누수 점검 등</span></td>
+          <td class="price" data-ko="전화 문의" data-en="Call for price">전화 문의</td>
+        </tr>
+        <tr>
+          <td data-ko="부품 교체 (공임만)" data-en="Parts replacement (labor only)">부품 교체 (공임만)</td>
+          <td><span data-ko="브레이크 로터·캘리퍼·쇽업소버·점화플러그·타이어 등 — 부품 지참 시 공임만 청구" data-en="Brake rotors, calipers, shocks, spark plugs, tires, etc. — labor only with customer-supplied parts">브레이크 로터·캘리퍼·쇽업소버·점화플러그·타이어 등 — 부품 지참 시 공임만 청구</span></td>
+          <td class="price" data-ko="전화 문의" data-en="Call for price">전화 문의</td>
+        </tr>
+        <tr>
+          <td data-ko="배터리 장착" data-en="Battery installation">배터리 장착</td>
+          <td><span data-ko="배터리 직접 지참 시 공임만 받고 장착" data-en="Bring your own battery — labor fee only">배터리 직접 지참 시 공임만 받고 장착</span></td>
+          <td class="price" data-ko="전화 문의" data-en="Call for price">전화 문의</td>
+        </tr>
+        <tr>
+          <td data-ko="타이어 장착" data-en="Tire installation">타이어 장착</td>
+          <td><span data-ko="온라인 주문 타이어 매장 장착" data-en="Tires ordered online, installed at the shop">온라인 주문 타이어 매장 장착</span></td>
+          <td class="price" data-ko="전화 문의" data-en="Call for price">전화 문의</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="table-note" data-ko="* 자동변속기 오일은 대부분 플러시·순환식 교환이 가능합니다 (일부 차량 추가 요금). 작업 전 공임을 먼저 안내해 드립니다." data-en="* Most vehicles can have transmission fluid changed with flush / circulation method (some vehicles have additional fees). Labor cost is confirmed before work.">* 자동변속기 오일은 대부분 플러시·순환식 교환이 가능합니다 (일부 차량 추가 요금). 작업 전 공임을 먼저 안내해 드립니다.</p>
+  </div>
+</section>
+
+<!-- ============ STORE OIL PRICES ============ -->
+<section id="store">
+  <div class="wrap">
+    <h2 data-ko="매장 판매가" data-en="In-store prices">매장 판매가</h2>
+    <p class="sec-sub" data-ko="매장에서도 합리적인 가격에 오일·필터를 판매합니다." data-en="The shop also sells oil and filters at reasonable prices.">매장에서도 합리적인 가격에 오일·필터를 판매합니다.</p>
+    <div class="store-grid">
+      <div class="store-item">
+        <h3>Synthetic Blend</h3>
+        <div class="p">$4<span style="font-size:18px;">/qt</span></div>
+        <div class="u" data-ko="일반 오일" data-en="Regular oil">일반 오일</div>
+      </div>
+      <div class="store-item">
+        <h3>Full Synthetic</h3>
+        <div class="p">$7<span style="font-size:18px;">/qt</span></div>
+        <div class="u" data-ko="합성유" data-en="Synthetic oil">합성유</div>
+      </div>
+      <div class="store-item">
+        <h3 data-ko="오일 필터" data-en="Oil filter">오일 필터</h3>
+        <div class="p">$5–20</div>
+        <div class="u" data-ko="차종별 상이" data-en="Varies by vehicle model">차종별 상이</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOURS + LOCATION ============ -->
+<section id="visit" style="background:#fff; border-top:1px solid var(--line);">
+  <div class="wrap">
+    <h2 data-ko="영업시간 · 찾아오시는 길" data-en="Hours &amp; location">영업시간 · 찾아오시는 길</h2>
+    <p class="sec-sub" data-ko="전화로 예약·문의해 주세요." data-en="Call for appointments and questions.">전화로 예약·문의해 주세요.</p>
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-bottom:8px;" data-ko="영업시간" data-en="Hours">영업시간</h3>
+        <ul class="hours-list">
+          <li><span data-ko="월요일 – 금요일" data-en="Monday – Friday">월요일 – 금요일</span><span>8:30 AM – 7:00 PM</span></li>
+          <li><span data-ko="토요일" data-en="Saturday">토요일</span><span>8:30 AM – 3:00 PM</span></li>
+          <li><span data-ko="일요일" data-en="Sunday">일요일</span><span class="closed" data-ko="휴무" data-en="Closed">휴무</span></li>
+        </ul>
+        <p class="fine" data-ko="* 일요일 영업시간은 Google Maps 목록에 없어 휴무로 표기합니다." data-en="* No Sunday hours are listed on Google Maps, so Sunday is shown as closed.">* 일요일 영업시간은 Google Maps 목록에 없어 휴무로 표기합니다.</p>
+      </div>
+      <div class="card loc">
+        <h3 style="margin-bottom:8px;">GONGIM AUTO <span style="color:var(--muted); font-weight:600;">공임오토</span></h3>
+        <p class="addr">3580 Buford Hwy NE Ste A<br>Duluth, GA 30096</p>
+        <p><a class="phone-big" href="tel:+14049553915">(404) 955-3915</a></p>
+        <p><span class="stars" style="color:var(--gold);">★★★★★</span> <b>4.9</b> <span data-ko="· Google 리뷰 78개" data-en="· 78 Google reviews">· Google 리뷰 78개</span></p>
+        <div class="loc-actions">
+          <a class="btn btn-accent" href="tel:+14049553915" data-ko="전화하기" data-en="Call now">전화하기</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Gongim+Auto+Duluth+GA" target="_blank" rel="noopener" data-ko="Google 지도에서 길찾기" data-en="Directions on Google Maps">Google 지도에서 길찾기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>GONGIM AUTO 공임오토</b> · 3580 Buford Hwy NE Ste A, Duluth, GA 30096 · (404) 955-3915</p>
+    <p data-ko="공임표·매장 판매가는 2026년 11월 2일 공임오토 광고(usakim.com) 기준입니다. 가격과 영업시간은 변경될 수 있으니 작업 전 전화로 확인해 주세요. Google 평점 4.9 (리뷰 78개)는 Google Maps 목록 기준입니다." data-en="Labor prices and in-store prices are based on the shop's ad of Nov 2, 2026 (usakim.com). Prices and hours may change — please confirm by phone before work. Google rating 4.9 (78 reviews) is from the Google Maps listing.">공임표·매장 판매가는 2026년 11월 2일 공임오토 광고(usakim.com) 기준입니다. 가격과 영업시간은 변경될 수 있으니 작업 전 전화로 확인해 주세요. Google 평점 4.9 (리뷰 78개)는 Google Maps 목록 기준입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lang = 'ko';
+  var btn = document.getElementById('langBtn');
+  function setLang(l){
+    lang = l;
+    var els = document.querySelectorAll('[data-ko]');
+    for (var i = 0; i < els.length; i++){
+      var v = els[i].getAttribute('data-' + l);
+      if (v !== null) els[i].textContent = v;
+    }
+    document.documentElement.lang = (l === 'ko') ? 'ko' : 'en';
+    if (btn) btn.textContent = (l === 'ko') ? 'EN' : '한국어';
+  }
+  if (btn) btn.addEventListener('click', function(){ setLang(lang === 'ko' ? 'en' : 'ko'); });
+})();
+</script>
+</body>
+</html>
