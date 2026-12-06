@@ -741,7 +741,7 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
         <div class="panel">
           <div class="panel-head"><h2>공임 계산 기준</h2></div>
           <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-            <div class="note"><b style="color:var(--ink)">차종 계수</b><br />승용 1.0 · SUV 1.22 · 대형 1.62 배율을 표준공임에 적용합니다.</div>
+            <div class="note"><b style="color:var(--ink)">차종별 단가</b><br />승용 · SUV · 대형 단가는 표에 적힌 그대로 적용됩니다. (Gongim Auto 실제 단가, USD)</div>
             <div class="note"><b style="color:var(--ink)">부품 지참</b><br />공임만 청구합니다. 부품은 고객이 준비하거나 매장에서 별도 구매합니다.</div>
             <div class="note"><b style="color:var(--ink)">원스톱</b><br />공임 + 부품 추정가를 함께 표시합니다. 실제 부품가는 입고 후 확정됩니다.</div>
             <div class="note"><b style="color:var(--ink)">표시 금액</b><br />부가세 포함 예상 금액이며, 추가 진단이 필요한 경우 작업 전에 안내합니다.</div>
@@ -799,9 +799,10 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
 
               <div class="field wide">
                 <div class="totals">
-                  <div class="tl-row"><span>공임 합계</span><b id="sumLabor">₩0</b></div>
-                  <div class="tl-row"><span>부품 추정가</span><b id="sumParts">₩0</b></div>
-                  <div class="tl-row grand"><span>총 예상 금액</span><b id="sumTotal">₩0</b></div>
+                  <div class="tl-row"><span>공임 합계</span><b id="sumLabor">$0</b></div>
+                  <div class="tl-row"><span>부품 추정가</span><b id="sumParts">$0</b></div>
+                  <div class="tl-row grand"><span>총 예상 금액</span><b id="sumTotal">$0</b></div>
+                  <div class="tl-note" id="sumNote" style="font-size:12px;color:#b45309;margin-top:4px"></div>
                   <div style="margin-top:8px">
                     <label style="display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:5px">부품 방식</label>
                     <div class="seg" id="bkPartsSeg">
@@ -890,7 +891,7 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
           <div class="form-grid" style="grid-template-columns:1fr auto">
             <div class="field">
               <label for="qaText">질문하기</label>
-              <input class="input" id="qaText" type="text" placeholder="예: SUV 타이어 4본 공임이 얼마인가요?" maxlength="120" />
+              <input class="input" id="qaText" type="text" placeholder="예: SUV 타이어 로테이션 공임이 얼마인가요?" maxlength="120" />
             </div>
             <div class="field" style="align-self:end"><button class="btn btn-primary" id="qaAdd">질문 등록</button></div>
           </div>
@@ -1193,35 +1194,59 @@ function promoteToday() {
 }
 const BAYS = SLOTS.filter(function (s) { return s.kind === 'bay'; });
 
-/* 표준공임표(승용 기준) → 차종 계수 */
+/* 표준공임표 — Gongim Auto 실제 단가 (usakim 광고, USD). [코드, 공정명, 승용공임, SUV공임, 대형공임, 승용부품, SUV부품, 대형부품]
+   공임만 받는 정비소라 부품은 전부 지참(0). labor가 null이면 가격 미정 → "전화 문의"로 표시하고 금액 계산에서는 0으로 취급한다.
+   엔진오일 대형은 광고의 +$10~20 중 하한 $10을 적용해 $19.99로 했다. */
 const BASE_ITEMS = [
-  ['oil', '엔진오일 교환', 45000, 52000],
-  ['brake', '브레이크 패드(앞)', 80000, 68000],
-  ['mission', '미션오일 교환', 65000, 48000],
-  ['tire', '타이어 4본 교환', 60000, 320000],
-  ['acfilter', '에어컨 필터', 25000, 18000],
-  ['battery', '배터리 교체', 35000, 135000],
-  ['inspect', '종합점검 (32항목)', 50000, 0],
-  ['align', '휠 얼라인먼트', 50000, 0],
-  ['under', '하부 방청 코팅', 70000, 40000]
+  ['oil', '엔진오일 교환', 9.99, 9.99, 19.99, 0, 0, 0],
+  ['tire', '타이어 로테이션', 18, 20, 25, 0, 0, 0],
+  ['brake', '브레이크 패드', 50, 50, 50, 0, 0, 0],
+  ['mission', '자동변속기 오일 교환', 60, 60, 60, 0, 0, 0],
+  ['acgas1', '에어컨 가스 충전(1,000g 미만)', 100, 100, 100, 0, 0, 0],
+  ['acgas2', '에어컨 가스 충전(1,000g 이상)', 130, 130, 130, 0, 0, 0],
+  ['brakefluid', '브레이크액', 60, 60, 60, 0, 0, 0],
+  ['coolant', '냉각수', 50, 50, 50, 0, 0, 0],
+  ['steering', '파워스티어링 오일', 40, 40, 40, 0, 0, 0],
+  ['puncture', '펑크 수리', 10, 10, 10, 0, 0, 0],
+  ['scan', '고장코드 스캔·리셋', 30, 30, 30, 0, 0, 0],
+  ['inspect', '육안 점검', 0, 0, 0, 0, 0, 0],
+  ['diag', '종합 진단', null, null, null, 0, 0, 0],
+  ['battery', '배터리 교체', null, null, null, 0, 0, 0],
+  ['align', '휠 얼라인먼트', null, null, null, 0, 0, 0],
+  ['under', '하부 방청 코팅', null, null, null, 0, 0, 0],
+  ['acfilter', '에어컨 필터', null, null, null, 0, 0, 0]
 ];
-const TYPE_FACTOR = { sedan: 1, suv: 1.22, large: 1.62 };
-const PARTS_FACTOR = { sedan: 1, suv: 1.15, large: 1.5 };
-const r1k = function (n) { return Math.round(n / 1000) * 1000; };
+/* 차종별 단가는 표에 적힌 그대로 쓴다 (승용/SUV/대형 열이 각각 있음). 예전 차종별 배율·천원 단위 반올림은 USD에 맞지 않아 삭제했다. */
+const SIZE_COL = { sedan: 2, suv: 3, large: 4 };
+const SIZE_PCOL = { sedan: 5, suv: 6, large: 7 };
 const LABOR = {};
 ['sedan', 'suv', 'large'].forEach(function (t) {
   LABOR[t] = BASE_ITEMS.map(function (it) {
-    return { id: it[0], name: it[1], labor: r1k(it[2] * TYPE_FACTOR[t]), parts: r1k(it[3] * PARTS_FACTOR[t]) };
+    return { id: it[0], name: it[1], labor: it[SIZE_COL[t]] == null ? null : Number(it[SIZE_COL[t]]), parts: Number(it[SIZE_PCOL[t]]) || 0 };
   });
 });
 const itemOf = function (type, id) {
   return (LABOR[type] || []).find(function (x) { return x.id === id; }) || { id: id, name: id, labor: 0, parts: 0 };
 };
+/* 차량에 전화 문의(가격 미정) 항목이 포함돼 있는지 */
+const hasNullPrice = function (v) {
+  return (v.items || []).some(function (id) { const it = itemOf(v.type, id); return it && it.labor == null; });
+};
 
 /* ---------------- 유틸 ---------------- */
 const $ = function (s, r) { return (r || document).querySelector(s); };
 const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-const won = function (n) { return '₩' + Math.round(n || 0).toLocaleString('ko-KR'); };
+/* 미국 업체라 달러 표시. 소수는 최대 2자리 ($9.99는 $9.99, $50은 $50). */
+const usd = function (n) {
+  n = Number(n || 0);
+  return '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+};
+/* 단가 표시: null → 전화 문의, 0 → 무료, 그 외 → 달러 */
+const priceLabel = function (n) {
+  if (n == null) return '전화 문의';
+  if (!Number(n)) return '무료';
+  return usd(n);
+};
 const pad2 = function (n) { return String(n).padStart(2, '0'); };
 const hhmm = function (ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
 const esc = function (s) {
@@ -1772,8 +1797,9 @@ function renderCustomer() {
       '<div class="cust-facts">' +
       '<div class="fact"><label>예약 일시</label><b>' + esc(v.dateKey || '') + ' ' + esc(v.slotTime || '') + (v.resvType === 'urgent' ? ' · 당일·긴급' : ' · 일반') + '</b></div>' +
       '<div class="fact"><label>정비 항목</label><b>' + (v.items || []).length + '건</b></div>' +
-      '<div class="fact"><label>예상 금액</label><b>' + won(amountOf(v, true)) + '</b></div>' +
+      '<div class="fact"><label>예상 금액</label><b>' + usd(amountOf(v, true)) + '</b></div>' +
       '</div>' +
+      (hasNullPrice(v) ? '<div class="note" style="margin-top:8px">※ 전화 문의 항목이 포함되어 있습니다. 확정 금액은 매장에 문의해 주세요.</div>' : '') +
       '<div style="margin-top:12px">' + (v.items || []).map(function (id) { const it = itemOf(v.type, id); return '<span class="chip ghost" style="font-size:10.5px">' + esc(it.name) + '</span>'; }).join(' ') + '</div>' +
       partsSectionHTML(v) +
       changeCancelHTML(v) +
@@ -1809,14 +1835,14 @@ function renderCustomer() {
       '<div class="fact"><label>현재 단계</label><b>' + STAGES[v.stage] + ' — ' + STAGE_DESC[v.stage] + '</b></div>' +
       '<div class="fact"><label>예상 완료</label><b>' + (v.stage >= 5 ? '출고 가능' : etaLabel(v)) + '</b></div>' +
       '<div class="fact"><label>정비 항목</label><b>' + (v.items || []).length + '건</b></div>' +
-      '<div class="fact"><label>예상 금액</label><b>' + won(amountOf(v, true)) + '</b></div>' +
+      '<div class="fact"><label>예상 금액</label><b>' + usd(amountOf(v, true)) + '</b></div>' +
     '</div>' +
     '<div style="margin-top:12px">' + items + '</div>' +
     (v.invoiceNo
       ? '<div class="inv-card"><div class="row"><b>인보이스</b><span class="n">' + esc(v.invoiceNo) + '</span>' +
         '<span class="chip" style="background:#e9fbf3;color:#047857;border-color:#b7ecd9;font-size:10px">예약 확정</span>' +
         '<button class="btn btn-sm" id="custInvBtn" style="margin-left:auto">미리보기 / 인쇄</button></div>' +
-        '<div class="note" style="margin-top:6px">합계 ' + won(amountOf(v, true)) + ' · 발송 기록은 매장에서 확인할 수 있습니다.</div></div>'
+        '<div class="note" style="margin-top:6px">합계 ' + usd(amountOf(v, true)) + ' · 발송 기록은 매장에서 확인할 수 있습니다.' + (hasNullPrice(v) ? ' · 전화 문의 항목 포함' : '') + '</div></div>'
       : '') +
     partsSectionHTML(v) +
     changeCancelHTML(v) +
@@ -1880,7 +1906,7 @@ function renderLaborTable() {
     const cells = ['sedan', 'suv', 'large'].map(function (t) {
       const it = itemOf(t, id);
       const showParts = laborParts === 'ones';
-      return '<td class="num price">' + won(it.labor) + (showParts && it.parts ? '<small>부품 ' + won(it.parts) + '</small>' : (showParts ? '<small>부품 지참</small>' : '')) + '</td>';
+      return '<td class="num price">' + priceLabel(it.labor) + (showParts && it.parts ? '<small>부품 ' + usd(it.parts) + '</small>' : (showParts ? '<small>부품 지참</small>' : '')) + '</td>';
     }).join('');
     return '<tr>' +
       '<td class="pickcell"><input type="checkbox" data-cart="' + esc(id) + '"' + (cart.indexOf(id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(r.name) + ' 선택" /></td>' +
@@ -1892,8 +1918,8 @@ function renderLaborTable() {
 function updateLaborSummary() {
   const n = cart.length;
   const sum = cartSum('sedan', laborParts);
-  const note = $('#laborPickNote'); if (note) note.textContent = n ? n + '건 선택 · 승용 기준' : '항목을 선택하면 예상 금액이 계산됩니다.';
-  const s = $('#laborSum'); if (s) s.innerHTML = n ? '<b style="color:var(--brand);font-size:15px">' + won(sum.total) + '</b>' + (laborParts === 'ones' ? ' (공임 ' + won(sum.labor) + ' + 부품)' : ' (공임만)') : '';
+  const note = $('#laborPickNote'); if (note) note.textContent = n ? n + '건 선택 · 승용 기준' + (cart.some(function (id) { const it = itemOf('sedan', id); return it && it.labor == null; }) ? ' · 전화 문의 항목 포함' : '') : '항목을 선택하면 예상 금액이 계산됩니다.';
+  const s = $('#laborSum'); if (s) s.innerHTML = n ? '<b style="color:var(--brand);font-size:15px">' + usd(sum.total) + '</b>' + (laborParts === 'ones' ? ' (공임 ' + usd(sum.labor) + ' + 부품)' : ' (공임만)') : '';
 }
 
 function renderBookingItems() {
@@ -1901,7 +1927,7 @@ function renderBookingItems() {
   if (!box) return;
   box.innerHTML = LABOR[bookingType].map(function (it) {
     return '<label class="item-row"><input type="checkbox" value="' + esc(it.id) + '"' + (cart.indexOf(it.id) >= 0 ? ' checked' : '') + ' />' +
-      '<b>' + esc(it.name) + '</b><span>' + won(it.labor) + ((bookingParts === 'ones') && it.parts ? ' + ' + won(it.parts) : '') + '</span></label>';
+      '<b>' + esc(it.name) + '</b><span>' + priceLabel(it.labor) + ((bookingParts === 'ones') && it.parts ? ' + ' + usd(it.parts) : '') + '</span></label>';
   }).join('');
   updateTotals();
 }
@@ -1911,9 +1937,14 @@ function updateTotals() {
   const withParts = bookingParts === 'ones';
   const sum = cartSum(bookingType, withParts ? 'ones' : 'self');
   const ic = $('#itemCount'); if (ic) ic.textContent = ids.length + '건';
-  const l = $('#sumLabor'); if (l) l.textContent = won(sum.labor);
-  const p = $('#sumParts'); if (p) p.textContent = withParts ? won(sum.parts) : '₩0 (지참)';
-  const t = $('#sumTotal'); if (t) t.textContent = won(sum.total);
+  const l = $('#sumLabor'); if (l) l.textContent = usd(sum.labor);
+  const p = $('#sumParts'); if (p) p.textContent = withParts ? usd(sum.parts) : '$0 (지참)';
+  const t = $('#sumTotal'); if (t) t.textContent = usd(sum.total);
+  const sn = $('#sumNote');
+  if (sn) {
+    const hasNull = ids.some(function (id) { const it = itemOf(bookingType, id); return it && it.labor == null; });
+    sn.textContent = hasNull ? '※ 전화 문의 항목이 포함되어 있습니다. 확정 금액은 매장에 문의해 주세요.' : '';
+  }
 }
 
 function renderMyCar() {
@@ -2489,8 +2520,8 @@ function rowsFromBase() {
     const id = r[0], name = r[1];
     return {
       id: id, name: name,
-      labor: { sedan: r1k(r[2] * TYPE_FACTOR.sedan), suv: r1k(r[2] * TYPE_FACTOR.suv), large: r1k(r[2] * TYPE_FACTOR.large) },
-      parts: { sedan: r1k(r[3] * PARTS_FACTOR.sedan), suv: r1k(r[3] * PARTS_FACTOR.suv), large: r1k(r[3] * PARTS_FACTOR.large) }
+      labor: { sedan: r[2] == null ? null : Number(r[2]), suv: r[3] == null ? null : Number(r[3]), large: r[4] == null ? null : Number(r[4]) },
+      parts: { sedan: Number(r[5]) || 0, suv: Number(r[6]) || 0, large: Number(r[7]) || 0 }
     };
   });
 }
@@ -2500,7 +2531,8 @@ function rebuildLabor(rows) {
   RATE_ROWS = rows.map(function (r) { return r; });
   ['sedan', 'suv', 'large'].forEach(function (t) {
     LABOR[t] = RATE_ROWS.map(function (r) {
-      return { id: r.id, name: r.name, labor: Number(r.labor[t]) || 0, parts: Number(r.parts[t]) || 0 };
+      /* labor null은 가격 미정(전화 문의)이라 0으로 바꾸지 않고 그대로 둔다. 금액 계산에서는 null이 0으로 취급된다. */
+      return { id: r.id, name: r.name, labor: r.labor[t] == null ? null : Number(r.labor[t]), parts: Number(r.parts[t]) || 0 };
     });
   });
 }
@@ -2531,8 +2563,10 @@ function invoiceHTML(inv) {
   const lines = (inv.items || []).map(function (id) {
     const it = itemOf(inv.type, id);
     const p = inv.partsMode === 'ones' ? it.parts : 0;
-    return '<tr><td>' + esc(it.name) + '</td><td class="num">' + won(it.labor) + '</td><td class="num">' + (p ? won(p) : '지참') + '</td><td class="num">' + won(it.labor + p) + '</td></tr>';
+    return '<tr><td>' + esc(it.name) + '</td><td class="num">' + priceLabel(it.labor) + '</td><td class="num">' + (p ? usd(p) : '지참') + '</td><td class="num">' + (it.labor == null ? '전화 문의' : usd((it.labor || 0) + p)) + '</td></tr>';
   }).join('');
+  /* 전화 문의 항목이 있으면 합계는 확정 금액이 아니라는 안내를 인보이스 하단에 붙인다. */
+  const hasNull = (inv.items || []).some(function (id) { const it = itemOf(inv.type, id); return it && it.labor == null; });
   const sends = (inv.sends || []).map(function (s) {
     return '<span class="' + (s.status === 'failed' ? '' : 'ok') + '">' +
       (s.channel === 'email' ? '메일' : '문자') + ' ' + esc(s.to) + ' · ' +
@@ -2554,10 +2588,10 @@ function invoiceHTML(inv) {
       '<div>베이 <b>' + esc(bay) + '</b></div>' +
     '</div>' +
     '<table><thead><tr><th>정비 항목</th><th class="num">공임</th><th class="num">부품</th><th class="num">금액</th></tr></thead><tbody>' + lines + '</tbody></table>' +
-    '<div class="inv-total"><span>총 예상 금액 (VAT 포함)</span><b>' + won(inv.total) + '</b></div>' +
+    '<div class="inv-total"><span>총 예상 금액 (세금 별도)</span><b>' + usd(inv.total) + '</b></div>' +
     '<div class="inv-send">' + (sends || '<span>발송 기록 없음</span>') + '</div>' +
     '<div class="inv-foot">본 인보이는 예약 확정 시 발행되는 <b>예상 견적</b>입니다. 실제 부품가·추가 진단에 따라 입고 후 조정될 수 있으며, 결제는 출고 시 진행됩니다.<br />' +
-      '발송 기록이 (모의)로 표시된 경우 실제 문자·메일은 나가지 않았습니다. 발송 웹훅(또는 Supabase Edge Function)을 연결하면 실제 발송으로 전환됩니다.</div>' +
+      '발송 기록이 (모의)로 표시된 경우 실제 문자·메일은 나가지 않았습니다. 발송 웹훅(또는 Supabase Edge Function)을 연결하면 실제 발송으로 전환됩니다.' + (hasNull ? '<br />※ 전화 문의 항목이 포함되어 있습니다. 확정 금액은 매장에 문의해 주세요.' : '') + '</div>' +
   '</div>';
 }
 
