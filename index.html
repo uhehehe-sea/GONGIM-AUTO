@@ -150,6 +150,8 @@ body.role-customer .admin-only{display:none !important}
 .hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#bcd4ff;margin-bottom:10px}
 .hero h1{font-size:27px;line-height:1.28;letter-spacing:-.7px;font-weight:800}
 .hero p{margin-top:8px;color:#c9dbff;font-size:13.5px;max-width:560px}
+.hero-contact{margin-top:12px;font-size:13.5px;color:#dbe7ff}
+.hero-contact a{color:#fff;font-weight:700}
 .hero-stats{display:flex;gap:10px;flex-wrap:wrap}
 .hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;min-width:96px}
 .hero-stat b{display:block;font-size:20px;letter-spacing:-.4px}
@@ -661,7 +663,7 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
       <div class="brand-mark">GA</div>
       <div>
         <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v2.4 · 고객</span></div>
-        <div class="brand-sub">수원 본점 · 4 BAY + 2 WAIT · 세 층 구조</div>
+        <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 세 층 구조</div>
       </div>
     </div>
     <div class="layer-strip" aria-label="세 개의 층">
@@ -682,29 +684,30 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
             <div class="hero-kicker">표준공임 · 예약 · 실시간 트윈</div>
             <h1>견적은 투명하게,<br />수리 과정은 눈으로 확인하세요.</h1>
             <p>차종별 표준공임으로 미리 견적을 내고, 예약한 차가 어느 베이에서 어느 단계인지 실시간으로 확인합니다. 아래 3D 공업사 뷰포트를 열어 두면 내 차 위치가 그대로 보입니다.</p>
+            <div class="hero-contact">3580 Buford Hwy NE Ste A, Duluth, GA 30096 · <a href="tel:+14049553915">(404) 955-3915</a> · <a href="https://www.google.com/maps/search/?api=1&query=Gongim+Auto+Duluth+GA" target="_blank" rel="noopener">★ 4.9 · Google 리뷰 78개</a></div>
           </div>
           <div class="hero-stats">
             <div class="hero-stat"><b id="hsBays">4</b><span>정비 베이</span></div>
             <div class="hero-stat"><b id="hsLive">0</b><span>입고 차량</span></div>
             <div class="hero-stat"><b>6</b><span>진행 단계</span></div>
-            <div class="hero-stat"><b id="hsOpen">09:00</b><span>오늘 영업</span></div>
+            <div class="hero-stat"><b id="hsOpen">08:30</b><span>오늘 영업</span></div>
           </div>
         </div>
       </div>
 
       <div class="subtabs" role="tablist" aria-label="플랫폼 메뉴">
-        <button class="subtab on" data-tab="labor" role="tab">표준공임표</button>
-        <button class="subtab" data-tab="booking" role="tab">예약하기</button>
+        <button class="subtab" data-tab="labor" role="tab">표준공임표</button>
+        <button class="subtab on" data-tab="booking" role="tab">예약하기</button>
         <button class="subtab" data-tab="mycar" role="tab">내 차 등록</button>
         <button class="subtab" data-tab="review" role="tab">후기 · Q&amp;A</button>
       </div>
 
       <!-- 표준공임표 -->
-      <div class="tabpane" id="tab-labor">
+      <div class="tabpane hidden" id="tab-labor">
         <div class="panel">
           <div class="panel-head">
             <h2>표준공임표</h2>
-            <span class="sub">2026년 12월 기준 · 수원 본점</span>
+            <span class="sub">2026년 12월 기준 · 둘루스 본점</span>
             <div class="right">
               <div class="seg" id="partsSeg">
                 <button class="on" data-parts="self">부품 지참</button>
@@ -747,12 +750,12 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
       </div>
 
       <!-- 예약 -->
-      <div class="tabpane hidden" id="tab-booking">
+      <div class="tabpane" id="tab-booking">
         <div class="panel">
           <div class="panel-head">
             <h2>예약하기</h2>
             <span class="sub">차종 · 항목 · 날짜 · 차량번호만 있으면 30초 예약</span>
-            <div class="right"><span class="chip ghost">수원 본점</span></div>
+            <div class="right"><span class="chip ghost">둘루스 본점</span></div>
           </div>
           <form id="bkForm" novalidate>
             <div class="form-grid">
@@ -814,7 +817,7 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
                       <select class="input" id="bkCarrier"><option value="">추후 입력</option><option>CJ대한통운</option><option>로젠</option><option>한진</option><option>롯데</option><option>우체국</option><option>기타</option></select></div>
                     <div class="field"><label for="bkTracking">송장번호</label>
                       <input class="input" id="bkTracking" type="text" placeholder="송장번호 (나중에 내 차에서 입력 가능)" maxlength="30" autocomplete="off" /></div>
-                    <div class="note">택배 수령 주소는 공업사(수원 본점)입니다. 수령 확인 시 알림이 발송됩니다 <span style="color:var(--dim)">(모의)</span>.</div>
+                    <div class="note">택배 수령 주소는 3580 Buford Hwy NE Ste A, Duluth, GA 30096입니다. 수령 확인 시 알림이 발송됩니다 <span style="color:var(--dim)">(모의)</span>.</div>
                   </div>
                 </div>
               </div>
@@ -1319,7 +1322,7 @@ function makeVehicle(o) {
     email: o.email || '',
     confirmed: false,
     invoiceNo: '',
-    branch: o.branch || '수원 본점',
+    branch: o.branch || '둘루스 본점',
     wantAt: o.wantAt || 0,
     source: o.source || 'booking',
     status: o.status || 'active',
@@ -2413,7 +2416,7 @@ function submitBooking() {
     plate: plate, type: bookingType, items: ids,
     partsMode: bookingParts,
     customer: '웹 예약', phone: phone, email: ($('#bkEmail') ? $('#bkEmail').value.trim() : ''),
-    branch: '수원 본점', wantAt: wantAt, dateKey: dateVal, slotTime: timeVal,
+    branch: '둘루스 본점', wantAt: wantAt, dateKey: dateVal, slotTime: timeVal,
     resvType: urgent ? 'urgent' : 'normal',
     partName: partName, carrier: carrier, trackingNo: trackingNo
   };
@@ -2539,7 +2542,7 @@ function invoiceHTML(inv) {
   const issued = new Date(inv.issuedAt);
   return '<div class="inv">' +
     '<div class="inv-top">' +
-      '<div class="inv-brand">GONGIM AUTO<small>수원 본점 · 자동차 정비 · 031-000-0000</small></div>' +
+      '<div class="inv-brand">GONGIM AUTO<small>둘루스 본점 · 자동차 정비 · (404) 955-3915</small></div>' +
       '<div class="inv-title"><b>인보이스</b><span>' + esc(inv.no) + '</span></div>' +
     '</div>' +
     '<div class="inv-meta">' +
@@ -3737,7 +3740,7 @@ function bootUI() {
   renderBookingItems();
   renderAll();
   showScreen('platform');
-  showTab('labor');
+  showTab('booking');
 
   /* 오늘 시간이 지났으면 내일을 기본 선택 */
   const dsel = $('#bkDate');
