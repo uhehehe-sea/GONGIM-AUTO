@@ -651,6 +651,8 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
   }
 }
 </script>
+<!-- 엑셀(.xlsx/.xls) 업로드용 SheetJS — CDN이 막히면 업로드 시 CSV 저장을 안내한다 -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body class="role-admin">
 <div class="app">
@@ -692,14 +694,37 @@ input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;cursor:poi
       <div class="admin-tools">
         <div class="toolcard">
           <h3>공임 · 공정 단가표 <span class="badge">CSV</span></h3>
-          <p class="note">사장님 단가표를 올리면 표준공임표와 예약 견적에 즉시 반영됩니다. UTF-8 CSV.</p>
+          <p class="note">사장님 단가표를 올리면 표준공임표와 예약 견적에 즉시 반영됩니다. UTF-8 CSV 또는 엑셀(.xlsx/.xls).</p>
           <div class="toolrow">
-            <button class="btn btn-sm" id="rateSample">샘플 CSV</button>
-            <label class="btn btn-sm filebtn">CSV 업로드<input type="file" id="rateFile" accept=".csv,text/csv" /></label>
+            <button class="btn btn-sm" id="rateSample">현재 단가표 다운로드</button>
+            <button class="btn btn-sm" id="rateTemplate">양식 CSV</button>
+            <label class="btn btn-sm filebtn">CSV/엑셀 업로드<input type="file" id="rateFile" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" /></label>
             <button class="btn btn-sm btn-ghost" id="rateReset">기본값</button>
           </div>
           <div class="kv"><span>현재 단가표</span><b id="rateState">기본 9행</b></div>
           <div class="kv"><span>최근 반영</span><b id="rateWhen">-</b></div>
+        </div>
+        <div class="toolcard">
+          <h3>자재 단가표 <span class="badge">CSV</span></h3>
+          <p class="note">부품·자재 단가를 올리면 관리자 단가표에 저장되고 고객 화면과 공유됩니다. UTF-8 CSV 또는 엑셀(.xlsx/.xls).</p>
+          <div class="toolrow">
+            <button class="btn btn-sm" id="matTemplate">양식 CSV</button>
+            <label class="btn btn-sm filebtn">CSV/엑셀 업로드<input type="file" id="matFile" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" /></label>
+            <button class="btn btn-sm" id="matDownload">현재 목록 다운로드</button>
+          </div>
+          <div class="kv"><span>현재 목록</span><b id="matState">미등록</b></div>
+          <div class="kv"><span>최근 반영</span><b id="matWhen">-</b></div>
+        </div>
+        <div class="toolcard">
+          <h3>사용물품(소모품) 단가표 <span class="badge">CSV</span></h3>
+          <p class="note">오일·필터·소모품 등 사용물품 단가를 올리면 관리자 단가표에 저장되고 고객 화면과 공유됩니다. UTF-8 CSV 또는 엑셀(.xlsx/.xls).</p>
+          <div class="toolrow">
+            <button class="btn btn-sm" id="conTemplate">양식 CSV</button>
+            <label class="btn btn-sm filebtn">CSV/엑셀 업로드<input type="file" id="conFile" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" /></label>
+            <button class="btn btn-sm" id="conDownload">현재 목록 다운로드</button>
+          </div>
+          <div class="kv"><span>현재 목록</span><b id="conState">미등록</b></div>
+          <div class="kv"><span>최근 반영</span><b id="conWhen">-</b></div>
         </div>
         <div class="toolcard">
           <h3>작업 내역 · 인보이스</h3>
@@ -1320,6 +1345,10 @@ function seed() {
     invoiceSeq: {},
     rateCard: null,
     rateCardAt: 0,
+    materialRates: null,
+    materialRatesAt: 0,
+    consumableRates: null,
+    consumableRatesAt: 0,
     settings: { sim: true, supabaseUrl: '', supabaseKey: '', invoiceWebhook: '' },
     savedAt: now
   };
@@ -1342,6 +1371,8 @@ function loadState() {
     if (!Array.isArray(s.sendLog)) s.sendLog = [];
     if (!s.invoiceSeq) s.invoiceSeq = {};
     if (typeof s.rateCardAt !== 'number') s.rateCardAt = 0;
+    if (typeof s.materialRatesAt !== 'number') s.materialRatesAt = 0;
+    if (typeof s.consumableRatesAt !== 'number') s.consumableRatesAt = 0;
     s.rev = s.rev || 1;
     if (!Array.isArray(s.future)) s.future = [];
     if (!Array.isArray(s.cancelled)) s.cancelled = [];
@@ -2355,10 +2386,19 @@ function rateSampleRows() {
   });
   return rows;
 }
-function downloadRateSample() {
+function downloadRateCurrent() {
   const d = new Date();
-  downloadCSV('공임단가표_샘플_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv', rateSampleRows());
-  toast('샘플 단가표 CSV를 내려받았습니다 (UTF-8 BOM)', true);
+  downloadCSV('공임단가표_현재_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv', rateSampleRows());
+  toast('현재 단가표 CSV를 내려받았습니다 (UTF-8 BOM)', true);
+}
+function downloadRateTemplate() {
+  const rows = [['코드', '공정명', '승용공임', 'SUV공임', '대형공임', '승용부품', 'SUV부품', '대형부품']];
+  rowsFromBase().slice(0, 2).forEach(function (r) {
+    rows.push([r.id, r.name, r.labor.sedan, r.labor.suv, r.labor.large, r.parts.sedan, r.parts.suv, r.parts.large]);
+  });
+  const d = new Date();
+  downloadCSV('공임단가표_양식_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv', rows);
+  toast('단가표 양식 CSV를 내려받았습니다 (UTF-8 BOM)', true);
 }
 
 function applyRateCSV(text, source) {
@@ -2394,6 +2434,133 @@ function applyRateCSV(text, source) {
   commit('단가표 반영', function () { });
   renderAdminTools();
   toast('단가표 ' + parsed.length + '행을 적용했습니다', true);
+}
+
+/* ---------------- 자재·사용물품 단가표 ---------------- */
+/* 공임 단가표와 같은 패턴: state.materialRates / state.consumableRates에 저장해
+   localStorage + BroadcastChannel으로 고객 화면과 공유한다. 읽는 쪽은
+   applyRateCard()와 같은 모양의 applyMaterialRates()/applyConsumableRates()다. */
+const PRICE_COLS = ['코드', '품목명', '규격', '단위', '단가', '비고'];
+let MATERIAL_RATES = [];
+let CONSUMABLE_RATES = [];
+
+function applyMaterialRates() {
+  if (state && Array.isArray(state.materialRates) && state.materialRates.length) {
+    try { MATERIAL_RATES = state.materialRates.map(function (r) { return r; }); } catch (e) { /* 형식이 깨졌으면 기본값 유지 */ }
+  }
+}
+function applyConsumableRates() {
+  if (state && Array.isArray(state.consumableRates) && state.consumableRates.length) {
+    try { CONSUMABLE_RATES = state.consumableRates.map(function (r) { return r; }); } catch (e) { /* 형식이 깨졌으면 기본값 유지 */ }
+  }
+}
+
+function priceTemplateRows(kind) {
+  const rows = [PRICE_COLS.slice()];
+  if (kind === 'material') {
+    rows.push(['BRK-001', '브레이크 패드(앞)', '코롤라 2018~', '세트', 68000, '좌우 세트']);
+    rows.push(['OIL-001', '엔진오일 0W-20', '풀신세틱 1QT', 'QT', 7000, '']);
+  } else {
+    rows.push(['FLT-001', '오일 필터', '26350-2S000 호환', '개', 8000, '']);
+    rows.push(['WPR-001', '와이퍼 블레이드', '26인치', '개', 15000, '']);
+  }
+  return rows;
+}
+function priceRowsOf(list) {
+  const rows = [PRICE_COLS.slice()];
+  (list || []).forEach(function (r) {
+    rows.push([r.code, r.name, r.spec, r.unit, r.price, r.note]);
+  });
+  return rows;
+}
+function downloadPriceTemplate(kind) {
+  const d = new Date();
+  const name = (kind === 'material' ? '자재단가표_양식_' : '사용물품단가표_양식_') + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv';
+  downloadCSV(name, priceTemplateRows(kind));
+  toast('단가표 양식 CSV를 내려받았습니다 (UTF-8 BOM)', true);
+}
+function downloadPriceCurrent(kind) {
+  const list = kind === 'material' ? state.materialRates : state.consumableRates;
+  if (!list || !list.length) { toast('저장된 단가 목록이 없습니다. 먼저 CSV/엑셀을 업로드하세요'); return; }
+  const d = new Date();
+  const name = (kind === 'material' ? '자재단가표_' : '사용물품단가표_') + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.csv';
+  downloadCSV(name, priceRowsOf(list));
+  toast('현재 단가 목록 ' + list.length + '행을 CSV로 내려받았습니다', true);
+}
+
+function parsePriceRows(rows) {
+  if (!rows.length) throw new Error('빈 파일입니다');
+  let body = rows;
+  if (!/^-?[\d₩]/.test(String(rows[0][4] == null ? '' : rows[0][4]).replace(/\s/g, ''))) body = rows.slice(1);
+  const parsed = [];
+  body.forEach(function (r) {
+    if (!r.length) return;
+    const name = String(r[1] || '').trim();
+    const price = toNum(r[4]);
+    if (!name || !price) return;
+    parsed.push({
+      code: String(r[0] || '').trim(),
+      name: name,
+      spec: String(r[2] || '').trim(),
+      unit: String(r[3] || '').trim(),
+      price: price,
+      note: String(r[5] || '').trim()
+    });
+  });
+  if (!parsed.length) throw new Error('유효한 단가 행이 없습니다 (코드,품목명,규격,단위,단가,비고)');
+  return parsed;
+}
+function applyPriceList(kind, rows, source) {
+  const parsed = parsePriceRows(rows);
+  const label = kind === 'material' ? '자재' : '사용물품';
+  if (kind === 'material') { state.materialRates = parsed; state.materialRatesAt = Date.now(); MATERIAL_RATES = parsed.map(function (r) { return r; }); }
+  else { state.consumableRates = parsed; state.consumableRatesAt = Date.now(); CONSUMABLE_RATES = parsed.map(function (r) { return r; }); }
+  pushLog(label + ' 단가표 반영 — ' + parsed.length + '개 품목 · ' + (source || 'CSV'), 'ok');
+  commit(label + ' 단가표 반영', function () { });
+  renderAdminTools();
+  toast(label + ' 단가표 ' + parsed.length + '행을 적용했습니다', true);
+}
+
+/* 엑셀(.xlsx/.xls) 첫 시트를 행 배열로 바꾼다. SheetJS CDN이 막히면 거부한다. */
+function parseSheetToRows(file) {
+  return new Promise(function (resolve, reject) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        if (typeof XLSX === 'undefined') { reject(new Error('엑셀 파서(SheetJS)를 불러오지 못했습니다. CSV로 저장해 다시 올려주세요')); return; }
+        const wb = XLSX.read(reader.result, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        if (!ws) { reject(new Error('엑셀에 시트가 없습니다')); return; }
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
+        resolve(rows.map(function (r) { return (r || []).map(function (x) { return String(x == null ? '' : x).trim(); }); })
+          .filter(function (r) { return r.some(function (x) { return x !== ''; }); }));
+      } catch (e) { reject(e); }
+    };
+    reader.onerror = function () { reject(new Error('파일을 읽지 못했습니다')); };
+    reader.readAsArrayBuffer(file);
+  });
+}
+function rowsToCSVText(rows) {
+  return rows.map(function (r) { return (r || []).map(csvCell).join(','); }).join('\r\n');
+}
+function handlePriceFile(kind, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const done = function () { input.value = ''; };
+  if (/\.xlsx?$/i.test(file.name || '')) {
+    parseSheetToRows(file).then(function (rows) {
+      try { applyPriceList(kind, rows, file.name); } catch (e) { toast('엑셀 적용 실패 — ' + esc(e.message || e)); }
+      done();
+    }).catch(function (e) { toast('엑셀 적용 실패 — ' + esc(e.message || e)); done(); });
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function () {
+    try { applyPriceList(kind, parseCSV(String(reader.result || '')), file.name); }
+    catch (e) { toast('CSV 적용 실패 — ' + esc(e.message || e)); }
+    done();
+  };
+  reader.readAsText(file, 'UTF-8');
 }
 
 /* ---------------- 작업 내역 CSV ---------------- */
@@ -2671,6 +2838,14 @@ function renderAdminTools() {
   if (rs) rs.textContent = RATE_ROWS.length + '행 · ' + (state.rateCard && state.rateCard.length ? '사장님 단가표' : '기본 단가표');
   const rw = $('#rateWhen');
   if (rw) rw.textContent = state.rateCardAt ? fmtDT(state.rateCardAt) : '-';
+  const ms = $('#matState');
+  if (ms) ms.textContent = (state.materialRates && state.materialRates.length) ? state.materialRates.length + '행 · 자재 단가표' : '미등록';
+  const mw = $('#matWhen');
+  if (mw) mw.textContent = state.materialRatesAt ? fmtDT(state.materialRatesAt) : '-';
+  const cs = $('#conState');
+  if (cs) cs.textContent = (state.consumableRates && state.consumableRates.length) ? state.consumableRates.length + '행 · 사용물품 단가표' : '미등록';
+  const cw = $('#conWhen');
+  if (cw) cw.textContent = state.consumableRatesAt ? fmtDT(state.consumableRatesAt) : '-';
   const ic = $('#invCount');
   if (ic) ic.textContent = (state.invoices ? state.invoices.length : 0) + '건';
   const il = $('#invLast');
@@ -2686,7 +2861,12 @@ function renderAdminTools() {
 }
 
 function bindAdminTools() {
-  const sBtn = $('#rateSample'); if (sBtn) sBtn.addEventListener('click', downloadRateSample);
+  const sBtn = $('#rateSample'); if (sBtn) sBtn.addEventListener('click', downloadRateCurrent);
+  const tBtn = $('#rateTemplate'); if (tBtn) tBtn.addEventListener('click', downloadRateTemplate);
+  const mtBtn = $('#matTemplate'); if (mtBtn) mtBtn.addEventListener('click', function () { downloadPriceTemplate('material'); });
+  const mdBtn = $('#matDownload'); if (mdBtn) mdBtn.addEventListener('click', function () { downloadPriceCurrent('material'); });
+  const ctBtn = $('#conTemplate'); if (ctBtn) ctBtn.addEventListener('click', function () { downloadPriceTemplate('consumable'); });
+  const cdBtn = $('#conDownload'); if (cdBtn) cdBtn.addEventListener('click', function () { downloadPriceCurrent('consumable'); });
   const rBtn = $('#rateReset'); if (rBtn) rBtn.addEventListener('click', function () {
     state.rateCard = null; state.rateCardAt = 0;
     rebuildLabor(rowsFromBase());
@@ -2698,6 +2878,14 @@ function bindAdminTools() {
   if (f) f.addEventListener('change', function () {
     const file = f.files && f.files[0];
     if (!file) return;
+    if (/\.xlsx?$/i.test(file.name || '')) {
+      parseSheetToRows(file).then(function (rows) {
+        try { applyRateCSV(rowsToCSVText(rows), file.name); }
+        catch (e) { toast('엑셀 적용 실패 — ' + esc(e.message || e)); }
+        f.value = '';
+      }).catch(function (e) { toast('엑셀 적용 실패 — ' + esc(e.message || e)); f.value = ''; });
+      return;
+    }
     const reader = new FileReader();
     reader.onload = function () {
       try { applyRateCSV(String(reader.result || ''), file.name); }
@@ -2706,6 +2894,10 @@ function bindAdminTools() {
     reader.readAsText(file, 'UTF-8');
     f.value = '';
   });
+  const mf = $('#matFile');
+  if (mf) mf.addEventListener('change', function () { handlePriceFile('material', mf); });
+  const cf = $('#conFile');
+  if (cf) cf.addEventListener('change', function () { handlePriceFile('consumable', cf); });
   const ex = $('#exportCsv'); if (ex) ex.addEventListener('click', exportWorkCSV);
   const sbSet = $('#sbWebhook');
   if (sbSet) sbSet.addEventListener('change', function () {
@@ -3869,6 +4061,8 @@ function bootUI() {
   state = loadState() || seed();
   promoteToday();
   if (typeof applyRateCard === 'function') applyRateCard();
+  if (typeof applyMaterialRates === 'function') applyMaterialRates();
+  if (typeof applyConsumableRates === 'function') applyConsumableRates();
   if (!state.log.length) pushLog('GONGIM AUTO v2 — 세 층 구조 시작', 'ok');
 
   Bus.init();
