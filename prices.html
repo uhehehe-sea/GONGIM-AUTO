@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
+<title>표준공임 — GONGIM AUTO</title>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="role-customer">
+<div class="app">
+<header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GA</div>
+      <div>
+        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="주요 메뉴">
+      <a href="index.html" class="navlink">홈</a>
+      <a href="prices.html" class="navlink on">표준공임</a>
+      <a href="booking.html" class="navlink nav-cta">예약하기</a>
+      <a href="my.html" class="navlink">내 예약</a>
+      <a href="reviews.html" class="navlink">후기·Q&amp;A</a>
+      <a href="shop.html" class="navlink">매장 정보</a>
+    </nav>
+    <div class="top-actions">
+      <button class="chip local" id="connChip" title="실시간 연결 상태"><span class="dot"></span><span id="connText">로컬 실시간</span></button>
+      <button class="icon-btn" id="helpBtn" title="사용법">?</button>
+    </div>
+  </header>
+<main>
+<div class="page-head"><h1>표준공임표</h1><p>2026년 12월 기준 · 둘루스 본점 · 공임만, 부품 지참 · USD 표시 · 차종을 고르면 해당 열이 강조됩니다</p></div>
+<div class="seg" id="priceTypeSeg" style="margin-bottom:12px">
+  <button type="button" data-type="sedan" class="on">승용</button>
+  <button type="button" data-type="suv">SUV</button>
+  <button type="button" data-type="large">대형</button>
+</div>
+<div class="panel">
+          <div class="panel-head">
+            <h2>표준공임표</h2>
+            <span class="sub">2026년 12월 기준 · 둘루스 본점</span>
+            <div class="right">
+              <div class="seg" id="partsSeg">
+                <button class="on" data-parts="self">부품 지참</button>
+                <button data-parts="ones">원스톱(부품 포함)</button>
+              </div>
+            </div>
+          </div>
+          <div class="labor-wrap">
+            <table class="labor" id="laborTable">
+              <thead>
+                <tr>
+                  <th class="pickcell"></th>
+                  <th>정비 항목</th>
+                  <th class="num">승용</th>
+                  <th class="num">SUV</th>
+                  <th class="num">대형</th>
+                </tr>
+              </thead>
+              <tbody id="laborBody"></tbody>
+            </table>
+          </div>
+          <div class="summary-bar">
+            <span class="note" id="laborPickNote">항목을 선택하면 예상 금액이 계산됩니다.</span>
+            <span class="note" id="laborSum"></span>
+            <div class="right">
+              <button class="btn btn-sm" id="laborReset">선택 초기화</button>
+              <button class="btn btn-sm btn-primary" id="laborToBooking">예약에 담기 →</button>
+            </div>
+          </div>
+        </div>
+<div class="panel">
+          <div class="panel-head"><h2>공임 계산 기준</h2></div>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div class="note"><b style="color:var(--ink)">차종별 단가</b><br />승용 · SUV · 대형 단가는 표에 적힌 그대로 적용됩니다. (Gongim Auto 실제 단가, USD)</div>
+            <div class="note"><b style="color:var(--ink)">부품 지참</b><br />공임만 청구합니다. 부품은 고객이 준비하거나 매장에서 별도 구매합니다.</div>
+            <div class="note"><b style="color:var(--ink)">원스톱</b><br />공임 + 부품 추정가를 함께 표시합니다. 실제 부품가는 입고 후 확정됩니다.</div>
+            <div class="note"><b style="color:var(--ink)">표시 금액</b><br />세금 별도 예상 금액이며, 추가 진단이 필요한 경우 작업 전에 안내합니다.</div>
+          </div>
+        </div>
+</main>
+<footer class="site-footer">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <b>GONGIM AUTO · 공임오토</b>
+      <span>3580 Buford Hwy NE Ste A, Duluth, GA 30096</span>
+      <span><a href="tel:+14049553915">(404) 955-3915</a></span>
+      <span>월–금 08:30–19:00 · 토 08:30–15:00 · 일요일 휴무</span>
+      <span><a href="https://www.google.com/maps/search/?api=1&query=GONGIM+AUTO&query_place_id=1124905046978434" target="_blank" rel="noopener">Google 지도에서 보기</a> · Google 평점 4.9 (78개 후기)</span>
+    </div>
+    <div class="foot-col">
+      <b>바로가기</b>
+      <a href="index.html">홈</a><a href="prices.html">표준공임</a><a href="booking.html">예약하기</a><a href="my.html">예약 확인·변경·취소</a><a href="reviews.html">후기·Q&amp;A</a><a href="shop.html">매장 정보</a>
+    </div>
+    <div class="foot-col">
+      <b>안내</b>
+      <span>공임만 받는 정비소입니다. 오일·부품은 직접 지참하거나, 원스톱·직배송으로 맡길 수 있습니다.</span>
+      <span>당일 예약 가능 · 예약 변경·취소는 입고 2시간 전까지 직접, 이후는 전화로 문의해 주세요.</span>
+      <span>일요일은 휴무입니다.</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 GONGIM AUTO</span>
+    <a href="#" class="admin-link" id="adminLink" title="관리자창을 별도 창으로 열기">관리자</a>
+  </div>
+</footer>
+<div class="dock-backdrop" id="dockBackdrop"></div>
+<div class="toast" id="toast"></div>
+
+<!-- 공통 확인 모달 -->
+<div class="modal hidden" id="modal">
+  <div class="modal-card" style="width:min(440px,100%)">
+    <div class="modal-head"><h2 id="modalTitle">확인</h2><button class="icon-btn x" id="modalX">✕</button></div>
+    <p class="note" id="modalBody" style="font-size:13px;color:var(--ink2)"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">취소</button>
+      <button class="btn btn-primary" id="modalOk">확인</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="invoiceModal">
+  <div class="modal-card" id="invoiceCard" style="width:min(620px,100%);padding:0;overflow:auto">
+    <div id="invoiceBody"></div>
+    <div class="modal-actions" style="padding:0 22px 18px">
+      <button class="btn" id="invPrint">인쇄 / PDF 저장</button>
+      <button class="btn btn-primary" id="invClose">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="helpModal">
+  <div class="modal-card" style="width:min(560px,100%)">
+    <div class="modal-head"><h2>사용법</h2><button class="icon-btn x" id="helpX">✕</button></div>
+    <div class="modal-section" style="border-top:0;margin-top:4px;padding-top:0">
+      <div class="kv"><span>① 메뉴</span><b>홈 · 표준공임 · 예약 · 내 예약 · 후기 · 매장 정보</b></div>
+      <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
+      <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
+      <p class="note" style="margin-top:12px">
+        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
+      </p>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" id="helpDone">알겠습니다</button></div>
+  </div>
+</div>
+</div>
+<script src="assets/store.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+/* prices page */
+let priceType = 'sedan';
+
+function renderLaborTable() {
+  const body = $('#laborBody');
+  if (!body) return;
+  /* 단가표 CSV로 바뀐 행(신규 공정 포함)도 표시되도록 RATE_ROWS를 기준으로 그린다.
+     BASE_ITEMS는 기본값 생성용으로만 쓴다. CSV에서 온 공정명·코드는 사용자 입력이므로 esc()로 이스케이프한다. */
+  body.innerHTML = RATE_ROWS.map(function (r) {
+    const id = r.id;
+    const cells = ['sedan', 'suv', 'large'].map(function (t) {
+      const it = itemOf(t, id);
+      const showParts = laborParts === 'ones';
+      return '<td class="num price">' + priceLabel(it.labor) + (showParts && it.parts ? '<small>부품 ' + usd(it.parts) + '</small>' : (showParts ? '<small>부품 지참</small>' : '')) + '</td>';
+    }).join('');
+    return '<tr>' +
+      '<td class="pickcell"><input type="checkbox" data-cart="' + esc(id) + '"' + (cart.indexOf(id) >= 0 ? ' checked' : '') + ' aria-label="' + esc(r.name) + ' 선택" /></td>' +
+      '<td><div class="item-name">' + esc(r.name) + '</div><div class="item-sub">표준공임 · 승용 기준</div></td>' + cells + '</tr>';
+  }).join('');
+  updateLaborSummary();
+}
+
+function updateLaborSummary() {
+  const n = cart.length;
+  const sum = cartSum('sedan', laborParts);
+  const note = $('#laborPickNote'); if (note) note.textContent = n ? n + '건 선택 · 승용 기준' + (cart.some(function (id) { const it = itemOf('sedan', id); return it && it.labor == null; }) ? ' · 전화 문의 항목 포함' : '') : '항목을 선택하면 예상 금액이 계산됩니다.';
+  const s = $('#laborSum'); if (s) s.innerHTML = n ? '<b style="color:var(--brand);font-size:15px">' + usd(sum.total) + '</b>' + (laborParts === 'ones' ? ' (공임 ' + usd(sum.labor) + ' + 부품)' : ' (공임만)') : '';
+}
+
+function renderAll() {
+  renderLaborTable();
+}
+
+function bindEvents() {
+  $$('#partsSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      laborParts = b.getAttribute('data-parts');
+      $$('#partsSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderLaborTable();
+    });
+  });
+  $('#laborBody').addEventListener('change', function (e) {
+    const cb = e.target.closest('input[data-cart]');
+    if (!cb) return;
+    const id = cb.getAttribute('data-cart');
+    if (cb.checked) { if (cart.indexOf(id) < 0) cart.push(id); }
+    else cart = cart.filter(function (x) { return x !== id; });
+    renderLaborTable();
+  });
+  $('#laborReset').addEventListener('click', function () { cart = []; renderLaborTable(); });
+  $('#laborToBooking').addEventListener('click', function () {
+    if (!cart.length) { toast('먼저 정비 항목을 선택하세요'); return; }
+    location.href = 'booking.html?items=' + encodeURIComponent(cart.join(',')) + '&type=' + priceType;
+  });
+  $$('#priceTypeSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      priceType = b.getAttribute('data-type');
+      $$('#priceTypeSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      const tb = $('#laborTable');
+      if (tb) tb.className = 'labor type-' + priceType;
+    });
+  });
+  $('#modalX').addEventListener('click', closeModal);
+  $('#modalCancel').addEventListener('click', closeModal);
+  $('#helpBtn').addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  const bh = $('#barHelp'); if (bh) bh.addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  $('#helpX').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  $('#helpDone').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal();
+      $('#helpModal').classList.add('hidden');
+      const dk = $('#dock');
+      if (dk && dk.getAttribute('data-mode') === 'full') closeDock();
+    }
+  });
+}
+
+function bootUI() {
+  if (booted) return;
+  booted = true;
+  state = loadState() || seed();
+  promoteToday();
+  if (typeof applyRateCard === 'function') applyRateCard();
+  if (!state.log.length) pushLog('GONGIM AUTO v3 시작', 'ok');
+  Bus.init();
+  bindEvents();
+  const tb = $('#laborTable');
+  if (tb) tb.className = 'labor type-' + priceType;
+  renderAll();
+}
+bootUI();
+
+</script>
+</body>
+</html>

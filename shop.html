@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
+<title>매장 정보 — GONGIM AUTO</title>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="role-customer">
+<div class="app">
+<header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GA</div>
+      <div>
+        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="주요 메뉴">
+      <a href="index.html" class="navlink">홈</a>
+      <a href="prices.html" class="navlink">표준공임</a>
+      <a href="booking.html" class="navlink nav-cta">예약하기</a>
+      <a href="my.html" class="navlink">내 예약</a>
+      <a href="reviews.html" class="navlink">후기·Q&amp;A</a>
+      <a href="shop.html" class="navlink on">매장 정보</a>
+    </nav>
+    <div class="top-actions">
+      <button class="chip local" id="connChip" title="실시간 연결 상태"><span class="dot"></span><span id="connText">로컬 실시간</span></button>
+      <button class="icon-btn" id="helpBtn" title="사용법">?</button>
+    </div>
+  </header>
+<main>
+<div class="page-head"><h1>매장 정보</h1><p>둘루스 본점 — 공임만 받는 정비소</p></div>
+<div class="panel">
+  <div class="panel-head"><h2>GONGIM AUTO · 둘루스 본점</h2><span class="sub" id="shopRevAvg">Google 4.9 (78개 후기)</span></div>
+  <div class="kv"><span>주소</span><b>3580 Buford Hwy NE Ste A, Duluth, GA 30096</b></div>
+  <div class="kv"><span>전화</span><b><a href="tel:+14049553915">(404) 955-3915</a></b></div>
+  <div class="kv"><span>영업시간</span><b>월–금 08:30–19:00 · 토 08:30–15:00 · 일요일 휴무</b></div>
+  <div class="kv"><span>평점</span><b>Google 4.9 · 78개 후기</b></div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="booking.html">예약하기</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=GONGIM+AUTO&query_place_id=1124905046978434" target="_blank" rel="noopener">Google 지도에서 보기</a></div>
+</div>
+<div class="panel" style="margin-top:14px">
+  <div class="panel-head"><h2>오늘 예약 가능 시간</h2><span class="sub" id="todayDay"></span></div>
+  <div id="todaySlots" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  <p class="note">시간당 정원 2대 · 점심 12:30 제외 · 일요일 휴무</p>
+</div>
+<div class="panel" style="margin-top:14px">
+  <div class="panel-head"><h2>주요 서비스</h2><span class="sub">승용 기준 · 공임만</span></div>
+  <div id="shopServices"></div>
+  <div style="margin-top:10px"><a class="btn" href="prices.html">표준공임표 전체 보기</a></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <b>GONGIM AUTO · 공임오토</b>
+      <span>3580 Buford Hwy NE Ste A, Duluth, GA 30096</span>
+      <span><a href="tel:+14049553915">(404) 955-3915</a></span>
+      <span>월–금 08:30–19:00 · 토 08:30–15:00 · 일요일 휴무</span>
+      <span><a href="https://www.google.com/maps/search/?api=1&query=GONGIM+AUTO&query_place_id=1124905046978434" target="_blank" rel="noopener">Google 지도에서 보기</a> · Google 평점 4.9 (78개 후기)</span>
+    </div>
+    <div class="foot-col">
+      <b>바로가기</b>
+      <a href="index.html">홈</a><a href="prices.html">표준공임</a><a href="booking.html">예약하기</a><a href="my.html">예약 확인·변경·취소</a><a href="reviews.html">후기·Q&amp;A</a><a href="shop.html">매장 정보</a>
+    </div>
+    <div class="foot-col">
+      <b>안내</b>
+      <span>공임만 받는 정비소입니다. 오일·부품은 직접 지참하거나, 원스톱·직배송으로 맡길 수 있습니다.</span>
+      <span>당일 예약 가능 · 예약 변경·취소는 입고 2시간 전까지 직접, 이후는 전화로 문의해 주세요.</span>
+      <span>일요일은 휴무입니다.</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 GONGIM AUTO</span>
+    <a href="#" class="admin-link" id="adminLink" title="관리자창을 별도 창으로 열기">관리자</a>
+  </div>
+</footer>
+<div class="dock-backdrop" id="dockBackdrop"></div>
+<div class="toast" id="toast"></div>
+
+<!-- 공통 확인 모달 -->
+<div class="modal hidden" id="modal">
+  <div class="modal-card" style="width:min(440px,100%)">
+    <div class="modal-head"><h2 id="modalTitle">확인</h2><button class="icon-btn x" id="modalX">✕</button></div>
+    <p class="note" id="modalBody" style="font-size:13px;color:var(--ink2)"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">취소</button>
+      <button class="btn btn-primary" id="modalOk">확인</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="invoiceModal">
+  <div class="modal-card" id="invoiceCard" style="width:min(620px,100%);padding:0;overflow:auto">
+    <div id="invoiceBody"></div>
+    <div class="modal-actions" style="padding:0 22px 18px">
+      <button class="btn" id="invPrint">인쇄 / PDF 저장</button>
+      <button class="btn btn-primary" id="invClose">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="helpModal">
+  <div class="modal-card" style="width:min(560px,100%)">
+    <div class="modal-head"><h2>사용법</h2><button class="icon-btn x" id="helpX">✕</button></div>
+    <div class="modal-section" style="border-top:0;margin-top:4px;padding-top:0">
+      <div class="kv"><span>① 메뉴</span><b>홈 · 표준공임 · 예약 · 내 예약 · 후기 · 매장 정보</b></div>
+      <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
+      <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
+      <p class="note" style="margin-top:12px">
+        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
+      </p>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" id="helpDone">알겠습니다</button></div>
+  </div>
+</div>
+</div>
+<script src="assets/store.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+/* shop page */
+function renderShop() {
+  const dk = todayKey();
+  const d = new Date();
+  const names = ['일', '월', '화', '수', '목', '금', '토'];
+  const dayEl = $('#todayDay');
+  if (dayEl) dayEl.textContent = (d.getMonth() + 1) + '/' + d.getDate() + ' (' + names[d.getDay()] + ')';
+  const box = $('#todaySlots');
+  if (box) {
+    const times = slotTimesFor(dk);
+    if (!times.length) {
+      box.innerHTML = '<div class="note">오늘은 일요일 휴무입니다.</div>';
+    } else {
+      box.innerHTML = times.map(function (s) {
+        const a = slotAvail(dk, s);
+        const past = slotPast(dk, s);
+        const label = a.blocked ? '차단' : past ? '지난 시간' : (!a.ok ? '마감' : a.left + '대 가능');
+        return '<span class="chip' + ((!a.ok || past) ? ' ghost' : '') + '">' + s + ' · ' + label + '</span>';
+      }).join(' ');
+    }
+  }
+  const svc = $('#shopServices');
+  if (svc) {
+    const top = ['oil', 'tire', 'brake', 'coolant', 'brakefluid', 'inspect'];
+    svc.innerHTML = top.map(function (id) {
+      const it = itemOf('sedan', id);
+      return '<div class="kv"><span>' + esc(it ? it.name : id) + '</span><b>' + priceLabel(it ? it.labor : null) + '</b></div>';
+    }).join('');
+  }
+  const ra = $('#shopRevAvg');
+  if (ra) {
+    const rs = state.reviews || [];
+    const avg = rs.length ? (rs.reduce(function (a, r) { return a + (Number(r.stars) || 0); }, 0) / rs.length).toFixed(1) : '4.9';
+    ra.textContent = 'Google 4.9 (78개 후기) · 매장 후기 ' + avg + ' / 5 (' + rs.length + '개)';
+  }
+}
+
+function bindEvents() {
+  $('#modalX').addEventListener('click', closeModal);
+  $('#modalCancel').addEventListener('click', closeModal);
+  $('#helpBtn').addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  const bh = $('#barHelp'); if (bh) bh.addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  $('#helpX').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  $('#helpDone').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal();
+      $('#helpModal').classList.add('hidden');
+      const dk = $('#dock');
+      if (dk && dk.getAttribute('data-mode') === 'full') closeDock();
+    }
+  });
+}
+
+function bootUI() {
+  if (booted) return;
+  booted = true;
+  state = loadState() || seed();
+  promoteToday();
+  if (typeof applyRateCard === 'function') applyRateCard();
+  if (!state.log.length) pushLog('GONGIM AUTO v3 시작', 'ok');
+  Bus.init();
+  bindEvents();
+  renderShop();
+}
+bootUI();
+
+</script>
+</body>
+</html>

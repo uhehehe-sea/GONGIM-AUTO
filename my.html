@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
+<title>내 예약 — GONGIM AUTO</title>
+<link rel="stylesheet" href="assets/site.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="role-customer">
+<div class="app">
+<header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GA</div>
+      <div>
+        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="주요 메뉴">
+      <a href="index.html" class="navlink">홈</a>
+      <a href="prices.html" class="navlink">표준공임</a>
+      <a href="booking.html" class="navlink nav-cta">예약하기</a>
+      <a href="my.html" class="navlink on">내 예약</a>
+      <a href="reviews.html" class="navlink">후기·Q&amp;A</a>
+      <a href="shop.html" class="navlink">매장 정보</a>
+    </nav>
+    <div class="top-actions">
+      <button class="chip local" id="connChip" title="실시간 연결 상태"><span class="dot"></span><span id="connText">로컬 실시간</span></button>
+      <button class="icon-btn" id="helpBtn" title="사용법">?</button>
+    </div>
+  </header>
+<main>
+<div class="page-head"><h1>내 예약</h1><p>차량번호와 연락처 뒤 4자리로 예약 상태·변경·취소·이력을 확인합니다</p></div>
+<section class="screen" id="screen-status">
+      <div class="status-head">
+        <div>
+          <h1>내 차 상태</h1>
+          <div class="sub">차량번호로 내 차의 베이와 6단계 진행만 확인합니다</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>차량 조회</h2><span class="sub">다른 고객의 차량 정보는 표시되지 않습니다</span></div>
+        <div class="cust-search">
+          <input class="input" id="custSearch" type="search" placeholder="차량번호 입력 (예: 12가3456)" autocomplete="off" />
+          <input class="input" id="custPhone4" type="tel" placeholder="연락처 뒤 4자리" maxlength="4" autocomplete="off" style="max-width:150px" />
+          <button class="btn btn-primary" id="custBtn">조회</button>
+        </div>
+        <div id="quickPlates" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div>
+        <div id="custResult"></div>
+      </div>
+    </section>
+<div class="panel">
+          <div class="panel-head">
+            <h2>내 차 등록</h2>
+            <span class="sub">등록하면 고객 뷰와 3D가 내 차만 따라갑니다</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mcPlate">차량번호</label>
+              <input class="input" id="mcPlate" type="text" placeholder="12가3456" maxlength="12" />
+            </div>
+            <div class="field">
+              <label for="mcType">차종</label>
+              <select class="input" id="mcType">
+                <option value="sedan">승용</option>
+                <option value="suv">SUV</option>
+                <option value="large">대형</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mcModel">차명 (선택)</label>
+              <input class="input" id="mcModel" type="text" placeholder="아반떼 CN7" maxlength="24" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="mcSave">내 차로 저장</button>
+            <button class="btn" id="mcStatus">지금 상태 보기</button>
+            <button class="btn btn-ghost" id="mcClear">등록 해제</button>
+          </div>
+          <div id="mcCurrent" style="margin-top:14px"></div>
+        </div>
+<section class="panel" style="margin-top:14px">
+  <div class="panel-head"><h2>정비 이력</h2><span class="sub">출고 완료된 작업</span></div>
+  <div id="histList"></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="foot-cols">
+    <div class="foot-col">
+      <b>GONGIM AUTO · 공임오토</b>
+      <span>3580 Buford Hwy NE Ste A, Duluth, GA 30096</span>
+      <span><a href="tel:+14049553915">(404) 955-3915</a></span>
+      <span>월–금 08:30–19:00 · 토 08:30–15:00 · 일요일 휴무</span>
+      <span><a href="https://www.google.com/maps/search/?api=1&query=GONGIM+AUTO&query_place_id=1124905046978434" target="_blank" rel="noopener">Google 지도에서 보기</a> · Google 평점 4.9 (78개 후기)</span>
+    </div>
+    <div class="foot-col">
+      <b>바로가기</b>
+      <a href="index.html">홈</a><a href="prices.html">표준공임</a><a href="booking.html">예약하기</a><a href="my.html">예약 확인·변경·취소</a><a href="reviews.html">후기·Q&amp;A</a><a href="shop.html">매장 정보</a>
+    </div>
+    <div class="foot-col">
+      <b>안내</b>
+      <span>공임만 받는 정비소입니다. 오일·부품은 직접 지참하거나, 원스톱·직배송으로 맡길 수 있습니다.</span>
+      <span>당일 예약 가능 · 예약 변경·취소는 입고 2시간 전까지 직접, 이후는 전화로 문의해 주세요.</span>
+      <span>일요일은 휴무입니다.</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 GONGIM AUTO</span>
+    <a href="#" class="admin-link" id="adminLink" title="관리자창을 별도 창으로 열기">관리자</a>
+  </div>
+</footer>
+<div class="dockzone">
+    <div class="dock" id="dock" data-mode="closed" aria-label="3D 공업사 뷰포트">
+      <div class="dock-head" id="dockHead">
+        <span class="grip" aria-hidden="true"></span>
+        <div class="dock-title">
+          <span class="t2">② 트윈 층</span>
+          <b>실시간 3D 공업사</b>
+          <small id="dockSub">베이를 클릭하면 내 차 상태를 봅니다</small>
+        </div>
+        <div class="dock-kpis" id="dockKpis"></div>
+        <div class="dock-actions">
+          <div class="twin-tools" style="position:static;max-width:none;display:flex" id="camTools">
+            <button class="dk-btn" data-cam="overview">조감</button>
+            <button class="dk-btn" data-cam="top">탑</button>
+            <button class="dk-btn" data-cam="ext">외관</button>
+          </div>
+          <div class="dock-modes" role="group" aria-label="뷰포트 크기">
+            <button class="dk-btn" data-dock="mini" title="미니">미니</button>
+            <button class="dk-btn" data-dock="half" title="반화면">반화면</button>
+            <button class="dk-btn" data-dock="full" title="전체화면">전체</button>
+          </div>
+          <button class="dk-icon" id="dockClose" title="뷰포트 접기">✕</button>
+        </div>
+      </div>
+      <div class="dock-body">
+        <div id="stage"></div>
+
+        <div class="dock-overlay">
+          <div class="twin-tools" id="twinTools">
+            <button class="dk-btn" data-cam="overview">조감</button>
+            <button class="dk-btn" data-cam="top">탑뷰</button>
+            <button class="dk-btn" data-cam="ext">외관</button>
+            <button class="dk-btn" id="btnWaitFocus">야외 대기</button>
+          </div>
+          <div class="twin-legend">
+            <span><i style="background:#f59e0b"></i>대기</span>
+            <span><i style="background:#3b82f6"></i>작업중</span>
+            <span><i style="background:#ef4444"></i>지연</span>
+            <span><i style="background:#10b981"></i>출고가능</span>
+          </div>
+          <div class="twin-tip" id="floorTip"></div>
+        </div>
+
+        <div class="twin-fallback hidden" id="twinFallback">
+          <div class="fb-head"><b>3D 엔진 대기</b><span id="fbHead">2D 평면 뷰로 표시합니다 · 기능은 모두 동일하게 동작합니다</span></div>
+          <div class="fb-canvas-wrap"><canvas id="fbCanvas"></canvas></div>
+          <div class="fb-sub" id="fbReason">Three.js CDN 또는 WebGL 사용이 제한된 환경입니다. 예약·단계 변경·KPI는 그대로 동작합니다.</div>
+        </div>
+
+        <aside class="bay-drawer" id="bayDrawer" aria-label="선택 베이 상세">
+          <div id="bayDrawerBody"><div class="bd-empty"><b>베이를 선택하세요</b>3D에서 베이를 클릭하거나 상태 카드를 고르면 여기에 표시됩니다.</div></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 하단 고정 메뉴 -->
+    <nav class="bottombar" aria-label="하부 메뉴">
+      <a class="navbtn" href="index.html" id="navPlatform">
+        <span class="ic">🏠</span><span>홈<small>메인 페이지</small></span>
+      </a>
+      <a class="navbtn on" href="my.html" id="navStatus">
+        <span class="ic">📊</span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
+      </a>
+      <div class="twin-nav" id="twinNav">
+        <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
+          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+        </button>
+        <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
+          <button data-dock="mini">미니</button>
+          <button data-dock="half">반화면</button>
+          <button data-dock="full">전체화면</button>
+        </div>
+      </div>
+      <div class="bar-right">
+        <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
+        <button class="bar-icon" id="barHelp" title="사용법">?</button>
+      </div>
+    </nav>
+  </div><div class="dock-backdrop" id="dockBackdrop"></div>
+<div class="toast" id="toast"></div>
+
+<!-- 공통 확인 모달 -->
+<div class="modal hidden" id="modal">
+  <div class="modal-card" style="width:min(440px,100%)">
+    <div class="modal-head"><h2 id="modalTitle">확인</h2><button class="icon-btn x" id="modalX">✕</button></div>
+    <p class="note" id="modalBody" style="font-size:13px;color:var(--ink2)"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">취소</button>
+      <button class="btn btn-primary" id="modalOk">확인</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="invoiceModal">
+  <div class="modal-card" id="invoiceCard" style="width:min(620px,100%);padding:0;overflow:auto">
+    <div id="invoiceBody"></div>
+    <div class="modal-actions" style="padding:0 22px 18px">
+      <button class="btn" id="invPrint">인쇄 / PDF 저장</button>
+      <button class="btn btn-primary" id="invClose">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="helpModal">
+  <div class="modal-card" style="width:min(560px,100%)">
+    <div class="modal-head"><h2>사용법</h2><button class="icon-btn x" id="helpX">✕</button></div>
+    <div class="modal-section" style="border-top:0;margin-top:4px;padding-top:0">
+      <div class="kv"><span>① 메뉴</span><b>홈 · 표준공임 · 예약 · 내 예약 · 후기 · 매장 정보</b></div>
+      <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
+      <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
+      <p class="note" style="margin-top:12px">
+        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
+      </p>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" id="helpDone">알겠습니다</button></div>
+  </div>
+</div>
+</div>
+<script src="assets/store.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/twin.js"></script>
+<script>
+/* my page */
+function renderCustomer() {
+  const quick = $('#quickPlates');
+  if (quick) {
+    let plates = state.slots.filter(function (s) { return s.vehicle; }).map(function (s) { return s.vehicle; }).concat(state.queue);
+    if (!isAdmin) {
+      const mine = state.myCar && state.myCar.plate;
+      plates = plates.filter(function (v) { return mine && v.plate === mine; });
+    }
+    quick.innerHTML = plates.slice(0, 6).map(function (v) {
+      return '<button class="mini" data-plate="' + esc(v.plate) + '">' + esc(v.plate) + '</button>';
+    }).join('');
+  }
+  const box = $('#custResult');
+  if (!box) return;
+  const myCar = state.myCar;
+  if (!custVehicle && myCar) {
+    const f = findVehicleByPlate(myCar.plate);
+    if (f) { custVehicle = f.vehicle; custLoc = f.loc; custSlot = f.loc === 'slot' ? f.slot : -1; }
+  }
+  if (!custVehicle) {
+    box.innerHTML = '<div class="empty" style="margin-top:14px"><b>차량번호를 조회해 주세요</b>' +
+      (myCar ? '등록된 내 차 ' + esc(myCar.plate) + '의 상태를 보려면 조회를 누르세요.' : '내 차가 지금 몇 번 베이에서 어떤 단계인지 보여드립니다.') + '</div>';
+    return;
+  }
+  const v = custVehicle;
+  if (custLoc === 'cancelled') {
+    box.innerHTML = '<div class="cust-card fade-in"><div class="cust-top"><span class="plate-badge">' + esc(v.plate) + '</span><h2>' + TYPE_LABEL[v.type] + ' · ' + esc(v.customer || '') + '</h2>' +
+      '<span class="cust-status" style="background:#6b7280">취소됨</span></div>' +
+      '<div class="cust-facts"><div class="fact"><label>취소 사유</label><b>' + esc(v.cancelReason || '') + '</b></div>' +
+      '<div class="fact"><label>취소 일시</label><b>' + fmtDT(v.cancelledAt) + '</b></div>' +
+      '<div class="fact"><label>기존 예약</label><b>' + esc(v.dateKey || '') + ' ' + esc(v.slotTime || '') + '</b></div></div>' +
+      '<div class="note" style="margin-top:10px">예약이 취소되어 해당 시간대 슬롯이 복구되었습니다. 다시 예약하려면 예약하기 탭에서 새로 접수해 주세요.</div></div>';
+    return;
+  }
+  if (custLoc === 'queue' || custLoc === 'future') {
+    const where = custLoc === 'queue' ? '입고 대기열' : '예약됨 · ' + esc(v.dateKey || '') + ' ' + esc(v.slotTime || '');
+    box.innerHTML = '<div class="cust-card fade-in">' +
+      '<div class="cust-top"><span class="plate-badge">' + esc(v.plate) + '</span><h2>' + TYPE_LABEL[v.type] + ' · ' + esc(v.customer || '') + '</h2>' +
+      '<span class="cust-bay">' + where + '</span>' +
+      '<span class="cust-status" style="background:#f59e0b">예약 · 입고 전</span></div>' +
+      '<div class="cust-facts">' +
+      '<div class="fact"><label>예약 일시</label><b>' + esc(v.dateKey || '') + ' ' + esc(v.slotTime || '') + (v.resvType === 'urgent' ? ' · 당일·긴급' : ' · 일반') + '</b></div>' +
+      '<div class="fact"><label>정비 항목</label><b>' + (v.items || []).length + '건</b></div>' +
+      '<div class="fact"><label>예상 금액</label><b>' + usd(amountOf(v, true)) + '</b></div>' +
+      '</div>' +
+      (hasNullPrice(v) ? '<div class="note" style="margin-top:8px">※ 전화 문의 항목이 포함되어 있습니다. 확정 금액은 매장에 문의해 주세요.</div>' : '') +
+      '<div style="margin-top:12px">' + (v.items || []).map(function (id) { const it = itemOf(v.type, id); return '<span class="chip ghost" style="font-size:10.5px">' + esc(it.name) + '</span>'; }).join(' ') + '</div>' +
+      partsSectionHTML(v) +
+      changeCancelHTML(v) +
+      '<div class="privacy">다른 고객의 차량 정보는 표시되지 않습니다.</div></div>';
+    bindChangeCancel(v);
+    bindTrackingSave(v);
+    return;
+  }
+  const rec = state.slots[custSlot];
+  const sv = rec && rec.vehicle;
+  if (!sv || sv !== v) {
+    const f2 = findVehicleByPlate(v.plate);
+    if (!f2) { custVehicle = null; custLoc = null; custSlot = -1; renderCustomer(); return; }
+    custVehicle = f2.vehicle; custLoc = f2.loc; custSlot = f2.loc === 'slot' ? f2.slot : -1;
+    renderCustomer(); return;
+  }
+  const st = statusOf(v);
+  const col = STATUS[st].color;
+  const steps = STAGES.map(function (s, k) {
+    const cls = k < v.stage ? 'done' : k === v.stage ? 'cur' : '';
+    return '<div class="cp-step ' + cls + '">' + s + '</div>';
+  }).join('');
+  const items = (v.items || []).map(function (id) {
+    const it = itemOf(v.type, id);
+    return '<span class="chip ghost" style="font-size:10.5px">' + esc(it.name) + '</span>';
+  }).join(' ');
+  box.innerHTML = '<div class="cust-card fade-in">' +
+    '<div class="cust-top"><span class="plate-badge">' + esc(v.plate) + '</span><h2>' + TYPE_LABEL[v.type] + ' · ' + esc(v.customer || '') + '</h2>' +
+    '<span class="cust-bay">' + SLOTS[custSlot].id + ' · ' + SLOTS[custSlot].note + '</span>' +
+    '<span class="cust-status" style="background:' + col + '">' + STAGES[v.stage] + ' · ' + STATUS[st].label + '</span></div>' +
+    '<div class="cust-progress">' + steps + '</div>' +
+    '<div class="cust-facts">' +
+      '<div class="fact"><label>현재 단계</label><b>' + STAGES[v.stage] + ' — ' + STAGE_DESC[v.stage] + '</b></div>' +
+      '<div class="fact"><label>예상 완료</label><b>' + (v.stage >= 5 ? '출고 가능' : etaLabel(v)) + '</b></div>' +
+      '<div class="fact"><label>정비 항목</label><b>' + (v.items || []).length + '건</b></div>' +
+      '<div class="fact"><label>예상 금액</label><b>' + usd(amountOf(v, true)) + '</b></div>' +
+    '</div>' +
+    '<div style="margin-top:12px">' + items + '</div>' +
+    (v.invoiceNo
+      ? '<div class="inv-card"><div class="row"><b>인보이스</b><span class="n">' + esc(v.invoiceNo) + '</span>' +
+        '<span class="chip" style="background:#e9fbf3;color:#047857;border-color:#b7ecd9;font-size:10px">예약 확정</span>' +
+        '<button class="btn btn-sm" id="custInvBtn" style="margin-left:auto">미리보기 / 인쇄</button></div>' +
+        '<div class="note" style="margin-top:6px">합계 ' + usd(amountOf(v, true)) + ' · 발송 기록은 매장에서 확인할 수 있습니다.' + (hasNullPrice(v) ? ' · 전화 문의 항목 포함' : '') + '</div></div>'
+      : '') +
+    partsSectionHTML(v) +
+    changeCancelHTML(v) +
+    '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="custTwinBtn">🧊 3D에서 내 차 보기</button>' +
+    '<button class="btn btn-sm" id="custRefresh">새로고침</button></div>' +
+    '<div class="privacy">다른 고객의 차량 정보는 표시되지 않습니다. 고객 뷰에서는 내 차의 베이 위치와 6단계 진행만 보입니다.</div>' +
+    '</div>';
+  const tb = $('#custTwinBtn');
+  if (tb) tb.addEventListener('click', function () { focusTwin(custSlot); });
+  const ci = $('#custInvBtn'); if (ci) ci.addEventListener('click', function () { openInvoice(v.invoiceNo); });
+  const rf = $('#custRefresh');
+  if (rf) rf.addEventListener('click', function () { renderCustomer(); refreshTwin(); toast('상태를 새로고침했습니다', true); });
+  bindChangeCancel(v);
+  bindTrackingSave(v);
+}
+
+function renderMyCar() {
+  const box = $('#mcCurrent');
+  if (!box) return;
+  if (!state.myCar) {
+    box.innerHTML = '<div class="empty"><b>등록된 내 차가 없습니다</b>차량번호를 저장하면 예약·고객 뷰·3D가 내 차를 기억합니다.</div>';
+    return;
+  }
+  const mc = state.myCar;
+  const f = findVehicleByPlate(mc.plate);
+  const today = !f ? '오늘 현장에 없음' : f.loc === 'cancelled' ? '예약 취소됨' : f.loc === 'future' ? '예약됨(' + (f.vehicle.dateKey || '') + ' ' + (f.vehicle.slotTime || '') + ')' : f.queued ? '입고 대기열' : SLOTS[f.slot].id + ' · ' + STAGES[f.vehicle.stage];
+  box.innerHTML = '<div class="mecard"><span class="plate-badge">' + esc(mc.plate) + '</span>' +
+    '<div><b style="font-size:14px">' + TYPE_LABEL[mc.type] + (mc.model ? ' · ' + esc(mc.model) : '') + '</b>' +
+    '<div class="note">저장됨 · 현재 상태: ' + today + '</div></div>' +
+    '<div style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-sm" data-mycar-status>상태 보기</button>' +
+    '<button class="btn btn-sm btn-ghost" data-mycar-twin>3D에서 보기</button></div></div>';
+  $$('[data-mycar-status]', box).forEach(function (b) { b.addEventListener('click', function () { showCustomer(mc.plate); }); });
+  $$('[data-mycar-twin]', box).forEach(function (b) { b.addEventListener('click', function () { showCustomer(mc.plate, true); }); });
+}
+
+function partsSectionHTML(v) {
+  if (!v) return '';
+  let h = '<div class="cust-facts" style="margin-top:10px"><div class="fact"><label>부품 방식</label><b>' +
+    (v.partsMode === 'ones' ? '원스톱(매장 부품)' : v.partsMode === 'direct' ? '공업사 직배송' : '부품 지참') + '</b></div>' +
+    '<div class="fact"><label>부품 상태</label><b>' + partsStatusLabel(v) + '</b></div></div>';
+  if (v.partsMode === 'direct') {
+    h += '<div class="note" style="margin-top:8px">부품: ' + esc(v.partName || '미입력') +
+      (v.trackingNo ? ' · ' + esc(v.carrier || '') + ' ' + esc(v.trackingNo) : ' · 송장 미등록') +
+      (v.partsStatus === 'received' ? ' · 수령 ' + fmtDT(v.partsReceivedAt) + (v.partsLocation ? ' · 보관 ' + esc(v.partsLocation) : '') : '') +
+      (v.partsStatus === 'issue' && v.partsIssueNote ? ' · ' + esc(v.partsIssueNote) : '') + '</div>';
+    if (partsOverdue(v)) h += '<div class="parts-warn">⚠️ 부품 미도착 — 예약 당일인데 아직 도착하지 않았습니다. 매장에 문의해 주세요.</div>';
+    if (v.partsStatus === 'pending' || v.partsStatus === 'in_transit') {
+      h += '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
+        '<input class="input" id="custTracking" type="text" placeholder="송장번호 입력/수정" maxlength="30" style="max-width:220px" value="' + esc(v.trackingNo || '') + '" />' +
+        '<button class="btn btn-sm" id="custTrackSave">송장 저장</button></div>';
+    }
+  }
+  return h;
+}
+
+function changeCancelHTML(v) {
+  const c = canSelfChange(v);
+  if (v.status === 'cancelled') {
+    return '<div class="mini-panel"><b>예약 취소됨</b><div class="note">사유: ' + esc(v.cancelReason || '') + ' · ' + fmtDT(v.cancelledAt) + '<br/>다시 예약하려면 예약하기 페이지에서 새로 접수해 주세요.</div></div>';
+  }
+  if (!c.ok && c.reason === 'arrived') {
+    return '<div class="mini-panel"><b>예약 변경·취소 불가</b><div class="note">이미 차량이 입고되어 매장으로 전화 문의해 주세요.</div></div>';
+  }
+  if (!c.ok && c.reason === 'cutoff') {
+    return '<div class="mini-panel"><b>예약 변경·취소 마감</b><div class="note">예약 시간 2시간 전까지만 셀프 변경·취소가 가능합니다. 매장으로 전화 문의해 주세요.</div></div>';
+  }
+  return '<div class="mini-panel" id="chgPanel">' +
+    '<b>예약 변경 · 취소</b>' +
+    '<div class="field" style="margin-top:8px"><label>새 날짜</label><select class="input" id="chgDate"></select></div>' +
+    '<div class="field"><label>새 시간</label><div class="slotchips" id="chgSlotChips"></div></div>' +
+    '<div class="hint" style="margin-bottom:8px"><label style="display:flex;gap:6px;align-items:center;font-weight:700;color:var(--sub)"><input type="checkbox" id="chgUrgent" /> 당일·긴급 예약으로 변경</label></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-primary" id="chgApply">변경 확정</button>' +
+    '<button class="btn btn-sm btn-ghost" id="cancelToggle">예약 취소</button></div>' +
+    '<div id="cancelBox" class="hidden" style="margin-top:10px"><div class="field"><label>취소 사유</label>' +
+    '<select class="input" id="cancelReason"><option>일정 변경</option><option>타 매장 이용</option><option>단순 변심</option><option>기타</option></select></div>' +
+    '<button class="btn btn-sm" id="cancelApply" style="background:#b91c1c;color:#fff">취소 확정</button></div>' +
+    '<div class="note" style="margin-top:8px">변경하면 기존 슬롯이 반납되고 새 슬롯을 점유합니다. 취소하면 해당 시간대 슬롯이 즉시 복구됩니다.</div></div>';
+}
+
+function bindChangeCancel(v) {
+  const dsel = $('#chgDate');
+  if (!dsel) return;
+  const names = ['일', '월', '화', '수', '목', '금', '토'];
+  dsel.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+    const d = new Date(); d.setDate(d.getDate() + i);
+    const val = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    return '<option value="' + val + '"' + (val === v.dateKey ? ' selected' : '') + '>' + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + names[d.getDay()] + ')' + (i === 0 ? ' 오늘' : i === 1 ? ' 내일' : '') + '</option>';
+  }).join('');
+  chgDate = v.dateKey; chgTime = v.slotTime;
+  const drawChgChips = function () {
+    const box = $('#chgSlotChips');
+    if (!box) return;
+    const times = slotTimesFor(chgDate);
+    if (times.indexOf(chgTime) < 0) chgTime = '';
+    if (!times.length) {
+      box.innerHTML = '<div class="note" style="padding:10px 0">일요일은 휴무입니다. 다른 날짜를 선택해 주세요.</div>';
+      return;
+    }
+    box.innerHTML = times.map(function (s) {
+      const a = slotAvail(chgDate, s);
+      const past = slotPast(chgDate, s);
+      const mine = (chgDate === v.dateKey && s === v.slotTime);
+      const dis = (!a.ok && !mine) || past;
+      const label = mine ? '현재 예약' : dis ? (a.blocked ? '차단' : past ? '지난 시간' : '마감') : (a.left + '대 가능');
+      return '<button type="button" class="slotchip' + (s === chgTime ? ' on' : '') + '" data-time="' + s + '"' + (dis ? ' disabled' : '') + '>' + s + ' <span class="cap">(' + label + ')</span></button>';
+    }).join('');
+  };
+  drawChgChips();
+  dsel.addEventListener('change', function () { chgDate = dsel.value; drawChgChips(); });
+  const chips = $('#chgSlotChips');
+  chips.addEventListener('click', function (e) {
+    const b = e.target.closest('.slotchip');
+    if (!b || b.disabled) return;
+    chgTime = b.getAttribute('data-time');
+    drawChgChips();
+  });
+  $('#chgApply').addEventListener('click', function () {
+    if (!chgTime) { toast('시간을 선택해 주세요'); return; }
+    if (slotTimesFor(chgDate).indexOf(chgTime) < 0) { toast('시간을 선택해 주세요'); return; }
+    const a = slotAvail(chgDate, chgTime);
+    const mine = (chgDate === v.dateKey && chgTime === v.slotTime);
+    if (!mine && !a.ok) { toast(a.blocked ? '해당 시간대는 수동 마감되었습니다' : '해당 시간대 정원이 찼습니다'); return; }
+    if (chgDate === v.dateKey && chgTime === v.slotTime) { toast('기존 예약과 같은 날짜·시간입니다'); return; }
+    rescheduleVehicle(v, chgDate, chgTime, !!($('#chgUrgent') && $('#chgUrgent').checked));
+    custLoc = v.dateKey === todayKey() ? (slotIndexOfVehicle(v.id) >= 0 ? 'slot' : 'queue') : 'future';
+    renderCustomer();
+    toast('예약을 변경했습니다 · ' + chgDate + ' ' + chgTime, true);
+  });
+  $('#cancelToggle').addEventListener('click', function () { $('#cancelBox').classList.toggle('hidden'); });
+  $('#cancelApply').addEventListener('click', function () {
+    const reason = $('#cancelReason').value;
+    cancelVehicle(v, reason);
+    custLoc = 'cancelled';
+    renderCustomer();
+    toast('예약을 취소했습니다 · 슬롯이 복구되었습니다', true);
+  });
+}
+
+function bindTrackingSave(v) {
+  const b = $('#custTrackSave');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    const t = ($('#custTracking') || {}).value || '';
+    const tn = t.trim();
+    if (tn && !/^[A-Za-z0-9-]{6,30}$/.test(tn)) { toast('송장번호 형식을 확인해 주세요(영문·숫자·하이픈 6~30자)'); return; }
+    commit('송장번호 저장', function () {
+      v.trackingNo = tn;
+      if (v.partsMode === 'direct' && v.partsStatus === 'pending' && tn) v.partsStatus = 'in_transit';
+      if (v.partsMode === 'direct' && v.partsStatus === 'in_transit' && !tn) v.partsStatus = 'pending';
+      pushLog(v.plate + ' — 송장번호 ' + (tn ? '저장: ' + tn : '삭제'), 'info');
+    });
+    toast('송장번호를 저장했습니다', true);
+  });
+}
+
+function doCustomerSearch(plate, phone4) {
+  const p = normPlate(plate);
+  if (!p) { toast('차량번호를 입력하세요'); return; }
+  const f = findVehicleByPlate(p);
+  if (!f) {
+    custSlot = -1; custVehicle = null; custLoc = null;
+    $('#custResult').innerHTML = '<div class="empty" style="margin-top:14px"><b>조회 결과가 없습니다</b>' + esc(p) + ' 차량을 찾지 못했습니다. 번호를 확인하거나 예약에서 등록해 주세요.</div>';
+    return;
+  }
+  const v = f.vehicle;
+  if (v.phone) {
+    const last4 = v.phone.replace(/\D/g, '').slice(-4);
+    if (!phone4 || String(phone4).replace(/\D/g, '') !== last4) {
+      toast('연락처 뒤 4자리가 일치하지 않습니다. 예약 시 입력한 연락처를 확인해 주세요.');
+      return;
+    }
+  }
+  custVehicle = v; custLoc = f.loc; custSlot = f.loc === 'slot' ? f.slot : -1;
+  selectedSlot = -1;
+  renderCustomer();
+  refreshTwin();
+  if (f.loc === 'slot' && window.__twin) window.__twin.focus(f.slot);
+  const cr = $('#custResult'); if (cr && cr.scrollIntoView) cr.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const where = f.loc === 'slot' ? SLOTS[f.slot].id + ' · ' + STAGES[v.stage] + ' 단계입니다'
+    : f.loc === 'queue' ? '입고 대기열에 있습니다'
+    : f.loc === 'future' ? v.dateKey + ' ' + v.slotTime + ' 예약입니다'
+    : '취소된 예약입니다';
+  toast(esc(p) + ' · ' + where, true);
+}
+
+function renderDrawer() {
+  const box = $('#bayDrawerBody');
+  if (!box) return;
+  if (selectedSlot < 0) {
+    box.innerHTML = '<div class="bd-empty"><b>베이를 선택하세요</b>3D에서 베이를 클릭하거나 상태 카드를 고르면 여기에 표시됩니다.</div>';
+    return;
+  }
+  const S = SLOTS[selectedSlot], v = state.slots[selectedSlot].vehicle;
+  if (!isAdmin) {
+    const mine = mySlotIndex();
+    let html = '<div class="bd-head"><b>' + S.id + '</b><span class="bd-sub">' + S.note + '</span><button class="dk-icon bd-close">✕</button></div>';
+    if (!v) {
+      html += '<div class="bd-empty"><b>비어 있는 베이</b>현재 이 베이에는 차량이 없습니다.</div>';
+    } else if (selectedSlot !== mine) {
+      html += '<div class="bd-empty"><b>다른 고객 차량 · 비공개</b>고객 화면에서는 내 차의 위치와 단계만 확인할 수 있습니다.</div>';
+    } else {
+      const st = statusOf(v);
+      const steps = STAGES.map(function (s2, k) {
+        const cls = k < v.stage ? 'done' : k === v.stage ? 'cur' : '';
+        return '<div class="cp-step ' + cls + '">' + s2 + '</div>';
+      }).join('');
+      html += '<div class="bd-plate">' + esc(v.plate) + '</div>' +
+        '<div class="bd-sub">' + TYPE_LABEL[v.type] + ' · 내 차량</div>' +
+        '<div class="bd-status" style="background:' + STATUS[st].color + '">' + STAGES[v.stage] + ' · ' + STATUS[st].label + '</div>' +
+        '<div class="cust-progress" style="margin:14px 0 4px">' + steps + '</div>' +
+        '<div class="bd-sub" style="margin-top:8px">' + (v.stage >= 5 ? '출고 가능' : etaLabel(v)) + '</div>' +
+        partsLineHTML(v) +
+        '<div class="bd-actions"><button class="dk-btn full bd-focus">카메라 고정</button></div>' +
+        '<div class="bd-note">진행 단계는 정비사가 확인하는 즉시 갱신됩니다. 문의는 매장으로 연락해 주세요.</div>';
+    }
+    box.innerHTML = html;
+    const c0 = box.querySelector('.bd-close'); if (c0) c0.addEventListener('click', closeDrawer);
+    const f0 = box.querySelector('.bd-focus'); if (f0) f0.addEventListener('click', function () { if (window.__twin) window.__twin.focus(selectedSlot); });
+    return;
+  }
+}
+
+function renderHistory() {
+  const box = $('#histList');
+  if (!box) return;
+  const plate = (custVehicle && custVehicle.plate) || (state.myCar && state.myCar.plate);
+  const list = (state.history || []).filter(function (h) { return !plate || h.plate === plate; }).slice(0, 10);
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">' + (plate ? esc(plate) + ' 차량의 출고 이력이 없습니다.' : '차량번호로 조회하면 해당 차량의 출고 이력이 표시됩니다.') + '</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (h) {
+    const when = h.at ? new Date(h.at).toLocaleDateString('ko-KR') : '';
+    const items = (h.items || []).map(function (id) { const it = itemOf(h.type, id); return (it && it.name) || id; }).join(', ');
+    return '<div class="kv"><span>' + esc(h.plate) + ' · ' + esc(when) + ' · ' + esc(h.bay || '') + '<br /><span class="note">' + esc(items) + '</span></span><b>' + usd(h.amount || 0) + '</b></div>';
+  }).join('');
+}
+
+function renderAll() {
+  renderCustomer();
+  renderMyCar();
+  renderHistory();
+  const dr = $('#bayDrawer');
+  if (dr && dr.classList.contains('open')) renderDrawer();
+  refreshTwin();
+}
+
+function applyMyQuery() {
+  const q = new URLSearchParams(location.search);
+  const p = q.get('plate'), ph = q.get('phone4');
+  if (p) {
+    $('#custSearch').value = p;
+    if (ph) $('#custPhone4').value = ph;
+    doCustomerSearch(p, ph || '');
+  }
+}
+
+function bindEvents() {
+  const tsb = $('#statusTwinBtn'); if (tsb) tsb.addEventListener('click', function () { openDock('half'); });
+  $('#custBtn').addEventListener('click', function () { doCustomerSearch($('#custSearch').value, $('#custPhone4').value); });
+  $('#custSearch').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); doCustomerSearch(this.value, $('#custPhone4').value); }
+  });
+  $('#custPhone4').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); doCustomerSearch($('#custSearch').value, this.value); }
+  });
+  $('#quickPlates').addEventListener('click', function (e) {
+    const b = e.target.closest('button[data-plate]');
+    if (b) { $('#custSearch').value = b.getAttribute('data-plate'); doCustomerSearch(b.getAttribute('data-plate'), $('#custPhone4').value); }
+  });
+  $('#mcSave').addEventListener('click', function () {
+    const plate = normPlate($('#mcPlate').value);
+    if (!plate) { $('#mcPlate').classList.add('bad'); toast('차량번호를 입력하세요'); return; }
+    $('#mcPlate').classList.remove('bad');
+    state.myCar = { plate: plate, type: $('#mcType').value, model: $('#mcModel').value.trim() };
+    pushLog('내 차 등록 — ' + plate, 'info');
+    commit('내 차 등록', function () { });
+    toast('내 차로 등록했습니다 · <b>' + esc(plate) + '</b>', true);
+  });
+  $('#mcStatus').addEventListener('click', function () {
+    const plate = normPlate($('#mcPlate').value) || (state.myCar && state.myCar.plate);
+    if (!plate) { toast('먼저 차량번호를 입력하세요'); return; }
+    $('#custSearch').value = plate;
+    doCustomerSearch(plate, $('#custPhone4').value);
+  });
+  $('#mcClear').addEventListener('click', function () {
+    state.myCar = null;
+    commit('내 차 해제', function () { });
+    toast('내 차 등록을 해제했습니다');
+  });
+  $('#twinNavMain').addEventListener('click', function () {
+    const m = $('#dock').getAttribute('data-mode');
+    if (m === 'closed') openDock('half'); else closeDock();
+  });
+  $$('[data-dock]').forEach(function (b) {
+    b.addEventListener('click', function () { openDock(b.getAttribute('data-dock')); });
+  });
+  $('#dockClose').addEventListener('click', closeDock);
+  $('#dockBackdrop').addEventListener('click', closeDock);
+  $('#dockHead').addEventListener('dblclick', function (e) {
+    if (e.target.closest('button,a')) return;
+    const m = $('#dock').getAttribute('data-mode');
+    openDock(m === 'full' ? 'half' : 'full');
+  });
+  initDockDrag();
+  $$('[data-cam]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.__twin) window.__twin.setView(b.getAttribute('data-cam'));
+    });
+  });
+  $('#btnWaitFocus').addEventListener('click', function () {
+    const w = state.slots.findIndex(function (s, i) { return SLOTS[i].kind === 'wait' && s.vehicle; });
+    if (w >= 0) focusTwin(w); else toast('야외 대기 슬롯이 비어 있습니다');
+  });
+  $('#modalX').addEventListener('click', closeModal);
+  $('#modalCancel').addEventListener('click', closeModal);
+  $('#helpBtn').addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  const bh = $('#barHelp'); if (bh) bh.addEventListener('click', function () { $('#helpModal').classList.remove('hidden'); });
+  $('#helpX').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  $('#helpDone').addEventListener('click', function () { $('#helpModal').classList.add('hidden'); });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal();
+      $('#helpModal').classList.add('hidden');
+      const dk = $('#dock');
+      if (dk && dk.getAttribute('data-mode') === 'full') closeDock();
+    }
+  });
+}
+
+function bootUI() {
+  if (booted) return;
+  booted = true;
+  state = loadState() || seed();
+  promoteToday();
+  if (typeof applyRateCard === 'function') applyRateCard();
+  if (!state.log.length) pushLog('GONGIM AUTO v3 시작', 'ok');
+  Bus.init();
+  bindEvents();
+  applyMyQuery();
+  renderAll();
+  setTimeout(function () {
+    if (!window.__twin && !window.__twinFailed) window.App.twinFailed('Three.js 로딩이 지연되고 있습니다 (네트워크 확인)');
+  }, 15000);
+}
+bootUI();
+
+</script>
+<script type="module">
+
+  const boot = async () => {
+    try {
+      const THREE = await import('three');
+      const mod = await import('three/addons/controls/OrbitControls.js');
+      window.App.attachTwin(THREE, mod.OrbitControls);
+    } catch (err) {
+      console.warn('[twin] 3D 엔진 로드 실패:', err);
+      window.App.twinFailed((err && err.message) || 'Three.js CDN 로드 실패');
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+</script>
+</body>
+</html>
