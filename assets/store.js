@@ -22,7 +22,10 @@ const STATUS = {
   ready: { label: '출고가능', color: '#10b981' }
 };
 const TYPE_LABEL = { sedan: '승용', suv: 'SUV', large: '대형' };
-const TYPE_SAMPLE = { sedan: '아반떼 · K5', suv: '투싼 · 쏘렌토', large: '포터2 · 스타렉스' };
+const TYPE_SAMPLE = { sedan: '캠리 · 어코드', suv: 'RAV4 · CR-V', large: 'F-150 · 실버라도' };
+/* v3.2: 예전 시드에 들어 있던 임의 작성 후기 id — 저장된 기존 데이터에서도 화면에 표시하지 않는다 */
+const SEED_REVIEW_IDS = ['r1', 'r2', 'r3'];
+function realReviews() { return (state.reviews || []).filter(function (r) { return r && SEED_REVIEW_IDS.indexOf(r.id) < 0; }); }
 
 /* 실제 매장 구조: 좌측 2주식 3기 + 우측 전면 드라이브온 + 야외 대기 2슬롯 */
 const SLOTS = [
@@ -113,10 +116,10 @@ function partsOverdue(v) {
 function partsBadgeHTML(v) {
   if (!v || v.partsMode === 'ones') return '<span class="chip ghost" style="font-size:10.5px">원스톱</span>';
   if (v.partsMode === 'self') return '<span class="chip ghost" style="font-size:10.5px">지참</span>';
-  if (v.partsStatus === 'received') return '<span class="chip" style="background:#e9fbf3;color:#047857;border-color:#b7ecd9;font-size:10.5px">✅ 직배송-수령완료</span>';
-  if (v.partsStatus === 'issue') return '<span class="chip" style="background:#fef2f2;color:#b91c1c;border-color:#f4c7c7;font-size:10.5px">⚠️ 확인 필요</span>';
-  if (v.partsStatus === 'in_transit') return '<span class="chip" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;font-size:10.5px">📦 직배송-배송중</span>';
-  return '<span class="chip" style="background:#fffbeb;color:#92400e;border-color:#fde68a;font-size:10.5px">📦 직배송-미도착</span>';
+  if (v.partsStatus === 'received') return '<span class="chip" style="background:#e9fbf3;color:#047857;border-color:#b7ecd9;font-size:10.5px">직배송-수령완료</span>';
+  if (v.partsStatus === 'issue') return '<span class="chip" style="background:#fef2f2;color:#b91c1c;border-color:#f4c7c7;font-size:10.5px">확인 필요</span>';
+  if (v.partsStatus === 'in_transit') return '<span class="chip" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;font-size:10.5px">직배송-배송중</span>';
+  return '<span class="chip" style="background:#fffbeb;color:#92400e;border-color:#fde68a;font-size:10.5px">직배송-미도착</span>';
 }
 function partsLineHTML(v) {
   if (!v) return '';
@@ -126,7 +129,7 @@ function partsLineHTML(v) {
   if (v.partsStatus === 'in_transit' && v.trackingNo) line += ' · ' + esc(v.carrier || '') + ' ' + esc(v.trackingNo);
   if (v.partsStatus === 'issue' && v.partsIssueNote) line += ' · ' + esc(v.partsIssueNote);
   line += '</div>';
-  if (partsOverdue(v)) line += '<div class="parts-warn">⚠️ 부품 미도착 — 예약 당일인데 아직 도착하지 않았습니다. 매장에 문의해 주세요.</div>';
+  if (partsOverdue(v)) line += '<div class="parts-warn">부품 미도착 — 예약 당일인데 아직 도착하지 않았습니다. 매장에 문의해 주세요.</div>';
   return line;
 }
 
@@ -376,19 +379,19 @@ function seed() {
   const mk = function (plate, type, stage, items, partsMode, customer) {
     return makeVehicle({ plate: plate, type: type, stage: stage, items: items, partsMode: partsMode, customer: customer, dur: 110 });
   };
-  const v1 = mk('12가3456', 'sedan', 3, ['oil', 'brake'], 'ones', '김서연');
-  const v2 = mk('34나7890', 'suv', 2, ['tire'], 'self', '박준호');
-  const v3 = mk('56다1234', 'sedan', 4, ['inspect', 'align'], 'self', '이수민');
+  const v1 = mk('CTR4821', 'sedan', 3, ['oil', 'brake'], 'ones', '김서연');
+  const v2 = mk('PKD2290', 'suv', 2, ['tire'], 'self', '박준호');
+  const v3 = mk('RVA7315', 'sedan', 4, ['inspect', 'align'], 'self', '이수민');
   v1.etaAt = now + 32 * 60000;
   v2.etaAt = now + 71 * 60000;
   v2.delayed = true;
   v3.etaAt = now + 9 * 60000;
-  const v4 = mk('34수7890', 'suv', 0, ['oil'], 'direct', '최유진');
+  const v4 = mk('TFG5108', 'suv', 0, ['oil'], 'direct', '최유진');
   v4.partName = '엔진오일 5W-30 4L + 오일필터';
-  v4.carrier = 'CJ대한통운';
-  v4.trackingNo = '123456789012';
+  v4.carrier = 'UPS';
+  v4.trackingNo = '1Z999AA10123456784';
   v4.partsStatus = 'in_transit';
-  const v5 = mk('78라5678', 'large', 0, ['inspect'], 'self', '정민석');
+  const v5 = mk('BLX6642', 'large', 0, ['inspect'], 'self', '정민석');
   const slots = SLOTS.map(function () { return { vehicle: null }; });
   slots[0].vehicle = v1;
   slots[1].vehicle = v2;
@@ -402,11 +405,7 @@ function seed() {
     cancelled: [],
     slotSettings: defaultSlotSettings(),
     log: [],
-    reviews: [
-      { id: 'r1', stars: 5, text: '엔진오일 교환했는데 작업 과정을 화면으로 보여줘서 믿음이 갔어요.', who: '김**', when: now - 86400000 * 2 },
-      { id: 'r2', stars: 5, text: '타이어 4본 교체, 공임이 표에 적힌 그대로였습니다. 대기 시간도 정확했어요.', who: '이**', when: now - 86400000 * 5 },
-      { id: 'r3', stars: 4, text: '주차 공간이 조금 좁지만 작업은 빠르고 깔끔했습니다.', who: '박**', when: now - 86400000 * 9 }
-    ],
+    reviews: [], /* v3.2: 임의 작성 후기 시드 제거 — 실제 고객이 남긴 후기만 표시 */
     qna: [
       { id: 'q1', q: '예약 없이 가도 되나요?', a: '가능하지만 대기열이 있으면 야외 대기 슬롯에서 순서를 기다립니다. 예약 고객이 우선 배정됩니다.', open: true },
       { id: 'q2', q: '부품을 직접 가져가도 되나요?', a: '네. 표준공임표에서 “부품 지참”을 고르면 공임만 청구됩니다.' },

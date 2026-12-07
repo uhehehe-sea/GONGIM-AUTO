@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
 <title>매장 정보 — GONGIM AUTO</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body class="role-customer">
@@ -13,7 +15,7 @@
     <div class="brand">
       <div class="brand-mark">GA</div>
       <div>
-        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-title">GONGIM AUTO <span>공임오토 · Duluth</span></div>
         <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
       </div>
     </div>
@@ -30,6 +32,22 @@
       <button class="icon-btn" id="helpBtn" title="사용법">?</button>
     </div>
   </header>
+    <nav class="quickbar" aria-label="빠른 메뉴">
+      <a class="navbtn" href="index.html" id="navPlatform">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span>홈<small>메인 페이지</small></span>
+      </a>
+      <a class="navbtn" href="booking.html" id="navBooking">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg></span><span>예약<small>예약하기</small></span>
+      </a>
+      <a class="navbtn" href="my.html" id="navStatus">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"/><path d="M6 17v-4.5L8 8h8l2 4.5V17"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/><path d="M6 12.5h12"/></svg></span><span>내 차 상태<small>조회</small></span>
+      </a>
+      <div class="twin-nav">
+        <a class="tm" href="index.html#twin" title="3D 공업사 뷰포트 열기">
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.5 4.8v8.8L12 21.2l-8.5-4.8V7.6z"/><path d="m3.5 7.6 8.5 4.8 8.5-4.8M12 12.4v8.8"/></svg></span><span>3D 공업사 뷰포트<small>홈에서 열기</small></span>
+        </a>
+      </div>
+    </nav>
 <main>
 <div class="page-head"><h1>매장 정보</h1><p>둘루스 본점 — 공임만 받는 정비소</p></div>
 <div class="panel">
@@ -107,7 +125,7 @@
       <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
       <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
       <p class="note" style="margin-top:12px">
-        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        상단 빠른 메뉴의 <b>3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
         3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
       </p>
     </div>
@@ -150,9 +168,9 @@ function renderShop() {
   }
   const ra = $('#shopRevAvg');
   if (ra) {
-    const rs = state.reviews || [];
+    const rs = realReviews();
     const avg = rs.length ? (rs.reduce(function (a, r) { return a + (Number(r.stars) || 0); }, 0) / rs.length).toFixed(1) : '4.9';
-    ra.textContent = 'Google 4.9 (78개 후기) · 매장 후기 ' + avg + ' / 5 (' + rs.length + '개)';
+    ra.textContent = rs.length ? 'Google 4.9 (78개 후기) · 매장 후기 ' + avg + ' / 5 (' + rs.length + '개)' : 'Google 4.9 (78개 후기)';
   }
 }
 

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
 <title>예약하기 — GONGIM AUTO</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/site.css" />
 <script type="importmap">
 {
@@ -21,7 +23,7 @@
     <div class="brand">
       <div class="brand-mark">GA</div>
       <div>
-        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-title">GONGIM AUTO <span>공임오토 · Duluth</span></div>
         <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
       </div>
     </div>
@@ -40,17 +42,17 @@
   </header>
     <nav class="quickbar" aria-label="빠른 메뉴">
       <a class="navbtn" href="index.html" id="navPlatform">
-        <span class="ic">🏠</span><span>홈<small>메인 페이지</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span>홈<small>메인 페이지</small></span>
       </a>
       <a class="navbtn on" href="booking.html" id="navBooking">
-        <span class="ic">📅</span><span>예약<small>예약하기</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg></span><span>예약<small>예약하기</small></span>
       </a>
       <a class="navbtn" href="my.html" id="navStatus">
-        <span class="ic">📊</span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"/><path d="M6 17v-4.5L8 8h8l2 4.5V17"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/><path d="M6 12.5h12"/></svg></span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
       </a>
       <div class="twin-nav" id="twinNav">
         <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
-          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.5 4.8v8.8L12 21.2l-8.5-4.8V7.6z"/><path d="m3.5 7.6 8.5 4.8 8.5-4.8M12 12.4v8.8"/></svg></span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
         </button>
         <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
           <button data-dock="mini">미니</button>
@@ -87,11 +89,11 @@
               </div>
 <div class="field">
                 <label for="bkPlate">차량번호</label>
-                <input class="input" id="bkPlate" type="text" placeholder="12가3456" maxlength="12" autocomplete="off" />
+                <input class="input" id="bkPlate" type="text" placeholder="ABC1234" maxlength="12" autocomplete="off" />
               </div>
 <div class="field">
                 <label for="bkPhone">연락처</label>
-                <input class="input" id="bkPhone" type="tel" placeholder="010-0000-0000" maxlength="20" autocomplete="off" />
+                <input class="input" id="bkPhone" type="tel" placeholder="(404) 000-0000" maxlength="20" autocomplete="off" />
               </div>
 <div class="field">
                 <label for="bkEmail">이메일 (선택)</label>
@@ -101,9 +103,9 @@
 <div class="field wide">
                 <label>차종</label>
                 <div class="typecards" id="typeCards">
-                  <button type="button" class="typecard on" data-type="sedan"><span class="ic">🚗</span><span><b>승용</b><span>캠리 · 어코드 · 소나타</span></span></button>
-                  <button type="button" class="typecard" data-type="suv"><span class="ic">🚙</span><span><b>SUV</b><span>RAV4 · CR-V · 투싼</span></span></button>
-                  <button type="button" class="typecard" data-type="large"><span class="ic">🚐</span><span><b>대형</b><span>F-150 · 실버라도 · 타호</span></span></button>
+                  <button type="button" class="typecard on" data-type="sedan"><span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-3.5l2-4.5h10l4 4.5h2V16"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span><span><b>승용</b><span>캠리 · 어코드 · 소나타</span></span></button>
+                  <button type="button" class="typecard" data-type="suv"><span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V9.5L5 6h11l2 4h3v6"/><path d="M3 10h15"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span><span><b>SUV</b><span>RAV4 · CR-V · 투싼</span></span></button>
+                  <button type="button" class="typecard" data-type="large"><span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16V7.5h12l3.5 4H21V16"/><path d="M14.5 7.5v4H21"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></svg></span><span><b>대형</b><span>F-150 · 실버라도 · 타호</span></span></button>
                 </div>
               </div>
 <div class="field wide">
@@ -224,7 +226,7 @@
       </div>
     </div>
 
-    <!-- 하단 고정 메뉴 -->
+    <!-- (빠른 메뉴는 상단 고정으로 이동) -->
   </div><div class="dock-backdrop" id="dockBackdrop"></div>
 <div class="toast" id="toast"></div>
 
@@ -256,7 +258,7 @@
       <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
       <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
       <p class="note" style="margin-top:12px">
-        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        상단 빠른 메뉴의 <b>3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
         3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
       </p>
     </div>
@@ -418,6 +420,13 @@ function submitBooking() {
   renderSlotChips();
   renderBookingItems();
   toast('예약 접수 · <b>' + esc(plate) + '</b>가 ' + esc(result.place) + '에 배치되었습니다', true);
+  /* v3.2 상태 피드백(Loading to success, 0.3초 이내): 버튼이 잠깐 '접수 완료'로 바뀐다 */
+  const sb = $('#bkSubmit');
+  if (sb) {
+    sb.classList.add('is-done'); sb.textContent = '✓ 접수 완료';
+    clearTimeout(sb._t); sb._t = setTimeout(function () { sb.classList.remove('is-done'); sb.textContent = '예약 완료'; }, 1800);
+  }
+  const sc = $('#bkSuccess'); if (sc && sc.scrollIntoView) sc.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
   if (success.scrollIntoView) success.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   $('#sunTwin').addEventListener('click', function () {
@@ -597,7 +606,14 @@ function bootUI() {
     const todayTimes = slotTimesFor(todayKey());
     const lastToday = todayTimes.length ? todayTimes[todayTimes.length - 1] : null;
     const pastLast = !lastToday || (new Date(todayKey() + 'T' + lastToday + ':00').getTime() <= Date.now());
-    if (pastLast) { dsel.selectedIndex = 1; fillTimes(); }
+    if (pastLast) {
+      /* 토요일 마감 후처럼 '내일'이 일요일(휴무)일 수 있으므로 예약 가능한 가장 가까운 날로 이동 */
+      for (let k = 1; k < dsel.options.length; k++) {
+        const v = dsel.options[k].value;
+        if (slotTimesFor(v).some(function (t) { return slotAvail(v, t).ok && !slotPast(v, t); })) { dsel.selectedIndex = k; break; }
+      }
+      fillTimes();
+    }
   }
   applyBookingQuery();
   renderAll();

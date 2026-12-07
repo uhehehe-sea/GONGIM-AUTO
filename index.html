@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
 <title>GONGIM AUTO · 공임오토 — 예약은 클릭 한 번으로</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/site.css" />
 <script type="importmap">
 {
@@ -21,7 +23,7 @@
     <div class="brand">
       <div class="brand-mark">GA</div>
       <div>
-        <div class="brand-title">GONGIM AUTO <span>디지털 트윈 v3</span></div>
+        <div class="brand-title">GONGIM AUTO <span>공임오토 · Duluth</span></div>
         <div class="brand-sub">둘루스 본점 · 4 BAY + 2 WAIT · 공임만 받는 정비소</div>
       </div>
     </div>
@@ -40,17 +42,17 @@
   </header>
     <nav class="quickbar" aria-label="빠른 메뉴">
       <a class="navbtn on" href="index.html" id="navPlatform">
-        <span class="ic">🏠</span><span>홈<small>메인 페이지</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span>홈<small>메인 페이지</small></span>
       </a>
       <a class="navbtn" href="booking.html" id="navBooking">
-        <span class="ic">📅</span><span>예약<small>예약하기</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg></span><span>예약<small>예약하기</small></span>
       </a>
       <a class="navbtn" href="my.html" id="navStatus">
-        <span class="ic">📊</span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14"/><path d="M6 17v-4.5L8 8h8l2 4.5V17"/><circle cx="8" cy="17.5" r="1.8"/><circle cx="16" cy="17.5" r="1.8"/><path d="M6 12.5h12"/></svg></span><span id="navStatusLabel">내 차 상태<small id="navStatusSub">조회</small></span>
       </a>
       <div class="twin-nav" id="twinNav">
         <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
-          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.5 4.8v8.8L12 21.2l-8.5-4.8V7.6z"/><path d="m3.5 7.6 8.5 4.8 8.5-4.8M12 12.4v8.8"/></svg></span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
         </button>
         <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
           <button data-dock="mini">미니</button>
@@ -64,23 +66,35 @@
       </div>
     </nav>
 <main>
-<div class="hero">
-        <div class="hero-inner">
-          <div>
-            <div class="hero-kicker">표준공임 · 예약 · 실시간 트윈</div>
-            <h1>견적은 투명하게,<br />수리 과정은 눈으로 확인하세요.</h1>
-            <p>차종별 표준공임으로 미리 견적을 내고, 예약한 차가 어느 베이에서 어느 단계인지 실시간으로 확인합니다. 아래 3D 공업사 뷰포트를 열어 두면 내 차 위치가 그대로 보입니다.</p>
-            <div class="hero-contact">3580 Buford Hwy NE Ste A, Duluth, GA 30096 · <a href="tel:+14049553915">(404) 955-3915</a> · <a href="https://www.google.com/maps/search/?api=1&query=Gongim+Auto+Duluth+GA" target="_blank" rel="noopener">★ 4.9 · Google 리뷰 78개</a></div>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat"><b id="hsBays">4</b><span>정비 베이</span></div>
-            <div class="hero-stat"><b id="hsLive">0</b><span>입고 차량</span></div>
-            <div class="hero-stat"><b>6</b><span>진행 단계</span></div>
-            <div class="hero-stat"><b id="hsOpen">08:30</b><span>오늘 영업</span></div>
-          </div>
-<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary btn-lg" href="booking.html">예약하기</a><a class="btn btn-lg" href="prices.html">표준공임표 보기</a></div>
-</div>
-      </div>
+<section class="hero2" aria-label="공임오토 소개">
+  <div class="hero2-copy">
+    <div class="hero2-kicker"><span class="pill-live">공임만 받는 정비소</span> Duluth, GA · Buford Hwy</div>
+    <h1>부품은 직접, 공임은 정찰제.<br />수리 과정은 실시간으로.</h1>
+    <p class="hero2-lead">오일·부품을 가져오시면 표준공임만 받습니다. 예약한 차가 몇 번 베이에서 어느 단계인지 이 홈페이지에서 바로 확인하세요.</p>
+    <div class="hero2-price">
+      <div><span class="hp-label">엔진오일 교환 공임</span><b class="num">$9.99</b><span class="hp-note">오일·필터 지참 기준 · 대형 SUV·밴 +$10부터</span></div>
+      <a class="hp-link" href="prices.html">전체 표준공임표 →</a>
+    </div>
+    <div class="hero2-cta"><a class="btn btn-primary btn-lg" href="booking.html">예약하기</a><a class="btn btn-lg" href="prices.html">표준공임표 보기</a></div>
+    <div class="hero2-meta">
+      <a href="tel:+14049553915">(404) 955-3915</a>
+      <span>월–금 08:30–19:00 · 토 08:30–15:00 · 일 휴무</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=GONGIM+AUTO&amp;query_place_id=1124905046978434" target="_blank" rel="noopener">★ 4.9 · Google 리뷰 78개</a>
+    </div>
+  </div>
+  <div class="floor" aria-label="오늘 현장">
+    <div class="floor-head">
+      <div><b>오늘 현장</b><span id="floorToday" class="floor-sub"></span></div>
+      <span class="floor-demo" id="floorDemo" title="실시간 데이터 연결 전에는 시연용 차량이 표시됩니다">시연 데이터</span>
+    </div>
+    <div class="floor-grid" id="floorGrid"></div>
+    <div class="floor-legend">
+      <span><i style="background:var(--amber)"></i>대기</span><span><i style="background:var(--blue)"></i>작업중</span><span><i style="background:var(--red)"></i>지연</span><span><i style="background:var(--green)"></i>출고가능</span>
+    </div>
+    <button class="floor-open" id="floorOpen" type="button">3D로 현장 보기 <span aria-hidden="true">→</span></button>
+    <p class="floor-note">다른 고객의 차량번호는 표시하지 않습니다. 내 차는 <a href="my.html">내 예약</a>에서 차량번호로 조회하세요.</p>
+  </div>
+</section>
 <section class="panel landing-sec" id="quickBook">
   <h2>빠른 예약</h2>
   <p class="sec-sub">날짜와 시간을 고르면 예약 페이지로 바로 이동합니다.</p>
@@ -105,7 +119,7 @@
   <h2>실시간 공업사</h2>
   <p class="sec-sub">예약한 차량이 어느 베이에 있는지, 6단계 중 어디까지 진행됐는지 3D로 확인하세요.</p>
   <button class="btn btn-primary" id="twinOpenBtn">3D 뷰포트 열기</button>
-  <span class="note">하단 메뉴의 3D 공업사 뷰포트에서도 열 수 있습니다.</span>
+  <span class="note">상단 빠른 메뉴의 3D 공업사 뷰포트에서도 열 수 있습니다.</span>
 </section>
 <section class="landing-sec">
   <h2>고객 정비후기</h2>
@@ -207,7 +221,7 @@
       </div>
     </div>
 
-    <!-- 하단 고정 메뉴 -->
+    <!-- (빠른 메뉴는 상단 고정으로 이동) -->
   </div><div class="dock-backdrop" id="dockBackdrop"></div>
 <div class="toast" id="toast"></div>
 
@@ -239,7 +253,7 @@
       <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
       <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
       <p class="note" style="margin-top:12px">
-        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        상단 빠른 메뉴의 <b>3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
         3D의 베이를 클릭하면 오른쪽 서랍에서 내 차 상태만 확인할 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 내 차 상태에 바로 나타납니다.
       </p>
     </div>
@@ -252,7 +266,26 @@
 <script src="assets/twin.js"></script>
 <script>
 /* landing page */
+function renderFloor() {
+  const g = $('#floorGrid'); if (!g) return;
+  g.innerHTML = SLOTS.map(function (S, i) {
+    const v = state.slots[i] && state.slots[i].vehicle;
+    if (!v) return '<div class="ft empty"><span class="ft-id">' + S.id + '</span><span class="ft-st">비어 있음</span></div>';
+    const st = statusOf(v);
+    return '<div class="ft" style="--st:' + STATUS[st].color + '"><span class="ft-id">' + S.id + '</span>' +
+      '<span class="ft-st"><i></i>' + STATUS[st].label + '</span><span class="ft-stage">' + STAGES[v.stage] + ' · ' + TYPE_LABEL[v.type] + '</span></div>';
+  }).join('');
+  const t = $('#floorToday');
+  if (t) {
+    const ts = slotTimesFor(todayKey());
+    const live = state.slots.filter(function (s) { return s.vehicle && s.vehicle.stage >= 1; }).length;
+    t.textContent = ts.length ? ' · 입고 ' + live + '대 · 대기열 ' + state.queue.length + '대' : ' · 오늘은 휴무';
+  }
+  const d = $('#floorDemo'); if (d) d.style.display = (typeof Bus !== 'undefined' && Bus.mode === 'supabase') ? 'none' : '';
+}
+
 function renderHero() {
+  renderFloor();
   const live = state.slots.filter(function (s) { return s.vehicle && s.vehicle.stage >= 1; }).length;
   const el = $('#hsLive'); if (el) el.textContent = live;
   const q = $('#queueCount'); if (q) q.textContent = state.queue.length;
@@ -309,10 +342,10 @@ function renderDrawer() {
 function renderPreviews() {
   const rl = $('#revPreviewList');
   if (rl) {
-    const rs = (state.reviews || []).slice(0, 3);
+    const rs = realReviews().slice(0, 3);
     rl.innerHTML = rs.length ? rs.map(function (r) {
       return '<div class="kv"><span>' + '★'.repeat(Math.max(1, Math.min(5, Number(r.stars) || 5))) + ' ' + esc(r.text || '') + '</span><b>' + esc(r.who || '') + '</b></div>';
-    }).join('') : '<div class="empty">아직 등록된 후기가 없습니다.</div>';
+    }).join('') : '<div class="rev-empty"><b>Google 평점 4.9 · 리뷰 78개</b><span>실제 방문 고객 리뷰는 Google 지도에서 확인할 수 있습니다.</span><a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=GONGIM+AUTO&amp;query_place_id=1124905046978434" target="_blank" rel="noopener">Google 리뷰 보기</a></div>';
   }
   const ql = $('#qaPreviewList');
   if (ql) {
@@ -358,6 +391,12 @@ function fillQuickDates() {
     out.push('<option value="' + value + '">' + label + '</option>');
   }
   sel.innerHTML = out.join('');
+  /* 오늘이 휴무이거나 남은 슬롯이 없으면 가장 가까운 예약 가능일을 기본 선택 */
+  for (let k = 0; k < sel.options.length; k++) {
+    const v = sel.options[k].value;
+    const ok = slotTimesFor(v).some(function (t) { return slotAvail(v, t).ok && !slotPast(v, t); });
+    if (ok) { sel.selectedIndex = k; break; }
+  }
   renderQuickTimes();
 }
 function renderQuickTimes() {
@@ -378,6 +417,7 @@ function renderQuickTimes() {
 
 function bindEvents() {
   $('#twinOpenBtn').addEventListener('click', function () { ensureTwin(); openDock('half'); });
+  $('#floorOpen').addEventListener('click', function () { ensureTwin(); openDock('half'); });
   $('#twinNavMain').addEventListener('click', function () {
     ensureTwin();
     const m = $('#dock').getAttribute('data-mode');
@@ -438,6 +478,8 @@ function bootUI() {
   bindEvents();
   fillQuickDates();
   renderAll();
+  /* 다른 페이지 빠른 메뉴의 3D 링크(index.html#twin)로 들어오면 뷰포트를 바로 연다 */
+  if (location.hash === '#twin') { ensureTwin(); openDock('half'); }
 }
 bootUI();
 

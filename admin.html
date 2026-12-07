@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d4ed8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EG%3C/text%3E%3C/svg%3E" />
 <title>관리자 — GONGIM AUTO</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="assets/site.css" />
 <script type="importmap">
 {
@@ -37,10 +39,10 @@
     </div>
   </header>
     <nav class="quickbar" aria-label="빠른 메뉴">
-      <a class="navbtn" href="index.html" id="navAdmin"><span class="ic">🏠</span><span>고객 홈페이지<small>메인 사이트로 이동</small></span></a>
+      <a class="navbtn" href="index.html" id="navAdmin"><span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><span>고객 홈페이지<small>메인 사이트로 이동</small></span></a>
       <div class="twin-nav" id="twinNav">
         <button class="tm" id="twinNavMain" title="3D 공업사 뷰포트 열기">
-          <span class="ic">🧊</span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
+          <span class="ic"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.5 4.8v8.8L12 21.2l-8.5-4.8V7.6z"/><path d="m3.5 7.6 8.5 4.8 8.5-4.8M12 12.4v8.8"/></svg></span><span>3D 공업사 뷰포트<small id="twinNavSub">열기 · 반화면</small></span>
         </button>
         <div class="tmode-seg" role="group" aria-label="뷰포트 크기">
           <button data-dock="mini">미니</button>
@@ -50,7 +52,7 @@
       </div>
       <div class="bar-right">
         <span class="bar-chip bc hide-sm" id="barConn"><i></i><span id="barConnText">BroadcastChannel</span></span>
-        <button class="bar-icon admin-only" id="barSettings" title="GLB · Supabase 설정">⚙</button>
+        <button class="bar-icon admin-only" id="barSettings" title="GLB · Supabase 설정"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         <button class="bar-icon" id="barHelp" title="사용법">?</button>
       </div>
     </nav>
@@ -61,8 +63,8 @@
           <div class="sub" id="statusSub">예약 → 입고 → 점검 → 작업중 → 검수 → 출고 · 드래그로 베이 이동</div>
         </div>
         <div class="right">
-          <span class="chip" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412">🔒 관리자 모드</span>
-          <button class="btn btn-sm" id="adminTwinBtn">🧊 트윈 열기</button>
+          <span class="chip" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 관리자 모드</span>
+          <button class="btn btn-sm" id="adminTwinBtn"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 8.5 4.8v8.8L12 21.2l-8.5-4.8V7.6z"/><path d="m3.5 7.6 8.5 4.8 8.5-4.8M12 12.4v8.8"/></svg> 트윈 열기</button>
         </div>
       </div>
 
@@ -135,7 +137,7 @@
           <div class="panel-head" style="margin-bottom:10px">
             <h2 style="font-size:14px">베이 현황</h2>
             <span class="sub">카드를 드래그해 베이를 옮길 수 있습니다</span>
-            <div class="right"><button class="mini" id="partsFilterBtn">📦 부품 미도착 건만 보기</button><span class="note" id="floorHint">입고 대기 0건</span></div>
+            <div class="right"><button class="mini" id="partsFilterBtn">부품 미도착 건만 보기</button><span class="note" id="floorHint">입고 대기 0건</span></div>
           </div>
           <div class="bay-grid" id="bayGrid"></div>
         </div>
@@ -178,7 +180,7 @@
             <button class="dk-btn" data-dock="half" title="반화면">반화면</button>
             <button class="dk-btn" data-dock="full" title="전체화면">전체</button>
           </div>
-          <a class="dk-icon admin-only" id="dockSettings" href="#" title="GLB · Supabase 설정" style="text-decoration:none">⚙</a>
+          <a class="dk-icon admin-only" id="dockSettings" href="#" title="GLB · Supabase 설정" style="text-decoration:none"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
           <button class="dk-icon" id="dockClose" title="뷰포트 접기">✕</button>
         </div>
       </div>
@@ -213,7 +215,7 @@
       </div>
     </div>
 
-    <!-- 하단 고정 메뉴 -->
+    <!-- (빠른 메뉴는 상단 고정으로 이동) -->
   </div><div class="dock-backdrop" id="dockBackdrop"></div>
 <div class="toast" id="toast"></div>
 
@@ -231,7 +233,7 @@
 <div class="modal hidden" id="settingsModal">
   <div class="modal-card" style="width:min(820px,100%)">
     <div class="modal-head">
-      <h2>⚙ GLB · Supabase 설정</h2>
+      <h2>GLB · Supabase 설정</h2>
       <span class="chip ghost" style="margin-left:6px">② 트윈 층 직결</span>
       <button class="icon-btn x" id="settingsX">✕</button>
     </div>
@@ -340,7 +342,7 @@
       <div class="kv"><span>② 트윈</span><b>하단 3D 뷰포트에서 내 차 베이와 6단계 진행 확인</b></div>
       <div class="kv"><span>③ 상태</span><b>예약 확인 · 변경 · 취소는 내 예약에서</b></div>
       <p class="note" style="margin-top:12px">
-        하단 <b>🧊 3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
+        상단 빠른 메뉴의 <b>3D 공업사 뷰포트</b>를 누르면 뷰포트가 올라옵니다. <b>미니 / 반화면 / 전체화면</b>으로 크기를 바꾸고,
         3D의 베이를 클릭하면 오른쪽 서랍에서 상태를 즉시 바꿀 수 있습니다. 예약을 넣으면 3D 야외 대기 슬롯과 상태 층에 바로 나타납니다.
       </p>
     </div>
@@ -977,7 +979,7 @@ function partsCells(v) {
 
 function openPartsReceive(v) {
   if (!adminGate()) return;
-  openModal('📦 부품 도착 확인 — ' + v.plate,
+  openModal('부품 도착 확인 — ' + v.plate,
     '<div class="note" style="margin-bottom:10px">' + esc(v.partName || '부품') + (v.trackingNo ? ' · ' + esc(v.carrier || '') + ' ' + esc(v.trackingNo) : '') + '</div>' +
     '<div class="field"><label for="prLoc">보관 위치</label><input class="input" id="prLoc" type="text" placeholder="선반 A-2" maxlength="30" /></div>' +
     '<div class="note">확인하면 수령 시각이 기록되고, 고객 화면에 <b>공업사 수령 완료</b>로 표시됩니다. 알림은 <b>(모의)</b>로 기록됩니다.</div>',
@@ -997,7 +999,7 @@ function openPartsReceive(v) {
 
 function openPartsIssue(v) {
   if (!adminGate()) return;
-  openModal('⚠️ 부품 문제 표시 — ' + v.plate,
+  openModal('부품 문제 표시 — ' + v.plate,
     '<div class="note" style="margin-bottom:10px">' + esc(v.partName || '부품') + '</div>' +
     '<div class="field"><label for="piNote">문제 내용(오배송/누락 등)</label><input class="input" id="piNote" type="text" placeholder="오배송: 다른 부품 도착" maxlength="60" /></div>',
     '문제 표시',
@@ -1219,7 +1221,7 @@ function bayCard(i) {
       '<button class="mini' + (v.delayed ? ' warn' : '') + '" data-act="delay" data-slot="' + i + '">' + (v.delayed ? '지연해제' : '지연') + '</button>' +
       '<button class="mini" data-act="focus" data-slot="' + i + '">트윈</button>' +
       '<button class="mini ghost" data-act="release" data-slot="' + i + '">출고</button>' +
-      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="mini" data-act="partsrecv" data-slot="' + i + '">📦 도착 확인</button>' : '') +
+      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="mini" data-act="partsrecv" data-slot="' + i + '">도착 확인</button>' : '') +
     '</div></article>';
 }
 
@@ -1248,7 +1250,7 @@ function renderQueue() {
     return '<div class="queuerow"><b>' + esc(v.plate) + '</b><span>' + TYPE_LABEL[v.type] + '</span>' +
       '<span style="color:var(--dim)">' + (v.wantAt ? hhmm(v.wantAt) : '예약') + '</span>' +
       partsBadgeHTML(v) +
-      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="mini" data-act="partsrecvq" data-qi="' + k + '">📦 도착 확인</button>' : '') +
+      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="mini" data-act="partsrecvq" data-qi="' + k + '">도착 확인</button>' : '') +
       '<button class="mini primary" data-act="promote" data-qi="' + k + '"' + (firstFreeWait() < 0 ? ' disabled' : '') + '>대기 슬롯으로</button></div>';
   }).join('') || (partsOnly ? '<div class="note" style="padding:6px 2px">부품 미도착 건이 없습니다.</div>' : '');
 }
@@ -1300,8 +1302,8 @@ function renderDrawer() {
       '<button class="dk-btn bd-delay">' + (v.delayed ? '지연 해제' : '지연 표시') + '</button>' +
       '<button class="dk-btn bd-release">출고 처리</button>' +
       '<button class="dk-btn full bd-focus">카메라 고정</button>' +
-      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="dk-btn full bd-partsrecv">📦 부품 도착 확인</button>' : '') +
-      (v.partsMode === 'direct' && v.partsStatus !== 'issue' ? '<button class="dk-btn full bd-partsissue">⚠️ 문제 표시(오배송/누락)</button>' : '') +
+      (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="dk-btn full bd-partsrecv">부품 도착 확인</button>' : '') +
+      (v.partsMode === 'direct' && v.partsStatus !== 'issue' ? '<button class="dk-btn full bd-partsissue">문제 표시(오배송/누락)</button>' : '') +
     '</div>' +
     '<div class="bd-note">단계를 누르면 즉시 ③ 상태 층과 같은 브라우저의 다른 탭에 반영됩니다. 예약 차량을 입고로 올리면 빈 베이로 자동 배정됩니다.</div>';
   const close = box.querySelector('.bd-close'); if (close) close.addEventListener('click', closeDrawer);
@@ -1635,7 +1637,7 @@ function bindEvents() {
   const pfb = $('#partsFilterBtn');
   if (pfb) pfb.addEventListener('click', function () {
     partsOnly = !partsOnly;
-    pfb.textContent = partsOnly ? '전체 보기' : '📦 부품 미도착 건만 보기';
+    pfb.textContent = partsOnly ? '전체 보기' : '부품 미도착 건만 보기';
     renderBays(); renderQueue();
   });
 

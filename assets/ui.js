@@ -277,3 +277,18 @@ function openAdminPopup() {
   const al = document.getElementById('adminLink');
   if (al) al.addEventListener('click', function (e) { e.preventDefault(); openAdminPopup(); });
 })();
+
+/* v3.1 — 상단 고정 헤더 높이를 CSS 변수(--top-h)로 넘겨 빠른 메뉴가 헤더 바로 아래에 붙게 한다 */
+(function () {
+  function setTopH() {
+    const t = document.querySelector('.topbar');
+    if (t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px');
+  }
+  setTopH();
+  window.addEventListener('resize', setTopH);
+  window.addEventListener('load', setTopH);
+  if (window.ResizeObserver) {
+    const t = document.querySelector('.topbar');
+    if (t) new ResizeObserver(setTopH).observe(t);
+  }
+})();

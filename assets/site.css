@@ -674,3 +674,174 @@ table.labor.type-sedan td:nth-child(3),table.labor.type-sedan th:nth-child(3){ba
 table.labor.type-suv td:nth-child(4),table.labor.type-suv th:nth-child(4){background:var(--brand-soft)}
 table.labor.type-large td:nth-child(5),table.labor.type-large th:nth-child(5){background:var(--brand-soft)}
 @media (max-width:720px){.quickbook{grid-template-columns:1fr}.foot-cols{grid-template-columns:1fr}.mainnav a{padding:7px 9px;font-size:13px}.onestop-grid{grid-template-columns:1fr}}
+
+/* ================= v3.1 디자인·UI 보완 (2026-12-06) =================
+   1) 스크롤 복구: body overflow:hidden + 100dvh 앱 프레임 때문에 실제 브라우저에서
+      페이지가 스크롤되지 않던 문제 → 문서 스크롤 + sticky 헤더/빠른 메뉴/도크로 전환
+   2) 본문 폭·여백: main/footer를 1240px 컨테이너로 가운데 정렬
+   3) 고객 화면의 개발용 표기(BroadcastChannel, ② 트윈 층) 숨김, 링크 버튼 밑줄 제거
+   4) 모바일 헤더 메뉴 1줄 가로 스크롤, 키보드 포커스 표시
+   ==================================================================== */
+body{overflow-x:hidden;overflow-y:auto}
+.app{height:auto;min-height:100dvh}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.94)}
+.quickbar{position:sticky;top:var(--top-h,64px);z-index:29}
+html{scroll-padding-top:calc(var(--top-h,64px) + var(--bar-h) + 12px)}
+.dockzone{position:sticky;bottom:0;z-index:60}
+.app>main{display:block;flex:1 0 auto;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 8px}
+.app>main>.screen{max-width:none;padding:0}
+.app>.site-footer{width:calc(100% - 40px);max-width:1200px;margin:28px auto 0}
+
+/* 링크형 버튼·메뉴 밑줄 제거 */
+a.btn,a.navbtn,.quickbar a,.twin-nav a.tm{text-decoration:none}
+.twin-nav a.tm{padding:3px 4px}
+
+/* 고객 화면에서는 내부 동기화 방식 표기를 숨긴다 (관리자창은 유지) */
+body.role-customer #connChip,body.role-customer #barConn{display:none}
+.dock-title .t2{display:none}
+
+/* 헤더: 활성 메뉴와 예약 CTA 구분 */
+.mainnav a.nav-cta.on{box-shadow:0 0 0 3px var(--brand-soft)}
+.brand-mark{text-decoration:none}
+
+/* 히어로 장식 줄무늬를 한 단계 낮춰 텍스트 가독성 우선 */
+.hero::before{opacity:.5}
+.hero h1{letter-spacing:-.4px;line-height:1.25}
+
+/* 섹션 리듬: 랜딩 섹션 카드 통일 */
+.landing-sec h2{letter-spacing:-.2px}
+.onestop-grid .panel h3{font-size:15px;margin-bottom:4px}
+.onestop-grid .panel{border-top:3px solid var(--brand)}
+.onestop-grid .panel:nth-child(2){border-top-color:var(--green)}
+.onestop-grid .panel:nth-child(3){border-top-color:var(--amber)}
+
+/* 키보드 접근성 */
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:8px}
+.quickbar :focus-visible{outline-color:#7fb0ff}
+
+@media (max-width:760px){
+  .topbar{flex-wrap:nowrap}
+  .mainnav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .mainnav::-webkit-scrollbar{display:none}
+  .app>main{padding:14px 12px 8px}
+  .app>.site-footer{width:calc(100% - 24px)}
+  .quickbar .navbtn{flex:1 1 0;justify-content:center;flex-direction:column;gap:2px;font-size:10.5px;padding:6px 4px}
+  .quickbar .navbtn .ic{font-size:17px}
+  .quickbar .twin-nav{flex:1.3 1 0}
+  .twin-nav .tm{flex-direction:column;gap:2px;text-align:center}
+  .twin-nav .tm span:last-child{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 도움말 버튼은 헤더 한 곳만 (빠른 메뉴 쪽 중복 숨김) */
+body.role-customer #barHelp{display:none}
+
+/* ================= v3.2 디자인 지식 적용 (2026-12-06) =================
+   근거: docs/DESIGN_PLAN_v3.2.md
+   - 고객 화면 라이트 커머스 톤(기획서 2-3) / 관리자창은 어두운 관제 톤 유지
+   - 장식 히어로 → '오늘 현장' 실데이터 보드(Unslop: 이 제품만의 결정 1개)
+   - Pretendard + 타이포 스케일, 이모지 → SVG 선 아이콘, 상태 4색 고정
+   ====================================================================== */
+:root{
+  --bg:#f3f6fa;--bg2:#f7fafd;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-2xl:28px;--fs-3xl:36px;
+}
+body{font-family:var(--font);font-size:var(--fs-md);letter-spacing:-.1px;color:var(--ink)}
+.num,.hero2-price b,.price,td.num{font-variant-numeric:tabular-nums}
+.ico{display:block;flex:0 0 auto}
+.page-head h1{font-size:var(--fs-2xl);letter-spacing:-.6px}
+.landing-sec h2{font-size:var(--fs-xl);letter-spacing:-.4px}
+
+/* ---- 고객 빠른 메뉴: 라이트 톤 ---- */
+body.role-customer .quickbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);color:var(--ink2);backdrop-filter:blur(12px);
+  box-shadow:0 6px 18px -14px rgba(16,35,64,.35)}
+body.role-customer .quickbar::before{display:none}
+body.role-customer .navbtn{color:var(--sub)}
+body.role-customer .navbtn small{color:var(--dim)}
+body.role-customer .navbtn:hover{background:var(--bg2);color:var(--ink)}
+body.role-customer .navbtn.on{background:var(--brand-soft);color:var(--brand);border-color:#cddafc}
+body.role-customer .navbtn.on small{color:#4b6fd6}
+body.role-customer .twin-nav{background:#0f1f3a;border-color:#0f1f3a}
+body.role-customer .twin-nav.open{background:#13306a;border-color:var(--brand)}
+body.role-customer .twin-nav .tm{color:#fff}
+.quickbar .navbtn .ic,.twin-nav .tm .ic{display:grid;place-items:center}
+
+/* ---- 히어로 v3.2 ---- */
+.hero2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:stretch;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
+.hero2-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--sub);font-weight:600}
+.pill-live{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:var(--fs-xs)}
+.hero2 h1{margin:14px 0 10px;font-size:var(--fs-3xl);line-height:1.22;letter-spacing:-1.1px;font-weight:800;color:var(--ink)}
+.hero2-lead{font-size:var(--fs-lg);line-height:1.6;color:var(--ink2);max-width:540px}
+.hero2-price{margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.hero2-price>div{display:flex;flex-direction:column;gap:2px}
+.hp-label{font-size:var(--fs-sm);color:var(--sub);font-weight:700}
+.hero2-price b{font-size:34px;line-height:1.05;letter-spacing:-1px;color:var(--brand)}
+.hp-note{font-size:var(--fs-xs);color:var(--dim)}
+.hp-link{font-size:var(--fs-sm);font-weight:800;color:var(--brand);text-decoration:none;white-space:nowrap}
+.hp-link:hover{text-decoration:underline}
+.hero2-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero2-meta{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:16px;font-size:var(--fs-sm);color:var(--sub)}
+.hero2-meta a{color:var(--ink2);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line2)}
+.hero2-meta a:hover{color:var(--brand);border-color:var(--brand)}
+
+/* ---- 오늘 현장 보드 ---- */
+.floor{display:flex;flex-direction:column;gap:12px;border-radius:16px;background:#0f1a2e;color:#e6eefb;padding:18px;border:1px solid #1c2c44}
+.floor-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.floor-head b{font-size:var(--fs-lg)}
+.floor-sub{font-size:var(--fs-sm);color:#9fb3cb}
+.floor-demo{font-size:11px;font-weight:800;color:#fcd34d;border:1px solid rgba(252,211,77,.45);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.floor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ft{--st:#475569;position:relative;display:flex;flex-direction:column;gap:3px;padding:11px 12px 11px 15px;border-radius:11px;background:#15243d;border:1px solid #213654;overflow:hidden}
+.ft::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--st)}
+.ft.empty{background:transparent;border-style:dashed}
+.ft.empty::before{display:none}
+.ft-id{font-size:11px;font-weight:800;letter-spacing:.6px;color:#8ea3bd}
+.ft-st{display:flex;align-items:center;gap:6px;font-weight:800;font-size:var(--fs-md);color:#fff}
+.ft-st i{width:8px;height:8px;border-radius:50%;background:var(--st)}
+.ft.empty .ft-st{color:#6d829d;font-weight:600}
+.ft-stage{font-size:var(--fs-xs);color:#9fb3cb}
+.floor-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#9fb3cb}
+.floor-legend span{display:inline-flex;align-items:center;gap:5px}
+.floor-legend i{width:8px;height:8px;border-radius:50%}
+.floor-open{align-self:flex-start;padding:9px 14px;border-radius:10px;background:var(--brand2);color:#fff;font-weight:800;font-size:var(--fs-sm);transition:background .15s}
+.floor-open:hover{background:#4b80ff}
+.floor-note{font-size:var(--fs-xs);color:#8ea3bd;line-height:1.5}
+.floor-note a{color:#cfe0ff}
+
+/* ---- 후기 비어있음: 실제 Google 리뷰로 안내 ---- */
+.rev-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px dashed var(--line2);border-radius:12px;background:var(--bg2)}
+.rev-empty b{font-size:var(--fs-lg)}
+.rev-empty span{color:var(--sub);font-size:var(--fs-sm)}
+.rev-empty .btn{margin-top:4px}
+
+/* ---- 예약 버튼 상태 피드백 (≤0.3s) ---- */
+#bkSubmit{transition:background .25s ease,transform .12s ease}
+#bkSubmit.is-done{background:var(--green);border-color:transparent;box-shadow:none}
+
+/* ---- 카드·버튼 톤 정리 ---- */
+.panel{border-color:var(--line)}
+.btn-primary{background:var(--brand);box-shadow:0 8px 18px -12px rgba(29,78,216,.8)}
+.btn-primary:hover{background:#1a46c4}
+.typecard .ic{color:var(--brand)}
+
+@media (max-width:960px){
+  .hero2{grid-template-columns:1fr;padding:22px}
+}
+@media (max-width:760px){
+  .hero2{padding:18px;gap:18px;border-radius:18px}
+  .hero2 h1{font-size:26px;letter-spacing:-.8px}
+  .hero2-lead{font-size:var(--fs-md)}
+  .hero2-price b{font-size:28px}
+  .floor{padding:14px}
+  .page-head h1{font-size:22px}
+}
+.ft.empty{text-align:left;padding:11px 12px 11px 15px;color:inherit;font-size:inherit}
+/* v3.2 QA: 본문 보조 텍스트 대비 WCAG AA(4.5:1) 맞춤 */
+:root{--dim:#5b6b80;--sub:#4b5d75}
+body.role-customer .navbtn.on small{color:#2f55c8}
+.ft.empty .ft-st{color:#9fb3cb}
+.floor-open{background:var(--brand)}
+.floor-open:hover{background:#2a5be6}

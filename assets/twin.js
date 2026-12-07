@@ -554,8 +554,8 @@ function createTwin(THREE, OrbitControls) {
   };
 
   const SAMPLE_COLORS = {
-    '12가3456': 0xeef1f5, '34나7890': 0x9aa6b3, '56다1234': 0x2f4a6b,
-    '34수7890': 0xc0121b, '78라5678': 0x53606f
+    'CTR4821': 0xeef1f5, 'PKD2290': 0x9aa6b3, 'RVA7315': 0x2f4a6b,
+    'TFG5108': 0xc0121b, 'BLX6642': 0x53606f,
   };
   function carColor(plate) {
     if (SAMPLE_COLORS[plate] != null) return SAMPLE_COLORS[plate];
