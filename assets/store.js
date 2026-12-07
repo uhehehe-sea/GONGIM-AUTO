@@ -29,10 +29,11 @@ function realReviews() { return (state.reviews || []).filter(function (r) { retu
 
 /* 실제 매장 구조: 좌측 2주식 3기 + 우측 전면 드라이브온 + 야외 대기 2슬롯 */
 const SLOTS = [
-  { id: 'BAY 1', kind: 'bay', lift: '2post', note: '2주식 리프트 · 계단 옆', pos: [-6.9, -2.0], face: 1 },
-  { id: 'BAY 2', kind: 'bay', lift: '2post', note: '2주식 리프트 · 타이어', pos: [-0.2, -2.0], face: 1 },
-  { id: 'BAY 3', kind: 'bay', lift: '2post', note: '2주식 리프트 · 오일탱크', pos: [6.5, -2.0], face: 1 },
-  { id: 'BAY 4', kind: 'bay', lift: 'platform', note: '드라이브온 플랫폼', pos: [2.85, 3.4], face: -1 },
+  /* 배치: 2026-12-07 사장님 스케치 — 뒷벽 쪽 왼쪽부터 2주식 · 2주식 · 얼라인 · 2주식, 앞면 왼쪽 1층 사무실 */
+  { id: 'BAY 1', kind: 'bay', lift: '2post', note: '2주식 리프트 · 사무실 옆', pos: [-7.2, -4.6], face: 1 },
+  { id: 'BAY 2', kind: 'bay', lift: '2post', note: '2주식 리프트 · 1번 셔터', pos: [-1.8, -4.6], face: 1 },
+  { id: 'BAY 3', kind: 'bay', lift: 'platform', note: '얼라인 · 드라이브온 플랫폼', pos: [3.6, -3.2], face: -1 },
+  { id: 'BAY 4', kind: 'bay', lift: '2post', note: '2주식 리프트 · 오일탱크', pos: [9.2, -4.6], face: 1 },
   { id: 'WAIT 1', kind: 'wait', lift: 'none', note: '야외 대기 · 입구 앞', pos: [-6.2, 13.4], face: 1 },
   { id: 'WAIT 2', kind: 'wait', lift: 'none', note: '야외 대기 · 입구 앞', pos: [-0.4, 13.4], face: 1 }
 ];
@@ -40,10 +41,20 @@ const SLOTS = [
 /* ---------------- ① 예약 슬롯 · ④ 부품 직배송 (v2.4 추가) ---------------- */
 /* ---------------- ① 예약 슬롯 (v3: 실제 영업시간 반영) ----------------
    영업시간(구글 지도 기준): 평일 08:30–19:00, 토 08:30–15:00, 일 휴무.
-   시간 단위 슬롯, 개점 08:30부터. 점심 12:30 제외 (기존 12:00 제외 규칙과 동일). 시간당 정원 2대.
+   30분 단위 슬롯, 개점 08:30부터. 점심 12:30–13:30 제외. 슬롯당 정원 1대(= 시간당 2대), 관리자창에서 슬롯별 조정.
+   마지막 슬롯은 기존과 같음 (평일 18:30, 토 14:30).
    토요일 그리드는 평일 그리드의 부분집합이라 정원 기본값은 평일 그리드로 초기화해도 전 시간을 커버한다. */
-const SLOT_TIMES_WEEKDAY = ['08:30', '09:30', '10:30', '11:30', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30'];
-const SLOT_TIMES_SAT = ['08:30', '09:30', '10:30', '11:30', '13:30', '14:30'];
+const SLOT_STEP_MIN = 30;
+function slotGrid(first, last) {
+  const out = [], toMin = function (t) { return +t.slice(0, 2) * 60 + +t.slice(3); };
+  for (let m = toMin(first); m <= toMin(last); m += SLOT_STEP_MIN) {
+    if (m >= 12 * 60 + 30 && m < 13 * 60 + 30) continue; /* 점심 */
+    out.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')); /* pad2는 아래에서 const로 정의돼 여기선 못 씀 */
+  }
+  return out;
+}
+const SLOT_TIMES_WEEKDAY = slotGrid('08:30', '18:30');
+const SLOT_TIMES_SAT = slotGrid('08:30', '14:30');
 const SLOT_TIMES_SUN = [];
 function slotTimesFor(dateKey) {
   const d = new Date(dateKey + 'T12:00:00');
@@ -62,14 +73,14 @@ function todayKey() { const d = new Date(); return d.getFullYear() + '-' + pad2(
 function dateKeyOf(ts) { if (!ts) return ''; const d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 function defaultSlotSettings() {
   const cap = {};
-  SLOT_TIMES.forEach(function (t) { cap[t] = 2; }); /* 데모 기본값(수정본 §4 정책 2): 시간당 2대 */
+  SLOT_TIMES.forEach(function (t) { cap[t] = 1; }); /* 30분 슬롯당 1대 = 시간당 2대 (수정본 §4 정책 2) */
   return { capacity: cap, allowUrgent: true, blocks: {} };
 }
 function normalizeSlotSettings(s) {
   if (!s || typeof s !== 'object') return defaultSlotSettings();
   const out = defaultSlotSettings();
   if (s.capacity) Object.keys(s.capacity).forEach(function (t) { if (typeof s.capacity[t] === 'number') out.capacity[t] = Math.max(0, Math.min(9, s.capacity[t])); });
-  /* 구 시간표 키(09:00 등)는 그대로 보존 — 새 시간표 키는 기본값 2대 */
+  /* 구 시간표 키는 그대로 보존 — 새 시간표 키는 기본값 1대 */
   if (s.allowUrgent === false) out.allowUrgent = false;
   if (s.blocks && typeof s.blocks === 'object') out.blocks = s.blocks;
   return out;
@@ -91,7 +102,15 @@ function migrateVehicle(v) {
   if (typeof v.partsLocation !== 'string') v.partsLocation = '';
   if (typeof v.partsIssueNote !== 'string') v.partsIssueNote = '';
 }
-function slotCap(t) { const c = state.slotSettings && state.slotSettings.capacity; return (c && typeof c[t] === 'number') ? c[t] : 2; }
+/* 연식·주행거리(선택 입력) 표시용: 둘 다 없으면 빈 문자열 */
+function carExtra(v) {
+  if (!v) return '';
+  let s = '';
+  if (v.modelYear) s += ' · ' + v.modelYear + '년식';
+  if (v.mileage) s += ' · ' + Number(v.mileage).toLocaleString('en-US') + ' mi';
+  return s;
+}
+function slotCap(t) { const c = state.slotSettings && state.slotSettings.capacity; return (c && typeof c[t] === 'number') ? c[t] : 1; }
 function slotCount(dateKey, t) {
   let n = 0;
   const count = function (v) { if (v && v.status !== 'cancelled' && v.dateKey === dateKey && v.slotTime === t) n++; };
@@ -351,6 +370,8 @@ function makeVehicle(o) {
     customer: o.customer || '웹 예약',
     phone: o.phone || '',
     email: o.email || '',
+    modelYear: o.modelYear || '',
+    mileage: o.mileage || '',
     confirmed: false,
     invoiceNo: '',
     branch: o.branch || '둘루스 본점',
@@ -374,33 +395,18 @@ function makeVehicle(o) {
   return v;
 }
 
+/* 관리자창 '가짜 화면' 제거: 예전 시드 차량(가짜 고객) 번호판. 저장된 데이터에 남아 있으면 불러올 때 지운다. */
+const SEED_PLATES = ['CTR4821', 'PKD2290', 'RVA7315', 'TFG5108', 'BLX6642'];
+function isSeedVehicle(v) { return !!(v && SEED_PLATES.indexOf(v.plate) >= 0); }
+
 function seed() {
   const now = Date.now();
-  const mk = function (plate, type, stage, items, partsMode, customer) {
-    return makeVehicle({ plate: plate, type: type, stage: stage, items: items, partsMode: partsMode, customer: customer, dur: 110 });
-  };
-  const v1 = mk('CTR4821', 'sedan', 3, ['oil', 'brake'], 'ones', '김서연');
-  const v2 = mk('PKD2290', 'suv', 2, ['tire'], 'self', '박준호');
-  const v3 = mk('RVA7315', 'sedan', 4, ['inspect', 'align'], 'self', '이수민');
-  v1.etaAt = now + 32 * 60000;
-  v2.etaAt = now + 71 * 60000;
-  v2.delayed = true;
-  v3.etaAt = now + 9 * 60000;
-  const v4 = mk('TFG5108', 'suv', 0, ['oil'], 'direct', '최유진');
-  v4.partName = '엔진오일 5W-30 4L + 오일필터';
-  v4.carrier = 'UPS';
-  v4.trackingNo = '1Z999AA10123456784';
-  v4.partsStatus = 'in_transit';
-  const v5 = mk('BLX6642', 'large', 0, ['inspect'], 'self', '정민석');
+  /* 실제 예약만 표시: 시드 차량 없이 빈 현장으로 시작한다 */
   const slots = SLOTS.map(function () { return { vehicle: null }; });
-  slots[0].vehicle = v1;
-  slots[1].vehicle = v2;
-  slots[2].vehicle = v3;
-  slots[4].vehicle = v4;
   return {
     v: 2, rev: 1,
     slots: slots,
-    queue: [v5],
+    queue: [],
     future: [],
     cancelled: [],
     slotSettings: defaultSlotSettings(),
@@ -422,7 +428,8 @@ function seed() {
     materialRatesAt: 0,
     consumableRates: null,
     consumableRatesAt: 0,
-    settings: { sim: true, supabaseUrl: '', supabaseKey: '', invoiceWebhook: '' },
+    settings: { sim: false, supabaseUrl: '', supabaseKey: '', invoiceWebhook: '' }, /* 자동 진행(가짜 흐름) 기본 끔 */
+    realOnly: 1,
     savedAt: now
   };
 }
@@ -439,7 +446,7 @@ function loadState() {
     if (!Array.isArray(s.reviews)) s.reviews = [];
     if (!Array.isArray(s.qna)) s.qna = [];
     if (!Array.isArray(s.history)) s.history = [];
-    if (!s.settings) s.settings = { sim: true };
+    if (!s.settings) s.settings = { sim: false };
     if (!Array.isArray(s.invoices)) s.invoices = [];
     if (!Array.isArray(s.sendLog)) s.sendLog = [];
     if (!s.invoiceSeq) s.invoiceSeq = {};
@@ -454,6 +461,15 @@ function loadState() {
     s.queue.forEach(migrateVehicle);
     s.future.forEach(migrateVehicle);
     s.cancelled.forEach(migrateVehicle);
+    if (!s.realOnly) { /* 1회 정리: 예전 시드 차량 제거, 자동 진행 끔 */
+      s.slots.forEach(function (x) { if (isSeedVehicle(x.vehicle)) x.vehicle = null; });
+      s.queue = s.queue.filter(function (v) { return !isSeedVehicle(v); });
+      s.future = s.future.filter(function (v) { return !isSeedVehicle(v); });
+      s.cancelled = s.cancelled.filter(function (v) { return !isSeedVehicle(v); });
+      s.history = s.history.filter(function (h) { return !isSeedVehicle(h); });
+      s.settings.sim = false;
+      s.realOnly = 1;
+    }
     return s;
   } catch (e) { return null; }
 }
@@ -593,6 +609,7 @@ function createReservation(o) {
   const v = makeVehicle({
     plate: o.plate, type: o.type, stage: 0, items: o.items,
     partsMode: o.partsMode, customer: o.customer, phone: o.phone, email: o.email,
+    modelYear: o.modelYear, mileage: o.mileage,
     branch: o.branch, wantAt: o.wantAt, source: 'booking',
     resvType: o.resvType || 'normal', dateKey: o.dateKey, slotTime: o.slotTime,
     partName: o.partName, carrier: o.carrier, trackingNo: o.trackingNo

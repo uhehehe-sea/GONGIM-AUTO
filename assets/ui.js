@@ -166,10 +166,10 @@ function startFallback2D() {
     last = { w: w, h: h, state: keep };
   }
   function project(x, z, w, h) {
-    /* world: x -12..12, z -10..17 */
+    /* world: x -16..16, z -10..17 */
     const pad = 18;
-    const sx = (w - pad * 2) / 24, sy = (h - pad * 2) / 27;
-    return { x: pad + (x + 12) * sx, y: pad + (z + 10) * sy, sx: sx, sy: sy };
+    const sx = (w - pad * 2) / 32, sy = (h - pad * 2) / 27;
+    return { x: pad + (x + 16) * sx, y: pad + (z + 10) * sy, sx: sx, sy: sy };
   }
   function draw() {
     if (!last) size();
@@ -177,10 +177,15 @@ function startFallback2D() {
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#0a1526'; ctx.fillRect(0, 0, w, h);
     /* shop box */
-    const a = project(-11.3, -9.3, w, h), b = project(11.3, 9.2, w, h);
+    const a = project(-15.3, -9.3, w, h), b = project(15.3, 9.2, w, h);
     ctx.strokeStyle = '#26384f'; ctx.lineWidth = 1.5;
     ctx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
     ctx.fillStyle = 'rgba(22,58,112,.22)'; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
+    const oa = project(-15.15, -0.4, w, h), ob = project(-10.2, 9.0, w, h); /* 1층 사무실 */
+    ctx.fillStyle = 'rgba(148,163,184,.14)'; ctx.fillRect(oa.x, oa.y, ob.x - oa.x, ob.y - oa.y);
+    ctx.strokeRect(oa.x, oa.y, ob.x - oa.x, ob.y - oa.y);
+    ctx.fillStyle = '#7f93ab'; ctx.font = '600 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('사무실', (oa.x + ob.x) / 2, (oa.y + ob.y) / 2);
     SLOTS.forEach(function (S, i) {
       const v = (last && last.state && last.state.slots[i]) ? last.state.slots[i].vehicle : null;
       const p = project(S.pos[0], S.pos[1], w, h);

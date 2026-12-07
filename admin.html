@@ -117,7 +117,7 @@
         </div>
         <div class="toolcard" id="adminSlotCard">
           <h3>예약 슬롯 설정 <span class="badge">①</span></h3>
-          <p class="note">영업시간: 평일 08:30–19:00 · 토 08:30–15:00 · 일 휴무. 시간당 정원(기본 2대)과 당일 긴급 허용, 날짜·시간 수동 마감을 관리합니다. 점심 12:30은 슬롯에서 제외됩니다. 변경하면 같은 브라우저의 다른 탭에도 즉시 반영됩니다.</p>
+          <p class="note">영업시간: 평일 08:30–19:00 · 토 08:30–15:00 · 일 휴무. 30분 단위 슬롯별 정원(기본 1대 = 시간당 2대)과 당일 긴급 허용, 날짜·시간 수동 마감을 관리합니다. 점심 12:30–13:30은 슬롯에서 제외됩니다. 변경하면 같은 브라우저의 다른 탭에도 즉시 반영됩니다.</p>
           <div class="toolrow" id="slotCapRow"></div>
           <div class="toolrow">
             <label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="slotUrgent" checked /> 당일·긴급 예약 허용</label>
@@ -145,6 +145,10 @@
           <div class="sidecard">
             <h3>입고 대기열 <small id="queueCount">0</small></h3>
             <div id="queueBox"></div>
+          </div>
+          <div class="sidecard">
+            <h3>다가오는 예약 <small id="futureCount">0</small></h3>
+            <div id="futureBox"></div>
           </div>
           <div class="sidecard">
             <h3>이벤트 로그 <small>실시간</small></h3>
@@ -634,7 +638,7 @@ function workRows() {
     const labor = (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).labor; }, 0);
     const parts = v.partsMode === 'ones' ? (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).parts; }, 0) : 0;
     rows.push([
-      fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type], v.customer || '', v.phone || '', SLOTS[i].id,
+      fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type] + carExtra(v), v.customer || '', v.phone || '', SLOTS[i].id,
       STAGES[v.stage], v.delayed ? '지연' : '', (v.items || []).map(function (id) { return itemOf(v.type, id).name; }).join(' / '),
       labor, parts, labor + parts, v.invoiceNo || '', sendSummary(v.invoiceNo)
     ].concat(partsCells(v)));
@@ -642,21 +646,21 @@ function workRows() {
   state.queue.forEach(function (v) {
     const labor = (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).labor; }, 0);
     const parts = v.partsMode === 'ones' ? (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).parts; }, 0) : 0;
-    rows.push([fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type], v.customer || '', v.phone || '', '대기열',
+    rows.push([fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type] + carExtra(v), v.customer || '', v.phone || '', '대기열',
       '예약', '', (v.items || []).map(function (id) { return itemOf(v.type, id).name; }).join(' / '), labor, parts, labor + parts, v.invoiceNo || '', sendSummary(v.invoiceNo)].concat(partsCells(v)));
   });
   state.history.forEach(function (h) {
-    rows.push([fmtDT(h.at), h.plate, TYPE_LABEL[h.type], h.customer || '', h.phone || '', h.bay || '',
+    rows.push([fmtDT(h.at), h.plate, TYPE_LABEL[h.type] + carExtra(h), h.customer || '', h.phone || '', h.bay || '',
       '출고', '', (h.items || []).map(function (id) { return itemOf(h.type, id).name; }).join(' / '), h.labor || 0, h.parts || 0, h.amount || 0, h.invoiceNo || '', sendSummary(h.invoiceNo)].concat(partsCells(h)));
   });
   (state.future || []).forEach(function (v) {
     const labor = (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).labor; }, 0);
     const parts = v.partsMode === 'ones' ? (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).parts; }, 0) : 0;
-    rows.push([fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type], v.customer || '', v.phone || '', '미래 예약',
+    rows.push([fmtDT(v.createdAt), v.plate, TYPE_LABEL[v.type] + carExtra(v), v.customer || '', v.phone || '', '미래 예약',
       '예약(' + (v.dateKey || '') + ' ' + (v.slotTime || '') + ')', '', (v.items || []).map(function (id) { return itemOf(v.type, id).name; }).join(' / '), labor, parts, labor + parts, v.invoiceNo || '', sendSummary(v.invoiceNo)].concat(partsCells(v)));
   });
   (state.cancelled || []).forEach(function (v) {
-    rows.push([fmtDT(v.cancelledAt || v.createdAt), v.plate, TYPE_LABEL[v.type], v.customer || '', v.phone || '', '-',
+    rows.push([fmtDT(v.cancelledAt || v.createdAt), v.plate, TYPE_LABEL[v.type] + carExtra(v), v.customer || '', v.phone || '', '-',
       '취소됨(' + (v.cancelReason || '') + ')', '', (v.items || []).map(function (id) { return itemOf(v.type, id).name; }).join(' / '), 0, 0, 0, v.invoiceNo || '', ''].concat(partsCells(v)));
   });
   return rows;
@@ -1069,7 +1073,7 @@ function releaseVehicle(idx) {
     id: v.id, plate: v.plate, type: v.type, items: v.items.slice(), amount: amountOf(v, true),
     labor: (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).labor; }, 0),
     parts: v.partsMode === 'ones' ? (v.items || []).reduce(function (a, id) { return a + itemOf(v.type, id).parts; }, 0) : 0,
-    customer: v.customer, phone: v.phone, bay: SLOTS[idx].id, invoiceNo: v.invoiceNo || '',
+    customer: v.customer, phone: v.phone, modelYear: v.modelYear || '', mileage: v.mileage || '', bay: SLOTS[idx].id, invoiceNo: v.invoiceNo || '',
     at: Date.now(), partsMode: v.partsMode, partName: v.partName || '', carrier: v.carrier || '',
     trackingNo: v.trackingNo || '', partsStatus: v.partsStatus || 'none', partsReceivedAt: v.partsReceivedAt || 0
   });
@@ -1206,9 +1210,9 @@ function bayCard(i) {
     return '<span class="' + (k === v.stage ? 'on' : '') + '">' + s + '</span>';
   }).join('');
   return '<article class="baycard' + sel + '" data-slot="' + i + '" draggable="true" data-drag="1">' +
-    '<div class="bc-top"><span class="bc-id">' + S.id + '</span><span class="bc-kind">' + (S.kind === 'bay' ? (S.lift === 'platform' ? '플랫폼' : '2주식') : '야외') + '</span>' +
+    '<div class="bc-top"><span class="bc-id">' + S.id + '</span><span class="bc-kind">' + (S.kind === 'bay' ? (S.lift === 'platform' ? '얼라인' : '2주식') : '야외') + '</span>' +
     '<span class="bc-dot" style="color:' + col + '"><i style="background:' + col + '"></i>' + STATUS[st].label + '</span></div>' +
-    '<div class="bc-car"><span class="bc-plate">' + esc(v.plate) + '</span><span class="bc-type">' + TYPE_LABEL[v.type] + ' · ' + esc(v.customer || '') + '</span>' +
+    '<div class="bc-car"><span class="bc-plate">' + esc(v.plate) + '</span><span class="bc-type">' + TYPE_LABEL[v.type] + esc(carExtra(v)) + ' · ' + esc(v.customer || '') + '</span>' +
     '<span class="bc-eta">' + (v.stage >= 5 ? '출고 대기' : etaLabel(v)) + '</span></div>' +
     '<div class="bc-meta"><span>' + STAGES[v.stage] + ' 단계</span><span>' + (v.items || []).length + '개 항목</span><span>' + usd(amountOf(v, true)) + '</span><span>' + (v.resvType === 'urgent' ? '당일·긴급' : '일반') + '</span></div>' +
     partsLineHTML(v) +
@@ -1247,12 +1251,27 @@ function renderQueue() {
   }
   box.innerHTML = state.queue.map(function (v, k) {
     if (partsOnly && !(v.partsMode === 'direct' && v.partsStatus !== 'received')) return '';
-    return '<div class="queuerow"><b>' + esc(v.plate) + '</b><span>' + TYPE_LABEL[v.type] + '</span>' +
+    return '<div class="queuerow"><b>' + esc(v.plate) + '</b><span>' + TYPE_LABEL[v.type] + esc(carExtra(v)) + '</span>' +
       '<span style="color:var(--dim)">' + (v.wantAt ? hhmm(v.wantAt) : '예약') + '</span>' +
       partsBadgeHTML(v) +
       (v.partsMode === 'direct' && v.partsStatus !== 'received' ? '<button class="mini" data-act="partsrecvq" data-qi="' + k + '">도착 확인</button>' : '') +
       '<button class="mini primary" data-act="promote" data-qi="' + k + '"' + (firstFreeWait() < 0 ? ' disabled' : '') + '>대기 슬롯으로</button></div>';
   }).join('') || (partsOnly ? '<div class="note" style="padding:6px 2px">부품 미도착 건이 없습니다.</div>' : '');
+}
+
+/* 내일 이후 예약: 홈페이지에서 실제 접수된 건만 날짜·시간순으로 보여준다 (당일이 되면 대기열로 승격) */
+function renderFuture() {
+  const box = $('#futureBox');
+  if (!box) return;
+  if (!isAdmin) { box.innerHTML = ''; return; }
+  const list = (state.future || []).filter(function (v) { return v.status !== 'cancelled'; })
+    .slice().sort(function (a, b) { return (a.dateKey + a.slotTime).localeCompare(b.dateKey + b.slotTime); });
+  const c = $('#futureCount'); if (c) c.textContent = list.length;
+  box.innerHTML = list.map(function (v) {
+    return '<div class="queuerow"><b>' + esc(v.plate) + '</b><span>' + TYPE_LABEL[v.type] + esc(carExtra(v)) + '</span>' +
+      '<span style="color:var(--dim)">' + esc(v.dateKey.slice(5).replace('-', '/') + ' ' + v.slotTime) + '</span>' +
+      partsBadgeHTML(v) + '<span style="color:var(--dim)">' + esc(v.phone || '') + '</span></div>';
+  }).join('') || '<div class="note" style="padding:6px 2px">내일 이후 예약이 없습니다.</div>';
 }
 
 function renderLog() {
@@ -1288,7 +1307,7 @@ function renderDrawer() {
   }).join('');
   box.innerHTML = '<div class="bd-head"><b>' + S.id + '</b><span class="bd-sub">' + S.note + '</span><button class="dk-icon bd-close">✕</button></div>' +
     '<div class="bd-plate">' + esc(v.plate) + '</div>' +
-    '<div class="bd-sub">' + TYPE_LABEL[v.type] + ' · ' + esc(v.customer || '') + ' · ' + (v.items || []).length + '개 항목</div>' +
+    '<div class="bd-sub">' + TYPE_LABEL[v.type] + esc(carExtra(v)) + ' · ' + esc(v.customer || '') + ' · ' + (v.items || []).length + '개 항목</div>' +
     '<div class="bd-status" style="background:' + STATUS[st].color + '">' + STAGES[v.stage] + ' · ' + STATUS[st].label + '</div>' +
     '<div class="bd-sub" style="margin-top:8px">' + (v.stage >= 5 ? '출고 대기' : etaLabel(v)) + '</div>' +
     partsLineHTML(v) +
@@ -1493,7 +1512,7 @@ async function loadGLBFromUI(kind, url, source, name) {
 }
 
 function renderAll() {
-  renderHero(); renderKpis(); renderBays(); renderQueue(); renderLog(); renderDockKpis();
+  renderHero(); renderKpis(); renderBays(); renderQueue(); renderFuture(); renderLog(); renderDockKpis();
   renderAdminTools();
   if ($('#bayDrawer').classList.contains('open')) renderDrawer();
   refreshTwin();

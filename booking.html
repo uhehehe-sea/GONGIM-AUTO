@@ -67,7 +67,7 @@
     </nav>
 <main>
 <div class="page-head"><h1>예약하기</h1><p>차종 · 항목 · 날짜 · 차량번호만 있으면 30초 예약 · 일요일은 휴무입니다</p></div>
-<div class="steps"><div class="step"><b>1 · 매장 확인</b>둘루스 본점</div><div class="step"><b>2 · 날짜</b>오늘부터 7일</div><div class="step"><b>3 · 시간</b>08:30부터, 시간당 2대</div><div class="step"><b>4 · 차량 정보</b>차량번호·연락처·차종</div><div class="step"><b>5 · 부품 방식</b>지참·원스톱·직배송</div><div class="step"><b>6 · 정비 항목</b>표준공임표에서 선택</div><div class="step"><b>7 · 확인·접수</b>예약 완료 후 내 예약에서 확인</div></div>
+<div class="steps"><div class="step"><b>1 · 매장 확인</b>둘루스 본점</div><div class="step"><b>2 · 날짜</b>오늘부터 7일</div><div class="step"><b>3 · 시간</b>08:30부터, 30분 단위</div><div class="step"><b>4 · 차량 정보</b>차량번호·연락처·차종 (연식·주행거리 선택)</div><div class="step"><b>5 · 부품 방식</b>지참·원스톱·직배송</div><div class="step"><b>6 · 정비 항목</b>표준공임표에서 선택</div><div class="step"><b>7 · 확인·접수</b>예약 완료 후 내 예약에서 확인</div></div>
 <div class="shop-confirm"><b>둘루스 본점</b><span>3580 Buford Hwy NE Ste A, Duluth, GA 30096</span><span><a href="tel:+14049553915">(404) 955-3915</a></span><span>월–금 08:30–19:00 · 토 08:30–15:00 · 일요일 휴무</span><span class="note">이 매장으로 예약합니다</span></div>
 <div class="panel">
           <div class="panel-head">
@@ -99,6 +99,14 @@
                 <label for="bkEmail">이메일 (선택)</label>
                 <input class="input" id="bkEmail" type="email" placeholder="me@example.com" maxlength="60" autocomplete="off" />
                 <div class="hint">인보이스를 메일로도 받습니다</div>
+              </div>
+<div class="field">
+                <label for="bkYear">연식 (선택)</label>
+                <input class="input" id="bkYear" type="text" inputmode="numeric" placeholder="2018" maxlength="4" autocomplete="off" />
+              </div>
+<div class="field">
+                <label for="bkMileage">주행거리 (선택, mi)</label>
+                <input class="input" id="bkMileage" type="text" inputmode="numeric" placeholder="85,000" maxlength="9" autocomplete="off" />
               </div>
 <div class="field wide">
                 <label>차종</label>
@@ -385,11 +393,17 @@ function submitBooking() {
   const avail = slotAvail(dateVal, timeVal);
   if (!avail.ok) { toast(avail.blocked ? '해당 시간대는 수동 마감되었습니다' : '해당 시간대 정원이 찼습니다. 다른 시간을 선택해 주세요'); return; }
   if (isNaN(wantAt) || wantAt <= Date.now()) { toast('지난 시간에는 예약할 수 없습니다'); return; }
+  const modelYear = ($('#bkYear') ? $('#bkYear').value.trim() : '');
+  const mileage = ($('#bkMileage') ? $('#bkMileage').value.replace(/[,\s]/g, '') : '');
+  const maxYear = new Date().getFullYear() + 1;
+  if (modelYear && !(/^\d{4}$/.test(modelYear) && +modelYear >= 1950 && +modelYear <= maxYear)) { $('#bkYear').classList.add('bad'); toast('연식은 4자리 연도로 입력해 주세요 (비워도 됩니다)'); return; } else if ($('#bkYear')) $('#bkYear').classList.remove('bad');
+  if (mileage && !/^\d{1,7}$/.test(mileage)) { $('#bkMileage').classList.add('bad'); toast('주행거리는 숫자로 입력해 주세요 (비워도 됩니다)'); return; } else if ($('#bkMileage')) $('#bkMileage').classList.remove('bad');
 
   const so = {
     plate: plate, type: bookingType, items: ids,
     partsMode: bookingParts,
     customer: '웹 예약', phone: phone, email: ($('#bkEmail') ? $('#bkEmail').value.trim() : ''),
+    modelYear: modelYear, mileage: mileage,
     branch: '둘루스 본점', wantAt: wantAt, dateKey: dateVal, slotTime: timeVal,
     resvType: urgent ? 'urgent' : 'normal',
     partName: partName, carrier: carrier, trackingNo: trackingNo

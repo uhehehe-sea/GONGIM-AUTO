@@ -688,6 +688,7 @@ body{overflow-x:hidden;overflow-y:auto}
 .quickbar{position:sticky;top:var(--top-h,64px);z-index:29}
 html{scroll-padding-top:calc(var(--top-h,64px) + var(--bar-h) + 12px)}
 .dockzone{position:sticky;bottom:0;z-index:60}
+.dockzone:has(~ .dock-backdrop.on){z-index:80} /* 3D 반화면·전체화면일 때 도크가 자기 배경막 아래 깔려 어둡게 보이던 문제 */
 .app>main{display:block;flex:1 0 auto;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 8px}
 .app>main>.screen{max-width:none;padding:0}
 .app>.site-footer{width:calc(100% - 40px);max-width:1200px;margin:28px auto 0}

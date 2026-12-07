@@ -168,37 +168,37 @@ function createTwin(THREE, OrbitControls) {
   }
 
   /* ---------------- 바닥 ---------------- */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 18), MAT.floor);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 18), MAT.floor);
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; shopRoot.add(floor);
-  MAT.floor.map.repeat.set(4, 3.2);
+  MAT.floor.map.repeat.set(5.4, 3.2);
 
   const apron = new THREE.Mesh(new THREE.PlaneGeometry(80, 54), MAT.apron);
   apron.rotation.x = -Math.PI / 2; apron.position.set(0, -0.04, 16); apron.receiveShadow = true; shopRoot.add(apron);
   MAT.apron.map.repeat.set(10, 7);
 
   /* 건물 앞 콘크리트 턱/배수로 */
-  box(22.6, 0.12, 0.5, MAT.gray, 0, 0.02, 9.2, shopRoot, false, true);
+  box(30.6, 0.12, 0.5, MAT.gray, 0, 0.02, 9.2, shopRoot, false, true);
 
   /* ---------------- 벽체 ---------------- */
   const BLUE_H = 2.7, H = 6.4;
-  box(22.3, BLUE_H, 0.3, MAT.blue, 0, BLUE_H / 2, -9.15, shopRoot, false, true);
-  box(22.3, H - BLUE_H, 0.3, MAT.white, 0, (H + BLUE_H) / 2, -9.15, shopRoot, false, true);
-  [-11.15, 11.15].forEach(function (x) {
+  box(30.3, BLUE_H, 0.3, MAT.blue, 0, BLUE_H / 2, -9.15, shopRoot, false, true);
+  box(30.3, H - BLUE_H, 0.3, MAT.white, 0, (H + BLUE_H) / 2, -9.15, shopRoot, false, true);
+  [-15.15, 15.15].forEach(function (x) {
     box(0.3, BLUE_H, 18.3, MAT.blue, x, BLUE_H / 2, 0, shopRoot, false, true);
     box(0.3, H - BLUE_H, 18.3, MAT.white, x, (H + BLUE_H) / 2, 0, shopRoot, false, true);
   });
 
   // 외부 마감 스킨: 좌우/후면도 베이지 골함석으로
   const extSkin = MAT.siding.clone();
-  box(0.14, H, 18.5, extSkin, -11.33, H / 2, 0, shopRoot, false, false);
-  box(0.14, H, 18.5, extSkin, 11.33, H / 2, 0, shopRoot, false, false);
-  box(22.9, H, 0.14, extSkin, 0, H / 2, -9.33, shopRoot, false, false);
-  box(23.4, 0.7, 0.7, MAT.gray, 0, H + 0.3, -9.35, shopRoot, false, false);
+  box(0.14, H, 18.5, extSkin, -15.33, H / 2, 0, shopRoot, false, false);
+  box(0.14, H, 18.5, extSkin, 15.33, H / 2, 0, shopRoot, false, false);
+  box(30.9, H, 0.14, extSkin, 0, H / 2, -9.33, shopRoot, false, false);
+  box(31.4, 0.7, 0.7, MAT.gray, 0, H + 0.3, -9.35, shopRoot, false, false);
 
   /* 전면: 셔터 개구부 3개 + 기둥 */
-  const OPEN = [{ a: -8.9, b: -4.35 }, { a: -2.25, b: 2.25 }, { a: 4.35, b: 8.9 }];
+  const OPEN = [{ a: -3.7, b: 0.1 }, { a: 1.7, b: 5.5 }, { a: 7.3, b: 11.1 }]; /* BAY2 · 얼라인 · BAY4 앞 (스케치) */
   const OPEN_H = 4.85;
-  const piers = [[-11.15, -8.9], [-4.35, -2.25], [2.25, 4.35], [8.9, 11.15]];
+  const piers = [[-15.15, -3.7], [0.1, 1.7], [5.5, 7.3], [11.1, 15.15]];
   // 전면 파사드: 높은 카메라에서 반투명(고스트) 처리해 내부가 보이도록
   const FACADE = {
     siding: MAT.siding.clone(),
@@ -216,9 +216,9 @@ function createTwin(THREE, OrbitControls) {
     const w = p[1] - p[0];
     box(w, OPEN_H, 0.34, FACADE.siding, (p[0] + p[1]) / 2, OPEN_H / 2, 9.15, shopRoot, true, true);
   });
-  box(22.6, H - OPEN_H, 0.42, FACADE.siding, 0, (H + OPEN_H) / 2, 9.16, shopRoot, true, true);
-  box(23.2, 0.55, 0.6, FACADE.para, 0, H + 0.28, 9.2, shopRoot, true, false);
-  box(23.2, 0.1, 0.7, FACADE.cap, 0, H + 0.58, 9.22, shopRoot, false, false);
+  box(30.6, H - OPEN_H, 0.42, FACADE.siding, 0, (H + OPEN_H) / 2, 9.16, shopRoot, true, true);
+  box(31.2, 0.55, 0.6, FACADE.para, 0, H + 0.28, 9.2, shopRoot, true, false);
+  box(31.2, 0.1, 0.7, FACADE.cap, 0, H + 0.58, 9.22, shopRoot, false, false);
 
   OPEN.forEach(function (o) {
     const w = o.b - o.a, cx = (o.a + o.b) / 2;
@@ -252,12 +252,12 @@ function createTwin(THREE, OrbitControls) {
   const exitTex = new THREE.CanvasTexture(exitCv); if ('colorSpace' in exitTex) exitTex.colorSpace = THREE.SRGBColorSpace;
   const exitMat = new THREE.MeshBasicMaterial({ map: exitTex, transparent: true, opacity: 1 });
   const exitSign = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), exitMat);
-  exitSign.position.set(9.95, 4.3, 9.38); shopRoot.add(exitSign);
+  exitSign.position.set(14.96, 2.55, 5.5); exitSign.rotation.y = -Math.PI / 2; shopRoot.add(exitSign); /* 오른쪽 쪽문 위 */
   facadeMats.push(exitMat);
 
   FACADE.sign.map = signTex; FACADE.sign.needsUpdate = true;
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.0), FACADE.sign);
-  sign.position.set(-6.6, 5.5, 9.4); shopRoot.add(sign);
+  sign.position.set(-9.0, 5.5, 9.4); shopRoot.add(sign);
 
   /* ---------------- 지붕 · 철골 천장 ---------------- */
   const roofGroup = new THREE.Group(); shopRoot.add(roofGroup);
@@ -270,29 +270,29 @@ function createTwin(THREE, OrbitControls) {
   const ceilMats = [CEIL.roof, CEIL.sky, CEIL.raft, CEIL.ridge];
   ceilMats.forEach(function (m) { m.transparent = false; m.opacity = 1; });
 
-  const roofPanel = new THREE.Mesh(new THREE.PlaneGeometry(22.4, 18.4), CEIL.roof);
+  const roofPanel = new THREE.Mesh(new THREE.PlaneGeometry(30.4, 18.4), CEIL.roof);
   roofPanel.rotation.x = Math.PI / 2; roofPanel.position.set(0, H, 0); roofGroup.add(roofPanel);
 
-  [-6.2, 1.6, 7.4].forEach(function (x) {
+  [-9.2, -1.8, 3.6, 9.2].forEach(function (x) {
     const sky = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), CEIL.sky);
     sky.rotation.x = Math.PI / 2; sky.position.set(x, H - 0.02, -3.6); roofGroup.add(sky);
   });
-  [-4.4, 3.4].forEach(function (x) {
+  [-5.4, 0.9, 6.4].forEach(function (x) {
     const sky = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.0), CEIL.sky);
     sky.rotation.x = Math.PI / 2; sky.position.set(x, H - 0.02, 4.2); roofGroup.add(sky);
   });
 
   for (let z = -8.5; z <= 8.5; z += 3.0) {
-    box(22.5, 0.3, 0.2, CEIL.raft, 0, H - 0.5, z, roofGroup, true, false);
+    box(30.5, 0.3, 0.2, CEIL.raft, 0, H - 0.5, z, roofGroup, true, false);
   }
-  [-9.6, -3.2, 3.2, 9.6].forEach(function (x) {
+  [-12.8, -6.4, 0, 6.4, 12.8].forEach(function (x) {
     box(0.2, 0.45, 18.4, CEIL.ridge, x, H - 0.42, 0, roofGroup, true, false);
   });
-  for (let x = -9.5; x <= 9.5; x += 3.8) {
+  for (let x = -13.3; x <= 13.3; x += 3.8) {
     box(0.08, 0.1, 18.2, CEIL.ridge, x, H - 0.2, 0, roofGroup, false, false);
   }
   [-8.6, -2.6, 3.4, 8.4].forEach(function (z) {
-    [-10.85, 10.85].forEach(function (x) {
+    [-14.85, 14.85].forEach(function (x) {
       box(0.3, H - 0.5, 0.3, MAT.maroon, x, (H - 0.5) / 2, z, shopRoot, true, false);
     });
   });
@@ -301,7 +301,7 @@ function createTwin(THREE, OrbitControls) {
   (function () { const c = glowCv.getContext('2d'); const g = c.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(255,250,225,0.95)'); g.addColorStop(0.35, 'rgba(255,246,210,0.35)'); g.addColorStop(1, 'rgba(255,246,210,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); })();
   const glowTex = new THREE.CanvasTexture(glowCv);
   const glowMat = new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-  [[-6.5, -4], [0.5, -4], [7, -4], [-4, 3.5], [4.5, 3.5]].forEach(function (p) {
+  [[-7.2, -4.6], [-1.8, -4.6], [3.6, -3.2], [9.2, -4.6], [-4.5, 4], [1.5, 4], [7.5, 4]].forEach(function (p) {
     const d = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.1, 18), MAT.light);
     d.position.set(p[0], H - 0.75, p[1]); shopRoot.add(d);
     const s = new THREE.Sprite(glowMat); s.position.set(p[0], H - 0.85, p[1]); s.scale.set(2.6, 2.6, 1); shopRoot.add(s);
@@ -320,34 +320,43 @@ function createTwin(THREE, OrbitControls) {
   sun.target.position.set(0, 0, 0); scene.add(sun.target); scene.add(sun);
   const fill = new THREE.DirectionalLight(0x9ec7ff, 0.95); fill.position.set(-12, 12, -10); scene.add(fill);
 
-  /* ---------------- 2층 사무실 + 나무 계단 (좌측) ---------------- */
-  (function loft() {
-    box(0.22, 3.0, 8.6, MAT.blue, -8.35, 1.5, -2.4, shopRoot, false, true);
-    box(0.1, 2.1, 0.95, MAT.white, -8.22, 1.05, -1.1, shopRoot, false, false);
-    box(0.06, 0.12, 0.3, MAT.steel, -8.16, 1.05, -0.78, shopRoot, false, false);
-    box(2.75, 0.24, 8.6, MAT.woodDark, -9.62, 3.02, -2.4, shopRoot, true, true);
-    box(2.75, 0.06, 8.6, MAT.wood, -9.62, 3.17, -2.4, shopRoot, false, false);
-    box(0.1, 0.1, 8.6, MAT.wood, -8.32, 4.15, -2.4, shopRoot, false, false);
-    box(0.1, 0.1, 8.6, MAT.wood, -8.32, 3.62, -2.4, shopRoot, false, false);
-    for (let z = -6.4; z <= 1.8; z += 0.68) { box(0.07, 1.0, 0.07, MAT.wood, -8.32, 3.65, z, shopRoot, false, false); }
-    [-4.3, -1.2].forEach(function (z) {
-      box(0.12, 1.25, 1.5, MAT.white, -11.02, 4.55, z, shopRoot, false, false);
-      box(0.06, 1.05, 1.3, MAT.glass, -10.94, 4.55, z, shopRoot, false, false);
-      box(0.04, 1.05, 0.05, MAT.white, -10.9, 4.55, z, shopRoot, false, false);
+  /* ---------------- 1층 사무실 (앞면 왼쪽 구석, 2026-12-07 스케치) ----------------
+     x -15.15 ~ -10.2, z -0.4 ~ 9.0. 작업장 쪽 문 1개, 바깥(앞면) 문 1개. */
+  (function office() {
+    const OH = 3.0, x0 = -15.0, x1 = -10.2, z0 = -0.4, z1 = 9.0;
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    // 작업장 쪽 벽(z0): 문 개구부 dA ~ dB
+    const dA = x1 - 2.1, dB = x1 - 1.1, dC = (dA + dB) / 2;
+    box(dA - x0, OH, 0.18, MAT.white, (x0 + dA) / 2, OH / 2, z0, shopRoot, true, true);
+    box(x1 - dB, OH, 0.18, MAT.white, (dB + x1) / 2, OH / 2, z0, shopRoot, true, true);
+    box(1.0, OH - 2.1, 0.18, MAT.white, dC, 2.1 + (OH - 2.1) / 2, z0, shopRoot, false, false);
+    box(0.92, 2.05, 0.06, MAT.woodDark, dC, 1.03, z0 - 0.08, shopRoot, false, false);
+    box(0.06, 0.12, 0.2, MAT.steel, dC + 0.35, 1.05, z0 - 0.14, shopRoot, false, false);
+    // 작업장 쪽 벽(x1): 아래 파란 띠 + 위 흰 벽 + 유리창 2개
+    box(0.18, 1.0, z1 - z0, MAT.blue, x1, 0.5, cz, shopRoot, true, true);
+    box(0.18, OH - 1.0, z1 - z0, MAT.white, x1, 1.0 + (OH - 1.0) / 2, cz, shopRoot, true, true);
+    [1.6, 5.4].forEach(function (z) {
+      box(0.08, 1.0, 2.2, MAT.glass, x1 + 0.06, 1.75, z, shopRoot, false, false);
+      box(0.1, 0.06, 2.3, MAT.white, x1 + 0.1, 1.23, z, shopRoot, false, false);
     });
-    const steps = 10, rise = 0.29, run = 0.3, x0 = -9.7, z0 = 6.2;
-    for (let i = 0; i < steps; i++) {
-      box(1.25, 0.09, run + 0.04, MAT.wood, x0, rise * (i + 1), z0 - run * i, shopRoot, true, true);
-      box(1.25, rise, 0.06, MAT.woodDark, x0, rise * (i + 0.5), z0 - run * i - run / 2, shopRoot, false, false);
-    }
-    for (let i = 0; i < steps; i += 2) {
-      box(0.06, 1.0, 0.06, MAT.wood, -9.1, rise * (i + 1) + 0.5, z0 - run * i, shopRoot, false, false);
-    }
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 3.6), MAT.wood);
-    rail.position.set(-9.1, 2.55, z0 - 1.6); rail.rotation.x = -Math.atan2(2.9, 3.0); shopRoot.add(rail);
+    // 천장 판 + 지붕에서 보이는 표지
+    box(x1 - x0 + 0.2, 0.12, z1 - z0 + 0.1, MAT.white, cx, OH + 0.06, cz, shopRoot, true, true);
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.8), new THREE.MeshBasicMaterial({ map: plateTex('OFFICE · 사무실', '#e8eefb'), transparent: true, depthWrite: false }));
+    lab.rotation.x = -Math.PI / 2; lab.position.set(cx, OH + 0.13, cz); shopRoot.add(lab);
+    // 바깥 문(앞면, 사무실 오른쪽 끝 가까이)
+    box(0.95, 2.1, 0.06, MAT.white, x1 - 1.25, 1.05, 9.38, shopRoot, false, false);
+    box(0.06, 0.12, 0.16, MAT.steel, x1 - 0.9, 1.05, 9.44, shopRoot, false, false);
+    // 사무실 안 책상·의자·시계
+    box(1.8, 0.75, 0.8, MAT.woodDark, -13.6, 0.38, 3.2, shopRoot, true, true);
+    box(1.9, 0.05, 0.9, MAT.wood, -13.6, 0.78, 3.2, shopRoot, false, false);
+    box(0.5, 0.45, 0.5, MAT.darkSteel, -13.6, 0.25, 4.1, shopRoot, true, false);
     const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.07, 24), MAT.white);
-    clock.rotation.x = Math.PI / 2; clock.position.set(-8.18, 2.45, -3.4); shopRoot.add(clock);
+    clock.rotation.x = Math.PI / 2; clock.position.set(-13.2, 2.3, z0 - 0.12); shopRoot.add(clock);
   })();
+
+  /* 오른쪽 벽 쪽문 (z 4.6 ~ 6.5) */
+  box(0.08, 2.15, 1.0, MAT.white, 14.98, 1.08, 5.5, shopRoot, false, false);
+  box(0.06, 0.12, 0.2, MAT.steel, 14.9, 1.08, 5.1, shopRoot, false, false);
 
   /* ---------------- 집기 · 선반 · 소품 ---------------- */
   function shelf(x, z, w, rotY) {
@@ -365,47 +374,47 @@ function createTwin(THREE, OrbitControls) {
       }
     }
   }
-  shelf(-6.2, -8.55, 2.4, 0); shelf(-3.3, -8.55, 2.2, 0);
-  shelf(5.0, -8.55, 2.4, 0); shelf(8.2, -8.55, 2.0, 0);
-  shelf(10.6, 1.0, 2.6, Math.PI / 2);
+  shelf(-12.6, -8.55, 2.4, 0); shelf(-8.4, -8.55, 2.2, 0); shelf(-4.4, -8.55, 2.4, 0);
+  shelf(7.4, -8.55, 2.4, 0); shelf(11.0, -8.55, 2.0, 0);
+  shelf(14.6, 1.0, 2.6, Math.PI / 2);
 
   (function tires() {
     for (let i = 0; i < 6; i++) {
-      const t = cyl(0.34, 0.34, 0.24, 18, MAT.tire, 2.1, 0.12 + i * 0.25, -8.1, shopRoot, true);
+      const t = cyl(0.34, 0.34, 0.24, 18, MAT.tire, 4.0, 0.12 + i * 0.25, -8.1, shopRoot, true);
       t.rotation.z = 0.02 * i;
     }
     for (let i = 0; i < 4; i++) {
-      cyl(0.34, 0.34, 0.24, 18, MAT.tire, 3.0, 0.12 + i * 0.25, -8.2, shopRoot, true);
+      cyl(0.34, 0.34, 0.24, 18, MAT.tire, 4.9, 0.12 + i * 0.25, -8.2, shopRoot, true);
     }
   })();
 
   (function tireChanger() {
-    box(0.9, 0.7, 0.9, MAT.gray, 4.4, 0.35, -7.9, shopRoot, true, false);
-    box(0.14, 1.0, 0.14, MAT.darkSteel, 4.4, 1.2, -7.9, shopRoot, true, false);
-    box(1.1, 0.1, 0.5, MAT.darkSteel, 4.4, 0.74, -7.55, shopRoot, false, false);
+    box(0.9, 0.7, 0.9, MAT.gray, 6.0, 0.35, -7.9, shopRoot, true, false);
+    box(0.14, 1.0, 0.14, MAT.darkSteel, 6.0, 1.2, -7.9, shopRoot, true, false);
+    box(1.1, 0.1, 0.5, MAT.darkSteel, 6.0, 0.74, -7.55, shopRoot, false, false);
   })();
 
-  [[9.4, -5.2, 0x1b1d1f], [9.4, -6.0, 0x1b1d1f], [10.2, -6.4, 0x2f7d4f], [8.7, -6.9, 0x8b1d1d]].forEach(function (d) {
+  [[13.4, -5.2, 0x1b1d1f], [13.4, -6.0, 0x1b1d1f], [14.2, -6.4, 0x2f7d4f], [12.7, -6.9, 0x8b1d1d]].forEach(function (d) {
     cyl(0.33, 0.33, 0.92, 14, new THREE.MeshStandardMaterial({ color: d[2], roughness: 0.6, metalness: 0.4 }), d[0], 0.46, d[1], shopRoot, true);
   });
-  box(0.9, 1.5, 0.7, MAT.darkSteel, 10.3, 0.75, -4.6, shopRoot, true, false);
+  box(0.9, 1.5, 0.7, MAT.darkSteel, 14.3, 0.75, -4.6, shopRoot, true, false);
   // 뒷벽 대형 환풍기 (사진 속 디테일)
-  box(1.5, 1.2, 0.12, MAT.darkSteel, 7.4, 4.4, -8.94, shopRoot, false, false);
-  [-0.35, 0, 0.35].forEach(function (o) { box(0.06, 1.0, 0.08, MAT.gray, 7.4 + o, 4.4, -8.86, shopRoot, false, false); });
-  box(1.5, 0.06, 0.08, MAT.gray, 7.4, 4.4, -8.86, shopRoot, false, false);
+  box(1.5, 1.2, 0.12, MAT.darkSteel, 9.4, 4.4, -8.94, shopRoot, false, false);
+  [-0.35, 0, 0.35].forEach(function (o) { box(0.06, 1.0, 0.08, MAT.gray, 9.4 + o, 4.4, -8.86, shopRoot, false, false); });
+  box(1.5, 0.06, 0.08, MAT.gray, 9.4, 4.4, -8.86, shopRoot, false, false);
 
   function cart(x, z) {
     box(0.7, 0.9, 0.5, new THREE.MeshStandardMaterial({ color: 0xa3242a, roughness: 0.5, metalness: 0.35 }), x, 0.45, z, shopRoot, true, false);
     box(0.74, 0.05, 0.54, MAT.darkSteel, x, 0.92, z, shopRoot, false, false);
   }
-  cart(-4.6, -6.6); cart(5.8, -6.4); cart(-1.9, -7.4);
+  cart(-9.6, -1.4); cart(6.3, -1.2); cart(12.4, -1.6);
 
-  box(3.2, 0.9, 0.7, MAT.woodDark, 0.6, 0.45, -8.6, shopRoot, true, true);
-  box(3.3, 0.08, 0.78, MAT.wood, 0.6, 0.94, -8.6, shopRoot, false, false);
+  box(3.2, 0.9, 0.7, MAT.woodDark, 0.9, 0.45, -8.6, shopRoot, true, true);
+  box(3.3, 0.08, 0.78, MAT.wood, 0.9, 0.94, -8.6, shopRoot, false, false);
 
   (function hoses() {
     const m = new THREE.MeshStandardMaterial({ color: 0x14171a, roughness: 0.9 });
-    [[[-7.6, 0.03, 1.5], [-4.5, 0.03, 2.6], [-1.2, 0.03, 1.4], [-2.8, 0.03, -0.6]], [[4.2, 0.03, 1.2], [6.4, 0.03, 2.4], [8.4, 0.03, 1.0]]].forEach(function (pts) {
+    [[[-9.0, 0.03, -0.2], [-6.6, 0.03, 0.6], [-4.2, 0.03, -0.3], [-4.0, 0.03, -1.6]], [[6.6, 0.03, -0.2], [8.8, 0.03, 0.8], [11.6, 0.03, -0.3]]].forEach(function (pts) {
       const curve = new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
       const g = new THREE.TubeGeometry(curve, 42, 0.035, 6, false);
       shopRoot.add(new THREE.Mesh(g, m));
@@ -417,13 +426,13 @@ function createTwin(THREE, OrbitControls) {
     p.rotation.x = -Math.PI / 2; p.rotation.z = rot || 0; p.position.set(x, 0.012, z);
     shopRoot.add(p);
   }
-  hazardStrip(-6.9, 1.55, 4.4); hazardStrip(-0.2, 1.55, 4.4); hazardStrip(6.5, 1.55, 4.4);
-  hazardStrip(0, 6.9, 5.2);
+  hazardStrip(-7.2, -1.05, 4.4); hazardStrip(-1.8, -1.05, 4.4); hazardStrip(9.2, -1.05, 4.4);
+  hazardStrip(3.6, 1.25, 3.0);
 
   /* ---------------- 야외 소품 ---------------- */
-  box(1.9, 0.45, 0.5, MAT.woodDark, -13.4, 0.38, 10.6, shopRoot, true, true);
-  box(1.9, 0.5, 0.12, MAT.woodDark, -13.4, 0.75, 10.35, shopRoot, true, false);
-  cyl(0.28, 0.24, 0.8, 14, MAT.gray, 11.8, 0.4, 10.4, shopRoot, true);
+  box(1.9, 0.45, 0.5, MAT.woodDark, -17.4, 0.38, 10.6, shopRoot, true, true);
+  box(1.9, 0.5, 0.12, MAT.woodDark, -17.4, 0.75, 10.35, shopRoot, true, false);
+  cyl(0.28, 0.24, 0.8, 14, MAT.gray, 15.8, 0.4, 10.4, shopRoot, true);
   [[-24, 26], [-15, 30], [16, 29], [26, 24]].forEach(function (p) {
     cyl(0.22, 0.3, 3.4, 8, MAT.woodDark, p[0], 1.7, p[1], shopRoot, false);
     const c = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), MAT.green);
@@ -432,7 +441,7 @@ function createTwin(THREE, OrbitControls) {
 
   for (let i = 0; i < 4; i++) {
     const l = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 4.6), new THREE.MeshBasicMaterial({ color: 0xd8d8cf, transparent: true, opacity: 0.55 }));
-    l.rotation.x = -Math.PI / 2; l.position.set(12.4 + i * 2.7, 0.01, 13.5); shopRoot.add(l);
+    l.rotation.x = -Math.PI / 2; l.position.set(16.4 + i * 2.7, 0.01, 13.5); shopRoot.add(l);
   }
 
   /* ---------------- 슬롯(베이) 생성 ---------------- */
@@ -530,10 +539,10 @@ function createTwin(THREE, OrbitControls) {
   }
   SLOTS.forEach(function (s, i) { buildBay(i); });
 
-  floorLabel('BAY 1', -6.9, 2.15, 0.02, '#e8eefb', 1.9);
-  floorLabel('BAY 2', -0.2, 2.15, 0.02, '#e8eefb', 1.9);
-  floorLabel('BAY 3', 6.5, 2.15, 0.02, '#e8eefb', 1.9);
-  floorLabel('BAY 4', 2.85, 6.4, 0.02, '#e8eefb', 1.9);
+  floorLabel('BAY 1', -7.2, -1.75, 0.02, '#e8eefb', 1.9);
+  floorLabel('BAY 2', -1.8, -1.75, 0.02, '#e8eefb', 1.9);
+  floorLabel('BAY 3 · 얼라인', 3.6, 1.9, 0.02, '#e8eefb', 2.6);
+  floorLabel('BAY 4', 9.2, -1.75, 0.02, '#e8eefb', 1.9);
   floorLabel('WAIT 1', -6.2, 16.4, 0.02, '#f0e6b8', 2.2);
   floorLabel('WAIT 2', -0.4, 16.4, 0.02, '#f0e6b8', 2.2);
 
@@ -723,18 +732,18 @@ function createTwin(THREE, OrbitControls) {
 
   /* ---------------- 카메라 프리셋 ---------------- */
   const FOCUS = [
-    { pos: [-2.1, 3.2, 6.4], tgt: [-6.9, 1.2, -2.2] },
-    { pos: [-0.2, 3.1, 6.8], tgt: [-0.2, 1.2, -2.0] },
-    { pos: [9.9, 3.2, 6.2], tgt: [6.5, 1.2, -2.0] },
-    { pos: [-4.4, 5.0, 8.9], tgt: [2.9, 0.9, 3.2] },
+    { pos: [-5.6, 3.3, 3.8], tgt: [-7.2, 1.2, -4.6] },
+    { pos: [-1.8, 3.1, 4.2], tgt: [-1.8, 1.2, -4.6] },
+    { pos: [7.1, 3.4, 4.8], tgt: [3.6, 0.9, -3.2] },
+    { pos: [12.0, 3.2, 3.6], tgt: [9.2, 1.2, -4.6] },
     { pos: [-2.9, 2.8, 19.6], tgt: [-6.2, 1.0, 13.4] },
     { pos: [2.9, 2.8, 19.6], tgt: [-0.4, 1.0, 13.4] }
   ];
   const CAMS = {
-    overview: { pos: [12.5, 15.5, 25.0], tgt: [0, 0.4, 1.8] },
-    top: { pos: [0.5, 30.0, 18.5], tgt: [0, 0, 2.2] },
-    ext: { pos: [16.5, 4.9, 24.5], tgt: [-1.2, 1.7, 0.5] },
-    mini: { pos: [9.0, 6.6, 16.0], tgt: [0, 1.1, 3.2] }
+    overview: { pos: [15.5, 18.0, 29.0], tgt: [0, 0.4, 1.8] },
+    top: { pos: [0.5, 36.0, 21.0], tgt: [0, 0, 2.2] },
+    ext: { pos: [20.5, 4.9, 28.5], tgt: [-1.2, 1.7, 0.5] },
+    mini: { pos: [11.5, 7.6, 18.5], tgt: [0, 1.1, 3.2] }
   };
   let tween = null;
   function flyTo(pos, tgt, dur) {
